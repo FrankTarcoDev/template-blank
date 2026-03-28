@@ -1,0 +1,175 @@
+<app-md-generico [title]="'Aprobación de documento'" [type]="hasClases() ? '5' : 'APROB'" (continuar)="aprobar()"
+    (continuar2)="anularDesaprobar()">
+    <ng-template #body>
+        <div class="row">
+            @if(configInputs().tipoDocumento){
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Tipo de documento" [wlabel]="wlabel" [value]="sender().tipoDocumento"
+                    [disabled]="true" />
+            </div>
+            }
+            @if(configInputs().fechaEmision){
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Fecha de emisión" type="date" [wlabel]="wlabel" [value]="sender().femisi"
+                    [disabled]="true" />
+            </div>
+            }
+        </div>
+
+        <div class="row">
+            @if(configInputs().serieNumero){
+            <div class="col-lg-6 {{padding}}">
+                <div class="d-flex align-items-end">
+                    @let sn = typeIdentify();
+                    <div class="col-10">
+                        <app-input [label]="sn.label" [wlabel]="wlabel" [value]="sn.value" [disabled]="true"
+                            [withBuscar]="true" [iconButton]="'fa fa-print'" (accion)="printDocument()" />
+                    </div>
+                    <app-button [inputButton]="true" color="plomo" icon="trazabilidad"
+                        (accion)="documentosAdjuntos()" />
+                </div>
+            </div>
+            }
+            @if(configInputs().fechaEntrega){
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Fecha de entrega" type="date" [wlabel]="wlabel" [value]="sender().fentreg"
+                    [disabled]="true" />
+            </div>
+            }
+        </div>
+
+        @if(configInputs().razonSocial){
+        <div class="row">
+            <div class="{{padding}}">
+                <app-input label="Razón social" [wlabel]="wlabel" [value]="sender().razonsocial" [disabled]="true" />
+            </div>
+        </div>
+        }
+
+        @if(configInputs().ruc){
+        <div class="row">
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="R.U.C" [wlabel]="wlabel" [value]="sender().dident" [disabled]="true" />
+            </div>
+        </div>
+        }
+
+        <div class="row">
+            @if(configInputs().importe){
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Moneda" [wlabel]="wlabel" [value]="sender().moneda" [disabled]="true" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Importe" type="number-format-decimal" [wlabel]="wlabel" [value]="sender().preven"
+                    [disabled]="true" position="end" />
+            </div>
+            }
+
+            @if(configInputs().importePercep){
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Importe percep" type="number-format-decimal" [wlabel]="wlabel"
+                    [value]="sender().percep" [disabled]="true" position="end" />
+            </div>
+            }
+        </div>
+
+        @if(configInputs().condicionPago){
+        <div class="row">
+            <div class="col-lg-6 {{padding}}">
+                @let condicionPago = sender().codcpag + ' - ' + sender().condicionpago;
+                <app-input label="Condicion de pago" [wlabel]="wlabel" [value]="condicionPago" [disabled]="true" />
+            </div>
+        </div>
+        }
+
+        @if(configInputs().fechaProyectada){
+        <div class="row">
+            <div class="col-lg-6 {{padding}}">
+                <app-input label="Fecha proyectada" type="date" [wlabel]="wlabel" [(value)]="sender().fproyec" />
+            </div>
+        </div>
+        }
+
+        @if(configInputs().observacion){
+        <div class="row {{padding}}">
+            <div>
+                <app-input label="Observación" type="text-area" [wlabel]="wlabel" [(value)]="sender().observacion"
+                    [alto]="8" [disabled]="true" position_row="start" />
+            </div>
+        </div>
+        }
+
+        @if(configInputs().comentario && !hasClases()){
+        <div class="row">
+            <div>
+                <app-input label="Comentario" type="text-area" [wlabel]="wlabel" [(value)]="sender().comentario"
+                    [alto]="8" [maxLength]="200" position_row="start" />
+            </div>
+        </div>
+        }
+
+        @if (hasClases()) {
+        <div class="pt-3">
+            <app-table-ultimate [columns]="dataTable" [rows]="clasesList()" [activeMobileMode]="false" />
+        </div>
+        }
+
+        <ng-template #comentarioTpl let-row let-column="column">
+            @if (row.situac == 'A') {
+            <app-input type="text-area" [(value)]="row.observ" [alto]="1" />
+            } @else {
+            @if (row.observ && row.observ.trim().length > 0) {
+            <span class="fw-mid d-flex align-items-center gap-1">
+                <i class="fas fa-comments text-secondary"></i>
+                {{ row.observ }}
+            </span>
+            }
+            }
+        </ng-template>
+
+        <ng-template #accionTpl let-row>
+            @if (canActionLevel(getIndex(row), row)) {
+            <div class="py-2">
+                <app-button color="verde" texto="Aprobar" (accion)="approveLevel(row, 'B')" />
+                <app-button color="rojo" texto="Desaprobar" (accion)="approveLevel(row, 'J')" />
+            </div>
+            } @else {
+            <div class="py-3">
+                @if (['B', 'J'].includes(row.situac)) {
+                <span> REALIZADO</span>
+                } @else {
+                <span>EN ESPERA</span>
+                }
+            </div>
+            }
+        </ng-template>
+
+        <ng-template #estadoTpl let-row>
+            <span [ngClass]="{'text-success': row.situac == 'B','text-danger': row.situac == 'J'}" class="fw-bold">
+                {{ row.dessituac }}
+            </span>
+        </ng-template>
+
+        <ng-template #fechaTpl let-row>
+            @if (row.situac != 'A') {
+            {{ row.factua | date:'dd/MM/yyyy' }} {{ row.hactua }}
+            }
+        </ng-template>
+
+        <div class="row pt-4">
+            <div class="d-flex align-items-center fw-bold fs-7">
+                <span [style.width.px]="wlabel">Creado por</span>
+                <span class="col-lg-3">{{ sender().nomucreac }}</span>
+                <span class="col-lg-2 ps-2">| Hora</span>
+                <span class="col-lg-2 ps-2">{{ sender().hcreac }}</span>
+            </div>
+            <div class="d-flex align-items-center fw-bold fs-7">
+                <span [style.width.px]="wlabel">Actualizado por</span>
+                <span class="col-lg-3">{{ sender().nomuactua }}</span>
+                <span class="col-lg-2 ps-2">| Hora</span>
+                <span class="col-lg-2 ps-2">{{ sender().hactua }}</span>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

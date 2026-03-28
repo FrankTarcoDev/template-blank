@@ -1,0 +1,8 @@
+<div class="row px-1 pt-3 card m-1 mt-4">
+    <app-table-detalle [rows]="dataLetra()" [columns]="tableHeaderLetra" [withCheckbox]="false"
+        [lastItemDisabled]="false">
+        <ng-template #customActions let-row>
+            <app-dropdown-menu [options]="opcionesDropdownLetras(row)" />
+        </ng-template>
+    </app-table-detalle>
+</div>

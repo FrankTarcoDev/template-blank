@@ -1,0 +1,38 @@
+<div class="row" [@dropdownAnimation]="claseFiltro()">
+    @if (sender()) {
+    <div class="col-12 col-md-4 col-lg-3 ps-xl-4">
+        <app-list-situaciones [data]="situacionesArray" [keyid]="'situac'" [keydesc]="'desc'"
+            [indexSelected]="indices()" [(dataselected)]="sender().situac" />
+    </div>
+
+    <div class="col-md-8 col-lg-9">
+        <div class="row {{padding}}">
+            <div class="col-12 col-md-10 col-lg-8">
+                <app-input label="Filtrar por libro" type="select" [isVertical]="true" [wlabel]="wlabel"
+                    [(value)]="sender().libro" [lista]="lstLibros()" [withTodos]="false" [joinInfo]="true"
+                    keyCodigo="codlib" keyDescri="descri" [firstItemDefault]="true" />
+            </div>
+        </div>
+
+        <div class="row {{padding}}">
+            <div class="col-12 col-md-5 col-xl-3">
+                <app-input label="Filtrar por periodo" type="number-integer" [isVertical]="true" [wlabel]="wlabel"
+                    [(value)]="sender().periodo" position="center" [maxLength]="4" />
+            </div>
+            <div class="col-12 col-md-5 col-xl-3">
+                <app-input label="Filtrar por mes" type="select" [isVertical]="true" [wlabel]="wlabel"
+                    [(value)]="sender().mes" [lista]="mesesList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+            </div>
+        </div>
+
+        @if (showCliente()) {
+        <div class="row {{padding}}" @fadeInOut>
+            <div class="col-12 col-md-10 col-lg-8">
+                <app-doble-input-buscar label="Filtrar por proveedor" type="proveedor" [isVertical]="true"
+                    [withBuscar2]="true" [(valuecod)]="sender().codcli" />
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

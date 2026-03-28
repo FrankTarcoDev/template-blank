@@ -1,0 +1,9 @@
+export enum ARCHIVOS_TYPE {
+    CLIENTE = 1,
+    PROVEEDOR = 2,
+    ARTICULO = 3,
+    SUBCENTRO = 4,
+    INTERLOCUTOR = 5,
+    CONTACTOS = 7,
+    DIRECCION_ENVIO = 8
+}

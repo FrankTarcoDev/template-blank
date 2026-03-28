@@ -1,0 +1,73 @@
+<app-md-generico title="Detalle documento" type="5" [scrollable]="false">
+    <ng-template #body>
+        <div class="px-2">
+            <div class="row pt-2 pb-4">
+                <div class="col-12 col-md-6 pe-md-0 me-md-0">
+                    <div class="col-12 col-md-10 {{padding}}">
+                        <app-input label=" Tipo de planilla" type="select" [wlabel]="wlabel"
+                            [(value)]="dataSender().libro" [lista]="librosList()" [joinInfo]="true" keyCodigo="codlib"
+                            keyDescri="descri" [disabled]="true" />
+                    </div>
+                    <div class="col-sm-7 col-lg-6 {{padding}}">
+                        <app-input label="Planilla" [wlabel]="wlabel" [(value)]="dataSender().planilla"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-sm-7 col-lg-6 {{padding}}">
+                        <app-input label="Moneda" type="select" [wlabel]="wlabel" [(value)]="dataSender().moneda"
+                            [lista]="monedasList" [joinInfo]="true" keyCodigo="codmon" keyDescri="desmon"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-12 col-md-10">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="dataSender().concep"
+                            [disabled]="true" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mt-2 mt-md-0">
+                    <div class="col-sm-7 col-lg-6 {{padding}}">
+                        <app-input label="F. Emisión" type="date" [wlabel]="wlabel" [(value)]="dataSender().femisi"
+                            [disabled]="true" />
+                    </div>
+                    @if(dataSender().libro == '68'){
+                    <div class="col-sm-7 col-lg-6">
+                        <app-input label="Caja" [wlabel]="wlabel" [(value)]="dataSender().doccaja" [disabled]="true" />
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+                    <app-tab-item [id]="dataTab()['cxc'].active" [title]="dataTab()['cxc'].title">
+                        <ng-template>
+                            <div class="col-md-12 pt-2">
+                                <app-table-ultimate [rows]="dataCobrar()" [columns]="tableHeaderCxc" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+
+                    <app-tab-item [id]="dataTab()['cxp'].active" [title]="dataTab()['cxp'].title">
+                        <ng-template>
+                            <div class="col-md-12 pt-2">
+                                <app-table-ultimate [rows]="dataPagar()" [columns]="tableHeaderCxp"
+                                    [activeMobileMode]="false" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+
+                    <app-tab-item [id]="dataTab()['operacion'].active" [title]="dataTab()['operacion'].title">
+                        <ng-template>
+                            <div class="col-md-12 pt-2">
+                                <app-table-ultimate [rows]="dataOperacion()" [columns]="tableHeaderOpera"
+                                    [activeMobileMode]="false" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+                </app-nav-tabs>
+            </div>
+        </div>
+
+        <div class="d-flex flex-md-row flex-column justify-content-end pt-2">
+            <app-montos-calcular-cxc [data]="dataCalculo()" />
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,43 @@
+
+
+<div class="modal-header">
+    <h4 class="fs-mid fw-bold">R.U.C Guardados</h4>
+    <!-- <button>X</button> -->
+</div>
+<div class="modal-body">
+
+    <div class="row">
+        <div class="col-sm-6 col-md-8 content-modal">
+            @for (ruc of dataList(); track $index) {
+                <div class="card mb-1 shadow-sm px-2 py-2" [ngClass]="ruc.isActive ? 'border-bottom border-info' : ''" (click)="seleccionar(ruc)">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center" style="gap: 10px;">
+                            <div><i class="fas fa-user icon"></i></div>
+                            <div><span class="py-0 my-0 fs-small fw-bold">{{ruc.ruc}}</span>
+                            <p class="py-0 my-0 fs-small fw-light">{{ruc.empresa}}</p>
+                            </div> 
+                        </div>
+                        <i class="fas fa-times fs-small me-2" (click)="eliminar(ruc.ruc!)"></i>
+                    </div>
+                    
+                </div>
+               
+            }
+        </div>
+
+        <div class="col-sm-6 col-md-4">
+            <div class="card shadow-sm px-2 py-2">
+                <span class="fs-small fw-bold"> <i class="fas fa-plus px-2 py-2 fs-mid rounded-circle bg-success text-white"></i> Nueva Empresa</span>
+            </div>
+            
+            <input type="text" placeholder="N° RUC" [(ngModel)]="data.ruc" class="form-control login-form shadow-s my-2" style="border: none !important;">
+            <input type="text" placeholder="Nombre de la empresa" [(ngModel)]="data.empresa" class="form-control login-form shadow-s mb-4" style="border: none !important;">
+            <div class="text-end mt-2">
+                <button class="fs-small text-white btn btn-sm btn-success" (click)="guardarRuc()"> Agregar</button>
+            </div>
+        </div>
+
+    </div>
+
+    
+</div>

@@ -1,0 +1,43 @@
+<app-md-generico [title]="title" [showAlerta]="true" [textAlerta]="textAlerta" (continuar)="send()" [acceptDisabled]="!haveSelected()" >
+
+    <ng-template #body>
+        <div class="mb-2 d-flex" [ngClass]="proyectosMode() ? 'col-md-10' : 'col-md-9'">
+            <div class="w-100 flex-1">
+                <app-doble-input label="Plan de cuentas" [wlabel]="120" [withBuscar]="true" [withBuscar2]="true"
+                    (accion1)="buscar(1)" (accion2)="buscar(2)" [enter1]="blurCuenta" [enter2]="blurDescri"
+                    [(value)]="cuenta" [(value2)]="nombre" />
+            </div>
+            <!-- CASO PARA MOSTRAR EL CHECK DE IMPUTABLE SOLO EN MODO PROYECTOS -->
+            @if (proyectosMode()) {
+            <div class="pe-3">
+                <app-check-box [(binding)]="imputable" label="Imputable" [id]="'check_box_imputable_help_cuentas'"
+                    [name]="'check_box_imputable_help_cuentas'" />
+            </div>
+            }
+
+        </div>
+
+        @if (proyectosMode()) {
+        <div class="col-md-9 d-sm-flex align-items-center">
+            <div class="w-100 flex-1">
+                <app-input label="Proyectos" [wlabel]="120" [(value)]="proyec" type="select" [lista]="proyectos()"
+                    keyCodigo="codigo" keyDescri="descri" [firstItemDefault]="true" [withTodos]="false" />
+            </div>
+        </div>
+        }
+
+
+        @if (haveData()) {
+        <div class="row">
+            <div class="col-md-12 mt-3">
+                <app-table-advance [columns]="tableHeader()" [rows]="lista()" [altoContainer]="320" [withCheckbox]="!unique()"
+                    [(selectItems)]="selectedItems" [rendered]="render" (emitirRadio)="checkRow($event)" >
+                </app-table-advance>
+            </div>
+        </div>
+        }
+
+
+    </ng-template>
+
+</app-md-generico>

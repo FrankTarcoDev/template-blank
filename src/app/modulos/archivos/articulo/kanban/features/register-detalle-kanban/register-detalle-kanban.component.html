@@ -1,0 +1,55 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button icon="atras" texto="Atrás" atajo="b" color="negro" (accion)="return()" class="pb-1 pb-sm-0" />
+    <app-dropdown-menu [options]="optionsDropdown()" [buttonProperties]="buttonPropertiesKanbanExcel"
+        class="pb-1 pb-sm-0" />
+    <app-button icon="imprimir" texto="Imprimir detalle" color="gris" (accion)="printDetallePDF()"
+        class="pb-1 pb-sm-0" />
+    <app-button icon="imprimir" texto="Imprimir pedido" color="gris" (accion)="printPedidoPDF()" />
+</div>
+
+<div class="p-2">
+    <div class="row bg-white shadow-sm rounded pb-4 px-2">
+        <div class="row pt-3">
+            <div class="col-lg-8 {{padding}}">
+                <app-doble-input label="Kanban" [wlabel]="wlabel" [(value)]="sender().codkan"
+                    [(value2)]="sender().deskan" [disabled1]="true" [disabled2]="true" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 {{padding}}">
+                <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel"
+                    [(value)]="sender().tipinv" [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv"
+                    keyDescri="dtipinv" [disabled1]="true" [disabled2]="true" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-doble-input label="Almacén" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().codalm"
+                    [lista]="almacenesList" [withTodos]="false" keyCodigo="codalm" keyDescri="descri" [disabled1]="true"
+                    [disabled2]="true" />
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-column flex-sm-row pt-2 pb-3">
+            <div class="flex-wrap d-md-flex align-items-center">
+                <div class="d-flex flex-column justify-content-between flex-sm-row">
+                    <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="openAddItem()" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row card px-0 ms-1">
+            <div class="pt-3">
+                <app-table-detalle [columns]="tableHeaderDetalle" [rows]="detalle()" [(deleteItems)]="deleteItems"
+                    [altoContainer]="altoContainer" />
+            </div>
+        </div>
+
+        @if (itemSelected() > 0 && detalleSize() > 0) {
+        <div class="pt-3 pb-1" @fadeInOut>
+            <app-button icon="eliminar" texto="Eliminar" color="gris" (accion)="deleteDetalle()" />
+            <span class="fs-7 fw-6"> {{itemSelected()}} registro(s) seleccionados</span>
+        </div>
+        }
+    </div>
+</div>

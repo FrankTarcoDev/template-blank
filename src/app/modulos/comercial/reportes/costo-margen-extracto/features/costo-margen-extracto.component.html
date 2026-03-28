@@ -1,0 +1,131 @@
+@let isExtracto = modo() == "EXTRACTO";
+@if(!isExtracto){
+<div class="d-flex justify-content-end mtn-10">
+    <app-alerta titulo="Atención"
+        mensaje="Al generar el reporte, es posible que se presenten diferencias con el cubo de ventas.El reporte excluye Motivos de Cambio Documentario, Anticipos, Ventas Adelantadas, Transferencias Gratuitas y artículos facturados sin movimiento en el KARDEX (por ejemplo, Gastos de Transporte, Aplicación de Anticipo, etc.)."
+        class="fs-7 w-100" />
+</div>
+}
+<div class="d-flex flex-column flex-sm-row mt-3">
+    <app-button icon="imprimir" atajo="i" texto="Imprimir" color="gris" (accion)="imprimirPDF()" class="mb-1 mb-sm-0" />
+    <app-button icon="excel" atajo="e" texto="Excel" color="verde" (accion)="descargarExcel()" />
+</div>
+<div class="row pt-2 pb-3 ps-lg-1">
+    <div class="col-12">
+        <div class="col-12 d-flex align-items-center mt-2">
+            <div class="radio-width"></div>
+            <div class="d-flex align-items-center border-radios">
+                <app-list-option  type="radio" name="tipdoc"
+                    [(value)]="dataRequest().tipdoc" [lista]="tipoCosto" keyCodigo="codigo"
+                    keyDescri="descri" position="row" />
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-8">
+            <div class="row">
+                <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+                    <app-input label="Desde" type="date" [wlabel]="160" position="center"
+                        [(value)]="dataRequest().fdesde" />
+                </div>
+
+
+                <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+                    <app-input label="Hasta" type="date" [wlabel]="160" position="center"
+                        [(value)]="dataRequest().fhasta" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-autocomplete label="Tipo de inventario" [wlabel]="160" [(valuecod)]="dataRequest().tipinv"
+                [showId]="true" [lista]="inventarios()" keyDescri="dtipinv" keyCodigo="tipinv"
+                (changeInput)="obtenerClasesPorTipoInventario(dataRequest().tipinv)" />
+        </div>
+
+        @if(isExtracto){
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Sucursal" [wlabel]="160" [tipoInput2]="2" [lista]="sucursales()"
+                [(value)]="dataRequest().codsuc" keyCodigo="codsuc" keyDescri="sucursal" />
+        </div>
+        }
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Monedas" [wlabel]="160" [withTodos]="false" [tipoInput2]="2" [lista]="monedas()"
+                [(value)]="dataRequest().codmon" keyCodigo="codmon" keyDescri="desmon" />
+        </div>
+
+        <div class="col-12 d-flex align-items-center mt-2">
+            <label class="radio-width">Tipo de listado</label>
+            <div class="d-flex align-items-center border-radios">
+                <app-list-option  type="radio" name="tipo"
+                    [(value)]="dataRequest().tipo" [lista]="tipoListado" keyCodigo="codigo"
+                    keyDescri="descri" position="row" />
+            </div>
+        </div>
+
+        <div class="border-radios-clases mt-2">
+            <div class="col-12 d-flex align-items-center">
+                <div class="radio-width"></div>
+                <div class="d-flex align-items-center">
+                    <app-list-option  type="radio" name="clase"
+                    [(value)]="dataRequest().incclase" [lista]="clases" keyCodigo="codigo"
+                    keyDescri="descri" position="row" />
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-12 col-sm-10 col-md-5 mb-filter-radio">
+                    <app-autocomplete label="Primera clase" [wlabel]="160" [(valuecod)]="dataRequest().clase01"
+                        [disabled2]="isIncClaseN()" [joinInfo]="true" [lista]="clasesInventarios()" keyDescri="descri"
+                        keyCodigo="clase"
+                        (changeInput)="obtenerCodigos01PorClases(dataRequest().tipinv, dataRequest().clase01)" />
+                </div>
+
+                <div class="col-12 col-sm-10 col-md-5 mt-1 mt-sm-0">
+                    <app-autocomplete label="Código" [wlabel]="160" [(valuecod)]="dataRequest().codigo"
+                        [disabled2]="disabledCodigo01()" [joinInfo]="true" [lista]="codigosClases01()"
+                        keyDescri="descri" keyCodigo="codigo" />
+                </div>
+
+
+                <div class="col-12 col-sm-2 mt-1 mt-sm-0">
+                    <app-check-box [id]="'primero_todos'" [name]="'primero_todos'" [label]="'Todos'"
+                        [(binding)]="disabledCodigo01" [disabled]="isIncClaseN()"
+                        (bindingChange)="onChangeTodos($event, 'codigos01')" />
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-12 col-sm-10 col-md-5 mb-filter-radio">
+                    <app-autocomplete label="Segunda clase" [wlabel]="160" [(valuecod)]="dataRequest().clase02"
+                        [disabled2]="isIncClaseN()" [joinInfo]="true" [lista]="clasesInventarios()" keyDescri="descri"
+                        keyCodigo="clase"
+                        (changeInput)="obtenerCodigos02PorClases(dataRequest().tipinv, dataRequest().clase02)" />
+                </div>
+
+                <div class="col-12 col-sm-10 col-md-5 mt-1 mt-sm-0">
+                    <app-autocomplete label="Código" [wlabel]="160" [(valuecod)]="dataRequest().codigo02"
+                        [disabled2]="disabledCodigo02()" [joinInfo]="true" [lista]="codigosClases02()"
+                        keyDescri="descri" keyCodigo="codigo" />
+                </div>
+
+                <div class="col-12 col-sm-2 mt-1 mt-sm-0">
+                    <app-check-box [id]="'segundo_todos'" [name]="'segundo_todos'" [label]="'Todos'"
+                        [(binding)]="disabledCodigo02" [disabled]="isIncClaseN()"
+                        (bindingChange)="onChangeTodos($event, 'codigos02')" />
+                </div>
+            </div>
+        </div>
+
+        @if(isExtracto){
+        <div class="col-12 d-flex align-items-center mt-2">
+            <label class="radio-width">Ventas</label>
+            <div class="d-flex align-items-center border-radios">
+                <app-list-option  type="radio" name="destino"
+                    [(value)]="dataRequest().destin" [lista]="tipoDestino" keyCodigo="codigo"
+                    keyDescri="descri" position="row" />
+            </div>
+        </div>
+        }
+    </div>
+</div>

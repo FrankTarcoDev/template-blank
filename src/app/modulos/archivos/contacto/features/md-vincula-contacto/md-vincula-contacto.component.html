@@ -1,0 +1,31 @@
+<app-md-generico title="Vincular contacto" type="2" (continuar)="confirm()" >
+
+    <ng-template #body>
+        <app-alerta mensaje="Para realizar la vinculación es necesario seleccionar el contacto." />
+
+        <app-doble-input-buscar label="Contacto" type="contacto" [lista]="dataList()" [withBuscar]="true" [withBuscar2]="true" [isVertical]="true" [withDetails]="true"
+        (emitirAdicionalData)="selected($event)" (disabledChange)="change($event)" />
+
+        @if (this.item()) {
+
+        <div @fadeInOut class="d-flex flex-column flex-sm-row align-items-center p-3 border rounded-4 shadow-sm mt-3 text-center text-sm-start"
+            style="border-color: #cfe2ff !important; background-color: #f0f7ff !important;">
+
+            <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm mb-3 mb-sm-0 bg-info"
+                style="width: 56px; height: 56px; flex-shrink: 0;">
+                {{getIniciales(item()?.nomcont)}}
+            </div>
+
+            <div class="ms-sm-3 flex-grow-1">
+                <h6 class="mb-0 fw-bold text-dark" style="font-size: 1rem;">{{ item()?.nomcont }}</h6>
+                <p class="mb-2 text-muted text-break" style="font-size: 0.8rem;">{{ item()?.email }}</p>
+
+                <app-badge [label]="item()?.cargo" color="bg-info text-blank fw-5" />
+            </div>
+        </div>
+
+        }
+
+    </ng-template>
+
+</app-md-generico>

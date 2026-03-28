@@ -1,0 +1,12 @@
+<app-button texto="Nuevo" color="verde" icon="agregar" (accion)="openCargaRapida(true)" [disabled]="isDisabledActions()" />
+@if(keyDocumento() != planillaTipo.RENOVACION) {
+<app-button texto="Carga rápida" outline="azul" icon="marcar" (accion)="openCargaRapida()" />
+}
+<div class="row px-1 pt-3 card m-1 mt-4">
+    <app-table-detalle [rows]="dataDocumento()" [columns]="tableHeaderDocBanco" [withCheckbox]="false"
+        [lastItemDisabled]="false">
+        <ng-template #customActions let-row>
+            <app-dropdown-menu [options]="opcionesDropdownOperaciones(row)" />
+        </ng-template>
+    </app-table-detalle>
+</div>

@@ -1,0 +1,322 @@
+<app-md-generico title="Detalle documento" type="5" [scrollable]="false">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row mb-3 flex-wrap">
+            <app-button class="mb-1" color="gris" texto="Imprimir" icon="imprimir" (accion)="printPDF()" />
+
+            @if (notificacionUsecase()) {
+
+                @if (canViewVisar()) {
+                    <app-button color="azul" texto="Visar" icon="visar" (accion)="visar()" />
+                }
+                @if (canViewApprove()) {
+                    <app-button color="verde" [texto]="nameButtonApprove()" icon="aprobar" (accion)="approve()"  />
+                }
+                
+            }@else{
+                <ng-container [ngTemplateOutlet]="actionsDetails"></ng-container>
+            }
+
+        </div>
+
+        @if (notificacionUsecase()) {
+        <ng-container [ngTemplateOutlet]="formGeneral"></ng-container>
+        }@else {
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="notificacionUsecase()">
+            <app-tab-item [id]="dataTab()['general'].active" [title]="dataTab()['general'].title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="formGeneral"></ng-container>
+                </ng-template>
+            </app-tab-item>
+
+            @if(dataTab()['clases']){
+            @let cabeceraItems = clasesCabecera.value() ?? [];
+            <app-tab-item [id]="dataTab()['clases'].active" [title]="dataTab()['clases'].title">
+                <ng-template>
+                    <div class="mt-4 mb-2">
+                        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="updateClases()" />
+                    </div>
+                    <div class="row py-2 px-2 col-12 col-md-8">
+                        @let clases = documento()?.clases ?? [];
+                        @for (item of clases; track $index;) {
+                        @let itemClase = cabeceraItems[$index];
+                        @if (item && itemClase) {
+                        <app-input-clase [title]="crearTitleClase(itemClase)" [item]="itemClase"
+                            [required]="itemClase.obligatorio" [(value)]="item[getClase(itemClase)]" />
+                        }
+                        }
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(dataTab()['infoEditable']){
+            <app-tab-item [id]="dataTab()['infoEditable'].active" [title]="dataTab()['infoEditable'].title">
+                <ng-template>
+                    <app-tab-informacion-editable [(documento)]="documento" />
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if(dataTab()['proyecto']){
+            <app-tab-item [id]="dataTab()['proyecto'].active" [title]="dataTab()['proyecto'].title">
+                <ng-template>
+                    <div class="mt-4 mb-3">
+                        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="updateProyecto()" />
+                    </div>
+                    <div class="px-2">
+                        <div class="row d-flex align-items-center">
+                            <div class="col-12 col-md-6 col-lg-5">
+                                <app-doble-input label="Proyecto" [wlabel]="100" [tipoInput2]="2" keyCodigo="codigo"
+                                    keyDescri="descri" [lista]="proyectosList()" [(value)]="documento().proyec"
+                                    [withTodos]="false" />
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if(dataTab()['glosa']){
+            <app-tab-item [id]="dataTab()['glosa'].active" [title]="dataTab()['glosa'].title">
+                <ng-template>
+                    <div class="mt-4 mb-3">
+                        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="updateGlosa()" />
+                    </div>
+                    <div class="px-2">
+                        <div class="row d-flex align-items-center">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Glosa extendida" [wlabel]="120" type="text-area" [maxLength]="4000"
+                                    [sinAyuda]="true" position_row="start" [(value)]="documento().glossext"
+                                    [alto]="8" />
+                            </div>
+                        </div>
+                        <div class="row d-flex align-items-center mt-3">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Referencia" [wlabel]="120" [(value)]="documento().numped"
+                                    [maxLength]="75" />
+                            </div>
+                        </div>
+                        <div class="row d-flex align-items-center mt-3">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Observación" [wlabel]="120" type="text-area" [maxLength]="500"
+                                    [sinAyuda]="true" position_row="start" [(value)]="documento().observ" [alto]="8" />
+                            </div>
+                        </div>
+                        <div class="row d-flex align-items-center mt-3">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Comentario" [wlabel]="120" type="text-area" [maxLength]="200"
+                                    [sinAyuda]="true" position_row="start" [(value)]="documento().presen" [alto]="4" />
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if(dataTab()['adjuntos']){
+            <app-tab-item [id]="dataTab()['adjuntos'].active" [title]="dataTab()['adjuntos'].title">
+                <ng-template>
+                    @if(documento().numint && documento().tipdoc){
+                    <app-md-documentos-adjuntos [isModal]="false" [tipdoc]="documento().tipdoc"
+                        [numint]="documento().numint"></app-md-documentos-adjuntos>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        }
+    </ng-template>
+</app-md-generico>
+
+
+<ng-template #actionsDetails>
+    @if(canViewDescargar()){
+    <app-button class="mb-1" color="gris" texto="Descargar" icon="descargar" (accion)="descargarPDF()" />
+    }
+    <app-button color="gris" texto="Trazabilidad" icon="trazabilidad" (accion)="trazabilidad()" class="mb-1 mt-sm-0" />
+    @if(canViewActions()){
+    <app-dropdown-menu [options]="opcionesDropdownAcciones()" [buttonProperties]="buttonPropertiesAcciones"
+        class="mb-1 mb-sm-0" />
+    }
+    @if(canViewContabilidad()){
+    <app-dropdown-menu [options]="opcionesDropdownContabilidad()" [buttonProperties]="buttonPropertiesContabilidad"
+        class="mb-1 mb-sm-0" />
+    }
+    @if(canViewGestionCobranza()){
+    <app-button color="gris" texto="Cuenta por cobrar" icon="monedas" (accion)="openGestionCobranza()"
+        class="mt-sm-0" />
+    }
+    @if(canViewActualizacionManual()){
+    <app-button color="gris" texto="Actualización manual" icon="refresh" (accion)="openActualizacionManual()"
+        class="mt-1 mt-sm-0" />
+    }
+</ng-template>
+
+<ng-template #formGeneral>
+
+    <div class="px-2">
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-md-6 mt-2 mt-sm-0">
+                <app-doble-input label="Tipo de documento" [wlabel]="100" [isVertical]="true" [tipoInput2]="2"
+                    keyCodigo="tipdoc" keyDescri="descri" [lista]="tipoDocumentosList()" [value]="documento().tipdoc"
+                    [disabled1]="true" [disabled2]="true" />
+            </div>
+            <div class="col-6 col-md-2 mt-2 mt-sm-0">
+                <app-input label="Tipo de cambio" [wlabel]="100" [isVertical]="true" [value]="documento().tipcam"
+                    [disabled]="true" />
+            </div>
+        </div>
+        <hr>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-3 mt-2">
+                <app-input label="Serie - Nro" [wlabel]="100" [value]="documento()?.series && documento()?.numdoc 
+                                 ? documento().series + ' - ' + documento().numdoc : ''" [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="Numint" [wlabel]="100" [value]="documento().numint" [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="F. emisión" [wlabel]="100" type="date" [value]="documento().femisi"
+                    [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="Hora" [wlabel]="100" [value]="documento().hcreac" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-doble-input label="Cliente" [wlabel]="100" [tipoInput2]="1" [value]="documento().codcli"
+                    [value2]="documento().razonc" [disabled1]="true" [disabled2]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input-radio label="Inc. IGV" [wlabel]="100" [lista]="tipoIGVList" type="radio" keyCodigo="codigo"
+                    keyDescri="descri" [value]="documento().incigv" [allDisabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-1">
+                <app-input label="Moneda" [wlabel]="100" [value]="documento().tipmon" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-8 col-lg-3 mt-1">
+                <app-input label="Ruc/DNI/CE" [wlabel]="100" [value]="documento().ruc" [disabled]="true" />
+            </div>
+            <div class="col-3"></div>
+            <div class="col-8 col-lg-3 mt-1">
+                <app-input-radio label="Venta" [wlabel]="100" [lista]="tipoVentaList" type="radio" keyCodigo="codigo"
+                    keyDescri="descri" [value]="documento().destin" [allDisabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-1">
+                <app-input-radio [wlabel]="20" [lista]="tipoVenta2List" type="radio" keyCodigo="codigo"
+                    keyDescri="descri" [value]="documento().id" [allDisabled]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-input label="Dirección" [wlabel]="100" [value]="documento().direc1" [disabled]="true" />
+            </div>
+            <div class="col-12 col-lg-6 mt-2">
+                <app-doble-input label="Cond. pago" [wlabel]="100" [tipoInput2]="1" [value]="documento().codcpag"
+                    [value2]="documento().descodcpag" [disabled1]="true" [disabled2]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-input label="Enviar a" [wlabel]="100" [value]="documento().direc1" [disabled]="true" />
+            </div>
+            <div class="col-12 col-lg-6 mt-2">
+                <app-doble-input label="Motivo" [wlabel]="100" [tipoInput2]="1" [value]="documento().codmot"
+                    [value2]="documento().desmot" [disabled1]="true" [disabled2]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-doble-input label="Vendedor" [wlabel]="100" [tipoInput2]="1" [value]="documento().codven"
+                    [value2]="documento().desven" [disabled1]="true" [disabled2]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="Situación" [wlabel]="100" [value]="documento().dessituac"
+                    [customTextColor]="situacionColor(documento().situac)" [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="Estado" [wlabel]="100" [value]="documento().estadofe" [disabled]="true" />
+            </div>
+            <div class="col-3"></div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-doble-input label="Usuario" [wlabel]="100" [tipoInput2]="1" [value]="documento().usuari"
+                    [value2]="documento().descusuario" [disabled1]="true" [disabled2]="true" />
+            </div>
+            <div class="col-12 col-lg-6 mt-2">
+                <app-input label="Referencia" [wlabel]="100" [value]="documento().numped" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row d-flex align-items-center">
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="F. entrega" [wlabel]="100" type="date" [value]="documento().fentreg"
+                    [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="F. Fact." [wlabel]="100" type="date" [value]="documento().ffacpro"
+                    [disabled]="true" />
+            </div>
+            <div class="col-8 col-lg-3 mt-2">
+                <app-input label="F. proyectada" [wlabel]="100" type="date" [value]="documento().fproye"
+                    [disabled]="true" />
+            </div>
+
+            <div class="col-8 col-lg-3 mt-3 mt-sm-2">
+                <app-button color="plomo" texto="Orden de compra" [inputButton]="true" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-lg-6 mt-2">
+                <app-input label="Comentario" [wlabel]="100" [value]="documento().presen" [disabled]="true" />
+            </div>
+            <div class="col-12 col-lg-6 mt-2">
+                <app-input label="Observación" [wlabel]="100" type="text-area" [maxLength]="500" position_row="start"
+                    [value]="documento().observ" [alto]="3" [disabled]="true" />
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        <app-nav-tabs [(active)]="activeTabDetalle" [isDestroy]="false">
+            @if(dataTabDetalle()['detalleGeneral']){
+            <app-tab-item [id]="dataTabDetalle()['detalleGeneral'].active"
+                [title]="dataTabDetalle()['detalleGeneral'].title">
+                <ng-template>
+                    <app-table-advance [columns]="tableHeaderDetalleGeneral()" [rows]="documento().detalle"
+                        [altoContainer]="200" (emitirRadio)="showMateriales($event)" />
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(dataTabDetalle()['materiales']){
+            @if(selectedRow()){
+            <app-tab-item [id]="dataTabDetalle()['materiales'].active" [title]="dataTabDetalle()['materiales'].title">
+                <ng-template>
+                    <app-table-advance [columns]="tableHeaderMateriales()" [rows]="selectedRow()"
+                        [altoContainer]="200" />
+                </ng-template>
+            </app-tab-item>
+            }
+            }
+            @if(dataTabDetalle()['detallePercepcion']){
+            <app-tab-item [id]="dataTabDetalle()['detallePercepcion'].active"
+                [title]="dataTabDetalle()['detallePercepcion'].title">
+                <ng-template>
+                    <app-table-advance [columns]="tableHeaderDetallePercepcion()" [rows]="documento().detallePercepcion"
+                        [altoContainer]="200">
+                        <ng-template #customActions let-row>
+                            <i class="fa fa-print fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm"
+                                [style.cursor]="'pointer'" [title]="'Imprimir comprobante'" (click)="printPDF(1, row)">
+                            </i>
+                        </ng-template>
+                    </app-table-advance>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+    </div>
+
+</ng-template>

@@ -1,0 +1,38 @@
+<div class="d-flex flex-column flex-sm-row">
+    <app-dropdown-menu [options]="opcionesDropdownPDF()" [buttonProperties]="buttonPropertiesPDF"
+        class="mb-1 mb-sm-0" />
+    <app-button icon="excel" texto="Excel" atajo="e" color="verde" (accion)="descargarExcelRegistroGuias()" />
+</div>
+<div class="row pt-2 pb-3 ps-lg-1">
+    <div class="col-12">
+        <div class="col-7 col-sm-6 col-md-5 col-lg-3 mt-2">
+            <app-input label="Periodo" [wlabel]="160" type="number-integer" [maxLength]="4"
+                [(value)]="dataRequest().periodo" position="center" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Mes" listName="mes" [wlabel]="160" [tipoInput2]="2" [lista]="meses()"
+                [(value)]="dataRequest().mes" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Sucursal" listName="sucursal" [wlabel]="160" [tipoInput2]="2" [lista]="sucursales()"
+                [(value)]="dataRequest().codsuc" keyCodigo="codsuc" keyDescri="sucursal" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Lugar de emisión" listName="lugar de emisión" [wlabel]="160" [tipoInput2]="2"
+                [lista]="lemisiones()" [(value)]="dataRequest().lugemi" keyCodigo="codemi" keyDescri="descri" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Motivos" listName="motivo" [wlabel]="160" [tipoInput2]="2" [lista]="motivos()"
+                [(value)]="dataRequest().codmot" keyCodigo="codmot" keyDescri="desmot" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Situaciones" listName="situación" [wlabel]="160" [tipoInput2]="2"
+                [lista]="situaciones()" [(value)]="dataRequest().situac" keyCodigo="situac" keyDescri="situacDesc" />
+        </div>
+    </div>
+</div>

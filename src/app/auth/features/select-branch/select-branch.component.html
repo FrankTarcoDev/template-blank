@@ -1,0 +1,59 @@
+<div class="auth-wrapper-login">
+
+    <div class="auth-panel-left" [class.auth-panel-left--dev]="!produccion">
+        <span class="auth-blob auth-blob-1"></span>
+        <span class="auth-blob auth-blob-2"></span>
+        <span class="auth-blob auth-blob-3"></span>
+        <span class="auth-blob auth-blob-4"></span>
+
+        <div class="auth-brand-panel">
+            <div class="auth-brand-logo">
+                <img src="assets/images/logo-tsi-tres.png" alt="TSI" />
+            </div>
+            <h1 class="auth-brand-title">{{nombreProyecto}}</h1>
+            <p class="auth-brand-subtitle">Selecciona la sucursal desde donde vas a operar hoy</p>
+
+            <div class="auth-brand-divider"></div>
+
+            <div class="auth-brand-features">
+                <div class="auth-brand-feature">
+                    <span class="feat-dot"></span> Acceso segmentado por sucursal
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-panel-right" [class.auth-panel-right--dev]="!produccion">
+        <div class="auth-panel-bg">
+            <span class="auth-deco auth-deco-tl"></span>
+            <span class="auth-deco auth-deco-br"></span>
+        </div>
+
+        <div class="auth-form-wrapper">
+            <div>
+                @if (!produccion) {
+                <div>
+                    <span class="auth-test-badge">
+                        <span class="badge-dot"></span> ENTORNO DE PRUEBAS
+                    </span>
+                </div>
+                }
+
+                <div class="auth-card">
+                    <h2 class="auth-card-title">Seleccionar sucursal</h2>
+                    <p class="auth-card-subtitle">{{title}}</p>
+
+                    <select class="auth-select" [(ngModel)]="codsuc">
+                        @for (suc of sucursalesList; track $index) {
+                        <option [value]="suc.codsuc">{{suc.sucursal}}</option>
+                        }
+                    </select>
+
+                    <button class="auth-btn" [class.auth-btn--red]="!produccion" (click)="goToAtajo()">
+                        Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

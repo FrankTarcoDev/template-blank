@@ -1,0 +1,73 @@
+<div class="modal-body position-relative">
+
+  <button 
+    type="button"
+    class="btn-close position-absolute top-0 end-0 m-3 fs-7"
+    aria-label="Close"
+    (click)="close()">
+  </button>
+
+  <div class="text-center mb-4">
+    <div class="icon-box bg-pink-light mx-auto mb-3" style="width: 50px; height: 50px; border-radius: 15px;">
+      <i class="fa-solid fa-person-circle-minus"></i>
+    </div>
+    <h3 class="fw-bold mb-1 fs-9">{{title()}} no encontrado</h3>
+    <p class="text-muted fs-7">El documento ingresado no existe en el sistema</p>
+  </div>
+
+  <div class="info-box mb-2">
+    <div class="mb-3 text-uppercase fs-7 fw-bold text-secondary">Datos Buscados</div>
+    <div class="d-sm-flex justify-content-between mb-2">
+      <h1 class="text-secondary fw-5 fs-6">Documento:</h1>
+      <span class="fw-bold fs-7">{{codigo}}</span>
+    </div>
+    <div class="d-sm-flex justify-content-between">
+      <h1 class="text-secondary fw-5 fs-6">Razon Social:</h1>
+      <span class="fw-bold fs-7">{{razonc}}</span>
+    </div>
+  </div>
+
+  <div class="text-center mb-3">
+    <p class="text-secondary fw-bold fs-7">¿Deseas registrarlo ahora?</p>
+  </div>
+
+  <div class="card card-custom p-3 mb-3 d-flex flex-row align-items-center" (click)="onImport(2)" >
+    <div class="icon-box bg-blue-light me-3">
+      <i class="fa-regular fa-address-card"></i>
+    </div>
+    <div class="flex-grow-1">
+      <h6 class="mb-0 fw-bold fs-7">Registrar con DNI</h6>
+      <small class="text-secondary fs-6">Para personas naturales</small>
+    </div>
+    <i class="bi bi-chevron-right text-muted"></i>
+  </div>
+
+  <div class="card card-custom p-3 mb-4 d-flex flex-row align-items-center" (click)="onImport(1)" >
+    <div class="icon-box bg-teal-light me-3">
+      <i class="fa-solid fa-building-user"></i>
+    </div>
+    <div class="flex-grow-1">
+      <h6 class="mb-0 fw-bold fs-7">Registrar con RUC</h6>
+      <small class="text-secondary fs-6">Para empresas o jurídicas</small>
+    </div>
+    <i class="bi bi-chevron-right text-muted"></i>
+  </div>
+
+  <div class="text-center pb-3">
+    <a class="text-decoration-none fw-bold mb-2 d-inline-block cursor-pointer fs-7" (click)="changeToggle()" >
+       Intentar con otro documento
+    </a>
+
+    @if (toggle()) {
+    <div @fadeInOut >
+      <hr class="opacity-10">
+
+      <div class="col-md-12">
+        <app-input placeholder="Modificar con nuevo numero" position="center" [maxLength]="20" [(value)]="newCodigo" />
+      </div>
+    </div>
+    }
+
+  </div>
+
+</div>

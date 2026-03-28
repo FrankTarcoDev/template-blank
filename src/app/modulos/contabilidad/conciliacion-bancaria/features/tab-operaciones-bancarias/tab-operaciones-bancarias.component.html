@@ -1,0 +1,25 @@
+<div>
+    <app-dropdown-menu [options]="opcionesDropdownImportacionFormato()"
+        [buttonProperties]="{color:'verde', icon:'excel', texto:'Importación'}" />
+
+    <app-button color="verde" icon="check" texto="Conciliar" (accion)="conciliar()" [disabled]="!haveData()" />
+    <app-button color="azul" icon="guardar" texto="Guardar" (accion)="save()" [disabled]="countCheck() == 0" />
+
+</div>
+
+@if (haveData()) {
+<app-table-ultimate @fadeInOut [rows]="dataList()" [columns]="header()" [withFiltro]="true" [altoContainer]="450"
+    [withDetails]="true" [activeMobileMode]="false">
+    <ng-template #customActions let-row>
+        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+    </ng-template>
+</app-table-ultimate>
+}
+
+
+<ng-template #checkOperations let-row let-column>
+    <div class="text-center pt-1">
+        <app-check-box [id]="`checkbox_${row.idListTsi}`" [name]="`checkbox_${row.idListTsi}`"
+            [(binding)]="row.selected" (bindingChange)="add(row.numite, $event)" />
+    </div>
+</ng-template>

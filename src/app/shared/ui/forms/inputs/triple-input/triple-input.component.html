@@ -1,0 +1,109 @@
+@if (isVertical()) {
+<label for="{{'id_' + label()}}" [style.min-width]="wlabel() + 'px'"> {{label()}} @if (isRequired()) {<span
+        class="fw-bold text-danger">(*)</span>}</label>
+}
+<div class="d-flex align-items-center">
+    @if (!isVertical()) {
+    <label for="{{'id_' + label()}}" [style.min-width]="wlabel() + 'px'"> {{label()}} @if (isRequired()) {<span
+            class="fw-bold text-danger">(*)</span>}</label>
+    }
+    <div class="content me-1">
+        @if (show()) {
+
+        @if (type() == 'select') {
+
+        <select class="form-select" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [(ngModel)]="value" [disabled]="disabled1()"
+            id="{{'id_' + label()}}" name="{{'id_' + label()}}" (change)="emitirChange()">
+            @if (withTodos()) {
+            <option [value]="typeKey() == 'number' ? -1 : ''">Todos</option>
+            }
+            @for (item of lista(); track $index) {
+            @if (!keyCodigo()) {
+            <option [value]="item"> {{ item }}</option>
+            }
+            @if (keyCodigo()) {
+            <option [value]="item[keyCodigo()]"> {{ joinInfo() ? item[keyCodigo()] + ' - ' + item[keyDescri()] :
+                item[keyDescri()]}}</option>
+            }
+            }
+        </select>
+        }
+        @else if (type() == 'input') {
+            <input [type]="subtype()" class="form-control show-input" (blur)="blur1()?.();" (keyup.enter)="enter1()?.()"
+            [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [disabled]="disabled1()" [(ngModel)]="value"
+            id="{{'id_' + label()}}" name="{{'id_' + label()}}" [attr.maxlength]="maxLength()">
+
+        }
+        @else {
+        <input type="text" class="form-control show-input" (blur)="blur1()?.();" (keyup.enter)="enter1()?.()"
+            [appDecimal]="formatNumber()" onlyNumberFlex
+            [attr.data-active-focus]="activeFocus() == false ? 'false' : ''" [ngClass]="'text-' + position()"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [disabled]="disabled1()" [(ngModel)]="value"
+            id="{{'id_' + label()}}" name="{{'id_' + label()}}" [attr.maxlength]="maxLength()">
+        }
+
+        }
+
+    </div>
+
+    <div class="content me-1">
+        <input type="text" class="form-control show-input" (blur)="blur2()?.()" (keyup.enter)="enter2()?.()"
+            [appDecimal]="formatNumber()" onlyNumberFlex
+            [attr.data-active-focus]="activeFocus() == false ? 'false' : ''" [ngClass]="'text-' + position()"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [disabled]="disabled2()" [(ngModel)]="value2"
+            id="{{'id_' + label() + '0002'}}" name="{{'id_' + label() + '0002'}}" [attr.maxlength]="maxLength2()">
+    </div>
+
+    <div class="content me-1">
+        <input type="text" class="form-control show-input" (blur)="blur3()?.()" (keyup.enter)="enter3()?.()"
+            [appDecimal]="formatNumber()" onlyNumberFlex
+            [attr.data-active-focus]="activeFocus() == false ? 'false' : ''" [ngClass]="'text-' + position()"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [disabled]="disabled3()" [(ngModel)]="value3"
+            id="{{'id_' + label() + '0003'}}" name="{{'id_' + label() + '0003'}}" [attr.maxlength]="maxLength3()">
+    </div>
+
+
+    <!-- <div class="w-100">
+        <div class="content position-relative me-2">
+        @if (tipoInput2() == 2) {
+        <select class="form-select" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [(ngModel)]="value" [disabled]="disabled2()"
+            id="{{'id_content' + label()}}" name="{{'id_content' + label()}}" (change)="emitirChange()" (focus)="invalidInput.set(false)">
+            @if (withTodos()) {
+            <option [value]="typeKey() == 'number' ? -1 : ''">Todos</option>
+            }
+            @for (item of lista(); track $index) {
+            <option [value]="item[keyCodigo()]"> {{ joinInfoReal() ? item[keyCodigo()] + ' - ' + item[keyDescri()] :
+                item[keyDescri()]}}</option>
+            }
+        </select>
+        }
+        @if (tipoInput2() == 1) {
+        <input type="text" class="form-control" (blur)="blur2()?.()" (keyup.enter)="enter2()?.()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [disabled]="disabled2()" id="{{'id_content' + label()}}"
+            [(ngModel)]="value2"
+            name="{{'id_content' + label()}}" [attr.maxlength]="maxLength()" (focus)="invalidInput.set(false)">
+        }
+        @if (withBuscar2()) {
+        <button class="btn btn-dark boton-buscar fs-7" (click)="accion2.emit()">
+            <i class="fa fa-search"></i>
+        </button>
+        }        
+        @if (invalidInput()) {
+        <div class="infoBox" @fadeInOut><i class="fas fa-exclamation-triangle fs-9 text-danger"></i> Ocurrió un
+            error: El campo es obligatorio, asegúrese de ingresar datos válidos.</div>
+        }
+
+    </div>
+    </div>
+     -->
+</div>

@@ -1,0 +1,18 @@
+<app-md-generico [title]="title" (continuar)="send()" >
+
+    <ng-template #body>
+
+        <div class="pt-3">
+            @if (haveData()) {
+            <app-table-ultimate [rows]="dataList()" [columns]="header" [withCheckbox]="true" [activeMobileMode]="false"
+                [(selectItems)]="selected" [withFiltro]="true" [altoContainer]="320" >
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+            }
+        </div>
+
+    </ng-template>
+
+</app-md-generico>

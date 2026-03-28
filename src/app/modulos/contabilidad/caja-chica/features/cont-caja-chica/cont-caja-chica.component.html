@@ -1,0 +1,154 @@
+@let rs = resources;
+@let st = store.data();
+@if (!isModal()) {
+<div class="d-flex flex-column flex-sm-row flex-wrap gap-sm-1 py-2">
+    <app-button icon="atras" color="negro" texto="Atras" (accion)="back()" atajo="b" />
+</div>
+}
+
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="px-3">
+            <fieldset>
+                <legend class="fs-7">Contabilización de {{tipo()}}</legend>
+                <div class="row">
+                    <app-ui-info-reg-compras [wlabel]="wlabel" [asiento]="st.asiento" [periodo]="st.periodo"
+                        [mes]="st.mes" [situac]="st.situac" [text]="null" [size]="18" />
+                    <div class="col-md-4 col-lg-3 {{padding}}">
+                        <app-input label="N° Caja" [wlabel]="wlabel"
+                            [value]="`${st.tipo}${st.docume ? `-${st.docume}` : ''}`" [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-4 col-lg-2 {{padding}}">
+                        <app-input label="F. Emisión" [wlabel]="wlabelH" [(value)]="st.femisi" type="date"
+                            [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-4 col-lg-2 {{padding}}">
+                        <app-input label="T.Cambio" [wlabel]="wlabelH" [value]="st.tcambio | number: '1.3-3'"
+                            [allDisabled]="true" position="end" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-5 {{padding}}">
+                        <app-doble-input label="Usuario" [wlabel]="wlabel" [value]="st.usuari" [value2]="st.nomuser"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="row px-3 pt-3 pb-3">
+
+                <div class="col-md-7">
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Libro" [wlabel]="wlabel" [(value)]="st.libro" [tipoInput2]="2"
+                            [lista]="rs.lstLibros()" keyCodigo="codlib" keyDescri="descri" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Personal" [wlabel]="wlabel" [(value)]="st.codper" [value2]="st.personal"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Centro de costo" [wlabel]="wlabel" [(value)]="st.ccosto"
+                            [value2]="st.ccostoDesc" [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Medio de pago" [wlabel]="wlabel" [(value)]="st.tippago" [tipoInput2]="2"
+                            [lista]="rs.lstMpagos()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="st.concep" [allDisabled]="true" />
+                    </div>
+
+                </div>
+                <div class="col-md-5">
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Moneda" [wlabel]="wlabel" [(value)]="st.moneda" [tipoInput2]="2"
+                            [lista]="rs.lstMonedas()" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Fondo" [wlabel]="wlabel" [(value)]="st.fondo" type="number-format-decimal"
+                            position="end" [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Motivo" [wlabel]="wlabel" [(value)]="st.motivo" [tipoInput2]="2"
+                            [lista]="rs.lstMotivos" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Cta de pago" [wlabel]="wlabel" [(value)]="st.ctapago" [tipoInput2]="2"
+                            [lista]="rs.lstCtapago()" keyCodigo="cuenta" keyDescri="nombre" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Areas" [wlabel]="wlabel" [(value)]="st.codarea" [tipoInput2]="2"
+                            [lista]="rs.lstAreas()" keyCodigo="codarea" keyDescri="desarea" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        @let det = det_store;
+        @if (det.haveData()) {
+        <div class="col-md-12">
+            <app-table-ultimate [rows]="det.detalle()" [columns]="det.tableHeader" [activeMobileMode]="false"
+                [withCheckbox]="true" [(selectItems)]="det.selectedItems">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdownDetalle(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+
+        @if (det.countSelected() > 0) {
+        <div class="pb-1" @fadeInOut>
+            <app-button icon="eliminar" texto="Eliminar" atajo="d" color="gris" (accion)="facade.delete()" />
+            <span class="fs-7 fw-6"> {{det.countSelected()}} registro(s) seleccionados</span>
+        </div>
+        }
+
+        <div class="d-flex justify-content-end flex-column flex-md-row">
+            <div>
+                <app-montos-calcular-cxc [data]="det.totales()" />
+            </div>
+        </div>
+
+        <div class="d-sm-flex flex-column flex-sm-row flex-wrap align-items-center py-2">
+            @if (!det.haveData()) {
+            <app-button @fadeInOut icon="trazabilidad" texto="Cuentas predeterminadas" outline="azul"
+                (accion)="predeterminada()" />
+            }
+            <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="facade.openItem(null)" />
+            <app-button icon="calcular" texto="Calcular" color="gris" (accion)="loadCalculate()" />
+            @if (det.haveData()) {
+            <app-button @fadeInOut icon="marcar" texto="Contabilizar" outline="azul" (accion)="loadContabilizar()" />
+
+            @if (flujo_store.enableFlujocaja() && flujo_store.haveFlujocaja) {
+            <app-button @fadeInOut icon="marcar" texto="Flujo de caja" outline="azul" (accion)="openFlujo()" />
+            }
+
+            <div @fadeInOut class="fs-6 fw-bold text-center py-1 py-lg-0 px-3">
+                Items: {{det.count()}}
+            </div>
+
+            }
+        </div>
+
+    </div>
+
+</div>

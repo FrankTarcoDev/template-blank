@@ -1,0 +1,184 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "src/app",
+    "paths": {
+      "@environment/*": [
+        "../environments/*"
+      ],
+      "@shared/*": [
+        "shared/*"
+      ],
+      "@layout/*": [
+        "layouts/*"
+      ],
+      "@auth/*": [
+        "auth/*"
+      ],
+      "@dashboard/*": [
+        "modulos/dashboard/*"
+      ],
+      "@archivos/*": [
+        "modulos/archivos/*"
+      ],
+      "@archivo-shared/*": [
+        "modulos/archivos/archivos-shared/*"
+      ],
+      "@tipo-cambio/*": [
+        "modulos/archivos/tipo-cambio/*"
+      ],
+      "@articulo/*": [
+        "modulos/archivos/articulo/*"
+      ],
+      "@cliente/*": [
+        "modulos/archivos/cliente/*"
+      ],
+      "@proveedor/*": [
+        "modulos/archivos/proveedor/*"
+      ],
+      "@transportista/*": [
+        "modulos/archivos/transportista/*"
+      ],
+      "@subcentro-costo/*": [
+        "modulos/archivos/subcentro-costo/*"
+      ],
+      "@contacto/*": [
+        "modulos/archivos/contacto/*"
+      ],
+      "@directive/*": [
+        "directivas/*"
+      ],
+      "@configuracion/*": [
+        "modulos/configuracion/*"
+      ],
+      "@entidades/*": [
+        "modulos/configuracion/entidades/*"
+      ],
+      "@condicion-pago/*": [
+        "modulos/configuracion/condicion-pago/*"
+      ],
+      
+      "@contabilidad/*": [
+        "modulos/contabilidad/*"
+      ],
+      
+      "@contabilidad-shared/*": [
+        "modulos/contabilidad/shared/*"
+      ],
+      "@contabilidad-configuracion/*": [
+        "modulos/contabilidad/configuracion/*"
+      ],
+
+      "@contabilidad-modals/*": [
+        "modulos/contabilidad/modals/*"
+      ],
+
+      "@contabilidad-configuracion-operaciones/*": [
+        "modulos/contabilidad/configuracion/operaciones/*"
+      ],
+
+      "@contabilidad-configuracion-periodos-contables/*": [
+        "modulos/contabilidad/configuracion/periodos-contables/*"
+      ],
+
+      "@contabilidad-configuracion-tipos-analitica/*": [
+        "modulos/contabilidad/configuracion/tipos-analitica/*"
+      ],
+
+      "@contabilidad-configuracion-proyectos/*": [
+        "modulos/contabilidad/configuracion/proyectos/*"
+      ],
+
+      "@contabilidad-configuracion-centro-costo/*": [
+        "modulos/contabilidad/configuracion/centro-costo/*"
+      ],
+
+      "@contabilidad-configuracion-sub-centro-costo/*": [
+        "modulos/contabilidad/configuracion/sub-centro-costo/*"
+      ],
+
+      "@contabilidad-configuracion-libros-contables/*": [
+        "modulos/contabilidad/configuracion/libros-contables/*"
+      ],
+
+      "@contabilidad-configuracion-cuentas-libros/*": [
+        "modulos/contabilidad/configuracion/cuentas-x-libro/*"
+      ],
+
+      "@contabilidad-configuracion-tipo-documento/*": [
+        "modulos/contabilidad/configuracion/tipo-documento/*"
+      ],
+
+      "@contabilidad-configuracion-motivo-destino/*": [
+        "modulos/contabilidad/configuracion/motivo-destino/*"
+      ],
+
+      "@contabilidad-configuracion-cheque/*": [
+        "modulos/contabilidad/configuracion/cheque/*"
+      ],
+
+      "@contabilidad-configuracion-ubicaciones/*": [
+        "modulos/contabilidad/configuracion/ubicaciones/*"
+      ],
+
+      "@mantener-asiento/*": [
+        "modulos/contabilidad/mantener-asiento/*"
+      ],
+      "@registro-compras/*": [
+        "modulos/contabilidad/registro-compras/*"
+      ],
+      "@caja-chica/*": [
+        "modulos/contabilidad/caja-chica/*"
+      ],
+      "@plan-cuentas/*": [
+        "modulos/archivos/plan-cuentas/*"
+      ],
+      "@comercial/*": [
+        "modulos/comercial/*"
+      ],
+      "@comercial-modals/*": [
+        "modulos/comercial/modals/*"
+      ],
+      "@cotizacion/*": [
+        "modulos/comercial/cotizacion/*"
+      ],
+      "@cuentas-cobrar/*": [
+        "modulos/cuenta-por-cobrar/*"
+      ],
+      "@consultas/*": [
+        "modulos/cuenta-por-cobrar/consultas/*"
+      ],
+      "@estado-cuenta-cxc/*": [
+        "modulos/cuenta-por-cobrar/consultas/estado-cuenta/*"
+      ],
+      "@aviso-vencimiento-cxc/*": [
+        "modulos/cuenta-por-cobrar/soporte/aviso-vencimiento/*"
+      ],
+      "@cuentas-pagar/*": [
+        "modulos/cuenta-por-pagar/*"
+      ],
+    },
+    "outDir": "./dist/out-tsc",
+    "strict": false,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

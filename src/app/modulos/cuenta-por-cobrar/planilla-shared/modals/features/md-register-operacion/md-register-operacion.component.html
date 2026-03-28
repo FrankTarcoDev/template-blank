@@ -1,0 +1,106 @@
+<app-md-generico [title]="isEdit ? 'Modificar operación' :'Nueva operación'" [type]="isEdit ? '6' : '4'"
+    (continuar)="adicionar()">
+
+    <ng-template #body>
+        @if(canViewReferencia()){
+        <div @fadeInOut class="d-flex flex-column flex-sm-row flex-wrap pb-2">
+            <app-button texto="Referencia simple" icon="trazabilidad" outline="azul" [inputButton]="true"
+                (accion)="openReferencia()" />
+        </div>
+        }
+        <div class="row py-2 px-2">
+            <div class="col-12 col-lg-8">
+
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        @let operaciones = operacionesList();
+                        <app-doble-input label="Operación" [(value)]="sender.codban" [wlabel]="100"
+                            [lista]="operaciones" [tipoInput2]="2" [withTodos]="false" keyCodigo="codban"
+                            keyDescri="descri" [joinInfo]="true" (valueChange)="onChangeOperacion()" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input label="Medio de pago" [(value)]="sender.tipdep"
+                            (valueChange)="onChangeMedioPago()" [wlabel]="100" [tipoInput2]="2" [joinInfo]="true"
+                            [lista]="mediosPagoList()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="O.P" [wlabel]="100" [maxLength]="20" [(value)]="sender.op" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="Moneda" [wlabel]="100" [disabled]="true" type="select"
+                            [(value)]="sender.tipmon" (valueChange)="onChangeMoneda()" [withTodos]="false"
+                            [lista]="monedas" [joinInfo]="true" keyCodigo="codmon" keyDescri="desmon" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="Importe" [wlabel]="100" [blur]="blurImporte" type="number-format-decimal"
+                            position="end" [(value)]="sender.monto" />
+                    </div>
+                    @if(isProyecRequired()){
+                    <div class="col-md-12">
+                        <app-doble-input label="Proyecto" [(value)]="sender.proyec" [wlabel]="100" [tipoInput2]="2"
+                            [joinInfo]="true" [lista]="proyectosList()" keyCodigo="codigo" keyDescri="descri"
+                            [withTodos]="false" />
+                    </div>
+                    }
+                </div>
+                @if(canViewReferencia()){
+                <div class="row mt-2 mx-0 pe-0">
+                    <div class="col-12 border border-secondary rounded-2">
+                        <div class="row pt-2">
+                            <app-doble-input label="Intercutor comercial" [disabled1]="true" [disabled2]="true"
+                                [value]="sender.codigo" [value2]="sender.razon" [wlabel]="100" />
+                        </div>
+
+                        <div class="row mb-1">
+                            <app-doble-input label="T. Documento" [disabled1]="true" [disabled2]="true"
+                                [value]="sender.tdocum" [tipoInput2]="2" [wlabel]="100" [joinInfo]="true"
+                                [lista]="documentosList()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+                        </div>
+                        <div class="row pb-2">
+                            <div class="col-lg-6 mb-lg-0 mb-1">
+                                <app-input label="Serie" [wlabel]="100" [disabled]="true" [value]="sender.serie" />
+                            </div>
+                            <div class="col-lg-6">
+                                <app-input label="Número" [wlabel]="100" [disabled]="true" [value]="sender.numero" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                }
+
+            </div>
+
+            <div class="col-12 col-lg-4 pt-2 pt-lg-0">
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-input label="Tipo de cambio" type="number-format-decimal" formatNumber="1.3-3"
+                            position="end" [wlabel]="100" [disabled]="true" [(value)]="sender.tcambio" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <app-input label="Deposito MN" [wlabel]="100" [(value)]="sender.impor01"
+                            [blur]="onChangeDeposito" position="end" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="Deposito ME" [wlabel]="100" [(value)]="sender.impor02"
+                            [blur]="onChangeDeposito" position="end" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="D/H" [wlabel]="100" type="select" [withTodos]="false" [lista]="dhList"
+                            [joinInfo]="true" keyCodigo="codigo" keyDescri="descri" [(value)]="sender.dh" />
+                    </div>
+
+                    @if(viewAlert()){
+                    <div class="w-auto d-flex justify-content-end my-3">
+                        <app-alerta
+                            mensaje="Atención: Para la provisión de anticipos, garantías o devoluciones, el DH se asigna al Haber. En el caso de los préstamos, debe registrarse en el Debe." />
+                    </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>

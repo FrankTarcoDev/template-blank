@@ -1,0 +1,55 @@
+<div class="pt-2">
+    <app-button icon="agregar" texto="Nuevo" atajo="n" color="verde" (accion)="openRegister()" />
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+
+        <div class="col-lg-6 pt-2">
+            <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="150" [(value)]="tipinv"
+                [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv"
+                [firstItemDefault]="true" [validaLista]="true" (valueChange)="changeTipInv()" />
+        </div>
+
+
+        <div class="pt-4">
+            <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+                <app-tab-item [id]="dataTab()['clase'].active" [title]="dataTab()['clase'].title">
+                    <ng-template>
+                        @if (haveData()) {
+                        <app-table-ultimate [rows]="lstClases()" [columns]="tableHeader[key.CLASE]" [withFiltro]="true"
+                            [altoContainer]="315" titleTabla="Clase" [withDetails]="true"
+                            [rendered]="condicionCeldas[key.CLASE]" [identifier]="['clase']"
+                            (rowEvent)="rowEvent($event)">
+                            <ng-template #customActions let-row>
+                                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                            </ng-template>
+                        </app-table-ultimate>
+                        }
+                    </ng-template>
+                </app-tab-item>
+
+                @if (clase()) {
+                <app-tab-item [id]="dataTab()['codigo'].active" [title]="dataTab()['codigo'].title">
+                    <ng-template>
+                        <div class="position-relative pt-2">
+                            <span class="fw-bold fs-7">{{titleClase()}}</span>
+                            <app-table-ultimate [rows]="lstCodigos()" [columns]="tableHeader[key.CODIGO]"
+                                titleTabla="Código" [identifier]="['codigo']" [altoContainer]="355" [withHeight]="true"
+                                [rendered]="condicionCeldas[key.CODIGO]" [withFiltro]="true"
+                                (rowEvent)="rowEvent($event)">
+                                <ng-template #customActions let-row>
+                                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                                </ng-template>
+                            </app-table-ultimate>
+                        </div>
+                    </ng-template>
+                </app-tab-item>
+                }
+            </app-nav-tabs>
+        </div>
+    </div>
+</div>

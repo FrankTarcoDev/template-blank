@@ -1,0 +1,38 @@
+<app-md-generico [title]="title" type="5" [showAlerta]="true" [isModal]="isModal()" [scrollable]="isModal()">
+    <ng-template #body>
+        <div class="d-flex flex-column justify-content-between flex-sm-row pt-1 pt-sm-0 pb-3">
+            <app-button texto="Nuevo" icon="agregar" color="verde" (accion)="openRegister()" class="pb-1 pb-sm-0" />
+            <app-button texto="Historial eliminación" icon="refresh" color="negro" (accion)="openAuditoria()" />
+        </div>
+
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="tipinv"
+                        [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv"
+                        (changeInput)="dataList.set([])" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 {{padding}}">
+                    <app-doble-input label="Artículo" [wlabel]="wlabel" [(value)]="codart" [(value2)]="desart"
+                        [withBuscar2]="true" [enter1]="actionArticulos" [enter2]="actionArticulos"
+                        (accion2)="actionArticulos()" />
+                </div>
+            </div>
+        </div>
+
+        @if (haveData()) {
+        <div class="col-12 pt-3">
+            <app-table-ultimate [rows]="dataList()" [columns]="tableHeader()" [titleTabla]="titleTabla"
+                [withDetails]="true" [altoContainer]="altoContainer()" [rendered]="condicionesCeldas"
+                (rowEvent)="rowEvent($event)">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

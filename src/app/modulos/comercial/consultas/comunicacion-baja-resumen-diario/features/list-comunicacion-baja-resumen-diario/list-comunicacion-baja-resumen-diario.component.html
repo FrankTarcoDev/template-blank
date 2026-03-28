@@ -1,0 +1,93 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="findAll()" />
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title()" [showAlerta]="isResumen()"
+                textAlerta="La consulta puede contener máximo 500 comprobantes." [(withFiltro)]="withFiltro"
+                [hasData]="haveData()" />
+        </div>
+
+        <div class="row" [@dropdownAnimation]="claseFiltro()">
+            <div class="col-md-4 col-lg-3 ps-xl-3">
+                <app-list-situaciones [data]="situacionesArray" [keyid]="'codigo'" [keydesc]="'descri'"
+                    [indexSelected]="indices()" [(dataselected)]="sender().estado" />
+            </div>
+
+            <div class="col-md-8 col-lg-9">
+                <div class="row {{padding}}">
+                    <div class="col-lg-7">
+                        <label>Fecha de generación</label>
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-lg-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="sender().fgdesde"
+                                    [disabled]="sender().fgenTodos" position="center" />
+                            </div>
+
+                            <div class="col-8 col-sm-7 col-lg-5">
+                                <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="sender().fghasta"
+                                    [disabled]="sender().fgenTodos" position="center" />
+                            </div>
+
+                            <div class="col-2">
+                                <app-check-box [id]="'fgenTodos-checkbox'" [name]="'fgenTodos-checkbox'"
+                                    [label]="'Todos'" [value]="'fgenTodos'" [(binding)]="sender().fgenTodos"
+                                    (bindingChange)="changeFechaFiltro('fgenTodos', $event)" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div class="col-lg-7">
+                        <label>Fecha de resumen</label>
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-lg-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="sender().fedesde"
+                                    [disabled]="sender().femiTodos" position="center" />
+                            </div>
+
+                            <div class="col-8 col-sm-7 col-lg-5">
+                                <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="sender().fehasta"
+                                    [disabled]="sender().femiTodos" position="center" />
+                            </div>
+
+                            <div class="col-2">
+                                <app-check-box [id]="'femiTodos-checkbox'" [name]="'femiTodos-checkbox'"
+                                    [label]="'Todos'" [value]="'femiTodos'" [(binding)]="sender().femiTodos"
+                                    (bindingChange)="changeFechaFiltro('femiTodos', $event)" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if(isResumen()){
+                <div class="row {{padding}}">
+                    <div class="col-lg-7">
+                        <label>Tipo de resumen</label>
+                        <app-list-option type="radio" position="column" [(value)]="sender().tipo"
+                            [lista]="tiposResumenRadioList" keyCodigo="codigo" keyDescri="descri" />
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row {{padding}}">
+                    <div class="col-lg-7">
+                        <label>Tipo de comunicación de baja</label>
+                        <app-list-option type="radio" position="column" [(value)]="sender().tipo"
+                            [lista]="tiposComunicacionBajaRadioList" keyCodigo="codigo" keyDescri="descri" />
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        @if (haveData()) {
+        <app-data-comunicacion-baja-y-resumen-diario [dataList]="dataList()" [tableHeader]="tableHeader()"
+            [titleTabla]="titleTabla()" [isResumen]="isResumen()" [altoContainer]="altoContainer()"
+            (emitirRefresh)="findAll()" />
+        }
+    </div>
+</div>

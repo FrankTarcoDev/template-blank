@@ -1,0 +1,59 @@
+<div class="{{classContainer()}} row">
+
+    <div class="col-md-6">
+        @let padding = paddingBottom();
+        <div class="{{padding}}">
+            <app-doble-input label="Serie N°" [(value)]="sender().serie" [wlabel]="wlabel" [tipoInput2]="2"
+                [lista]="lstSeries()" keyCodigo="series" keyDescri="descri" [withTodos]="false" [disabled1]="disabled()"
+                [disabled2]="disabled()" />
+        </div>
+
+        <div class="{{padding}}">
+            <app-doble-input label="Moneda" [(value)]="sender().moneda" [wlabel]="wlabel" [tipoInput2]="2"
+                [lista]="lstMonedas()" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                [disabled1]="disabled()" [disabled2]="disabled()" (changeInput)="blurFemisi()?.()" />
+        </div>
+
+        <div class="{{padding}}">
+            <app-doble-input-buscar label="Proveedor" [(valuecod)]="sender().codpro" [(valuedes)]="sender().razonc"
+                [(disabled)]="sender().disabledProveedor" [wlabel]="wlabel" type="proveedor" [withBuscar2]="true"
+                [allDisabled]="disabled()" />
+        </div>
+
+        <div class="{{padding}}">
+            <app-doble-input-buscar label="Cuenta Ret." [(valuecod)]="sender().cuentaret"
+                [(valuedes)]="sender().descuentaret" [(disabled)]="sender().disabledCuentaRet" [wlabel]="wlabel"
+                type="cuenta" [lista]="lstCuentas()" [withBuscar2]="true" [allDisabled]="accountMode()" />
+        </div>
+
+        <div class="{{padding}}">
+            <app-doble-input-buscar label="Cuenta IGV" [(valuecod)]="sender().cuentaigv"
+                [(valuedes)]="sender().descuentaigv" [(disabled)]="sender().disabledCuentaIgv" [wlabel]="wlabel"
+                type="cuenta" [lista]="lstCuentas()" [withBuscar2]="true" [allDisabled]="accountMode()" />
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        @if (showNumero()) {
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Número" [(value)]="sender().numero" [wlabel]="wlabel" type="number-integer"
+                [allDisabled]="disabled()" />
+        </div>
+        }
+
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Fecha de emisión" [(value)]="sender().femisi" [wlabel]="wlabel" type="date"
+                [blur]="blurFemisi()" [allDisabled]="accountMode()" />
+        </div>
+
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Tipo de cambio" [(value)]="sender().tcambio" [wlabel]="wlabel" position="end"
+                [allDisabled]="true" />
+        </div>
+
+    </div>
+
+
+</div>

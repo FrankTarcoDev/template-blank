@@ -1,0 +1,39 @@
+.console-wrapper {
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.console-header {
+  background: #111827;
+  border-bottom: 1px solid #1e293b;
+}
+
+.console-body {
+  background: #0f172a;
+  max-height: 300px;
+  overflow: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+}
+
+.console-body.expanded {
+  max-height: 600px;
+}
+
+.console-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.console-body::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}

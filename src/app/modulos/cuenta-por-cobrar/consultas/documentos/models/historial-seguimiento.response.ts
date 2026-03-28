@@ -1,0 +1,30 @@
+export class HistorialSeguimientoResponse {
+    id_cia?: string
+    numint?: number
+    numite?: number
+    codcli?: string
+    razonc?: string
+    docume?: string
+    serie?: string
+    numero?: string
+    femisi?: string
+    fvenci?: string
+    fcance?: any
+    codban?: string
+    desban?: any
+    codubi?: string
+    desubi?: string
+    tipmon?: string
+    importe?: number
+    importemn?: number
+    importeme?: number
+    hcreac?: string
+    hactua?: string
+    ucreac?: string
+    usuari?: any
+    nomucreac?: string
+    nomusuari?: any
+    observ?: any
+    fcreac?: string
+    factua?: string
+}

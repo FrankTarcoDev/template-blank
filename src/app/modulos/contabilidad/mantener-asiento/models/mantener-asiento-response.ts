@@ -1,0 +1,47 @@
+export class MantenerAsientoResponse {
+    id_cia?: number;
+    periodo?: number;
+    mes?: number;
+    libro?: string;
+    asiento?: number;
+    concep?: string;
+    codigo?: string;
+    nombre?: string;
+    motivo?: string;
+    tasien?: number;
+    moneda?: string;
+    fecha?: string;
+    tcamb01?: number;
+    tcamb02?: number;
+    ncontab?: number;
+    situac?: number;
+    usuari?: string;
+    fcreac?: string;
+    factua?: string;
+    usrlck?: string;
+    codban?: string;
+    referencia?: string;
+    girara?: string;
+    serret?: string;
+    numret?: number;
+    ucreac?: string;
+    codflu?: string;
+    coduni?: string;
+    desflu?: string;
+    desuni?: string;
+    desban?: string;
+    importe?: number;
+    topera?: number;
+    desopera?: string;
+    cheque?: string;
+    uactua?: string;
+    uconta?: string;
+    nomucreac?: string;
+    nomuactua?: string;
+    nomuconta?: string;
+    fconta?: string;
+    hcreac?: string;
+    hactua?: string;
+    hconta?: string;
+    tiptra?:string; // SOLO PARA RRHH
+}

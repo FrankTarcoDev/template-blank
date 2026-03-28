@@ -1,0 +1,14 @@
+<div class="form-check form-switch d-flex align-items-center">
+    <input class="form-check-input" type="checkbox" role="switch" [checked]="_checked" [ngClass]="currentColor()"
+        (change)="toggle($event)" [id]="`toogle-${id()}`">
+
+    <span class="switch-circle">
+        <i [class]="currentIcon()"></i>
+    </span>
+
+    @if (currentLabel()) {
+    <label class="label-toggle" [for]="`toogle-${id()}`">
+        {{ currentLabel() }}
+    </label>
+    }
+</div>

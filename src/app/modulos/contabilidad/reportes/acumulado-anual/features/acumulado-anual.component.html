@@ -1,0 +1,33 @@
+<div class="px-2">
+          <div class="row bg-white rounded-2 shadow-sm py-2">
+              <div class="w-100">
+                  <app-header [title]="title()" [withFiltro]="false" [showFiltro]="false" />
+              </div>
+
+              <div class="col-md-12 {{padding}}">
+                   <app-button color="gris" icon="imprimir" texto="Imprimir" (accion)="print()" />
+                    <app-button color="verde" icon="excel" texto="&nbsp;&nbsp;&nbsp;&nbsp;Excel&nbsp;&nbsp;&nbsp;&nbsp;" (accion)="download()" />
+              </div>
+
+              <div class="row ps-lg-4 pt-2">
+                <div class="col-md-12 col-lg-8">
+                    <div class="row">
+                        <div class="col-lg-4 {{padding}}" >
+                      <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" type="number-integer" [maxLength]="4" />
+                    </div>
+
+                    <div class="col-lg-3 {{padding}} pe-lg-0" >
+                      <app-input label="Nivel" [wlabel]="wlabel" [(value)]="nivel" type="number" />
+                    </div>
+                    </div>
+                  
+                    <div class="col-lg-7 {{padding}}" >
+                      <app-input label="Moneda" [wlabel]="wlabel" [(value)]="moneda" type="select" [lista]="lstMonedas" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                      [firstItemDefault]="true" />
+                    </div>
+                </div>
+              </div>
+
+
+          </div>
+      </div>

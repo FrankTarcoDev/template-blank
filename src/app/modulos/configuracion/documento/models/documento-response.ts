@@ -1,0 +1,37 @@
+export class DocumentoResponse {
+    id_cia?: any;
+    codigo?: number;
+    series?: string;
+    tipinv?: number;
+    codalm?: number;
+    codsuc?: number;
+    libro?: string;
+    cuenta?: any;
+    docid?: number;
+    docdef?: boolean;
+    descri?: string;
+    correl?: number;
+    nomser?: string;
+    swcorr?: string;
+    usuari?: string;
+    fcreac?: any;
+    factua?: string;
+    activo?: boolean;
+    lpt?: number;
+    compago?: string;
+    kardex?: string;
+    canitem?: number;
+    filart?: any;
+    visachkcred?: string;
+    despoblapro?: string;
+    actcorr?: number;
+    docelec?: boolean;
+    tipimp?: any;
+    sucursal?: string;
+    glosa?: any;
+    clases?: any[];
+    serieDefaultComercial?: boolean;
+    serieDefaultVenta?: boolean;
+    serieDefaultExtemporaneo?: boolean;
+    motrel?: any;
+}

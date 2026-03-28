@@ -1,0 +1,93 @@
+@if(hasAccess()){
+<li [@.disabled]="!isSidebarActuallyOpen" (mouseenter)="onItemMouseEnter($event)" (mouseleave)="onItemMouseLeave()">
+  <div class="d-flex align-items-center justify-content-between pt-2 pb-2 px-2 item-sidebar" (click)="toggle()"
+    (mousedown)="onMiddleClick($event)" (contextmenu)="onRightClick($event)"
+    [routerLink]="(!item().submenu?.length && item().path) ? item().path : null" [routerLinkActive]="'active-route'"
+    [class.cursor-pointer]="item().submenu?.length == 0" [class.cursor-drow]="item().submenu?.length > 0">
+    <span>
+      @if (item().title) {
+      <i [class]="(item().icon ? item().icon : '') + (isSidebarActuallyOpen ? ' me-1' : ' me-1 ms-2')"></i>
+      <span class="sidebar-text" [class.sidebar-text--hidden]="!isSidebarActuallyOpen">
+        {{ item().title }}
+      </span>
+      }
+    </span>
+    @if (item().submenu.length > 0) {
+    <i class="fas sidebar-chevron" [class.sidebar-chevron--hidden]="!isSidebarActuallyOpen" [ngClass]="{
+           'fa-chevron-down': isOpen(),
+           'fa-chevron-right': !isOpen()
+         }"></i>
+    }
+  </div>
+  @if (isOpen() && item().submenu?.length && isSidebarActuallyOpen) {
+  <ul class="list-unstyled ms-3" @dropdownAnimation>
+    @for (child of item().submenu; track $index) {
+    <app-menu-item [item]="child" [level]="level() + 1" [isSidebarOpen]="!isSidebarActuallyOpen" />
+    }
+  </ul>
+  }
+
+  @if (showFlyout()) {
+  <div class="sidebar-flyout" [style.top.px]="flyoutY()" [style.max-height]="'calc(100dvh - ' + flyoutY() + 'px - 8px)'"
+    [style.--flyout-accent]="accentColor" (mouseenter)="onFlyoutMouseEnter()" (mouseleave)="onFlyoutMouseLeave()">
+    <div class="flyout-header">
+      <i [class]="(item().icon || '') + ' flyout-header-icon'"></i>
+      <span class="flyout-header-title">{{ item().title }}</span>
+      @if (codAcceso()) {
+      <span class="flyout-header-acceso">{{ codAcceso().split(': ')[1] }}</span>
+      }
+    </div>
+    @if (item().submenu?.length > 0) {
+    <ul class="list-unstyled flyout-items">
+      @for (child of item().submenu; track $index) {
+      @if (hasAccess(child)) {
+      <li class="flyout-group">
+        <div class="flyout-item" [class.flyout-item-has-children]="child.submenu?.length > 0"
+          [class.flyout-item-expanded]="isFlyoutChildExpanded(child)" [routerLink]="manejarRuta(child)"
+          [routerLinkActive]="child.submenu?.length ? '' : 'flyout-item-active'"
+          (click)="onFlyoutItemClick(child, $event)" (mousedown)="onFlyoutItemMiddleClick($event, child)"
+          (contextmenu)="onFlyoutItemRightClick($event, child)" (mouseenter)="showChildTooltip($event, child)"
+          (mouseleave)="hideChildTooltip()">
+          @if (child.icon) {
+          <i [class]="child.icon + ' flyout-item-icon'"></i>
+          }
+          <span class="flyout-item-label">{{ child.title }}</span>
+          @if (child.submenu?.length > 0) {
+          <i class="fas flyout-chevron" [class.fa-chevron-down]="isFlyoutChildExpanded(child)"
+            [class.fa-chevron-right]="!isFlyoutChildExpanded(child)"></i>
+          }
+        </div>
+
+        @if (isFlyoutChildExpanded(child) && child.submenu?.length > 0) {
+        <ul class="list-unstyled flyout-subitems">
+          @for (grandchild of child.submenu; track $index) {
+          @if (hasAccess(grandchild)) {
+          <li class="flyout-subitem" [routerLink]="manejarRuta(grandchild)" [routerLinkActive]="'flyout-subitem-active'"
+            (click)="onFlyoutGrandchildClick(grandchild)" (mousedown)="onFlyoutItemMiddleClick($event, grandchild)"
+            (contextmenu)="onFlyoutItemRightClick($event, grandchild)"
+            (mouseenter)="showChildTooltip($event, grandchild)" (mouseleave)="hideChildTooltip()">
+            @if (grandchild.icon) {
+            <i [class]="grandchild.icon + ' flyout-item-icon'"></i>
+            }
+            <span class="flyout-item-label">{{ grandchild.title }}</span>
+          </li>
+          }
+          }
+        </ul>
+        }
+      </li>
+      }
+      }
+    </ul>
+    }
+  </div>
+  }
+</li>
+}
+
+@if (tooltip()?.text) {
+<div class="acceso-tooltip-fixed" [style.left.px]="tooltip()!.x" [style.top.px]="tooltip()!.y">
+  <span class="tooltip-label">{{ tooltip()!.text.split(': ')[0] }}:</span>
+  <span class="tooltip-value">{{ tooltip()!.text.split(': ')[1] }}</span>
+</div>
+}

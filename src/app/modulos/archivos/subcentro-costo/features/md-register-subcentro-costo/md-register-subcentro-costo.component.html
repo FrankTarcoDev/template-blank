@@ -1,0 +1,88 @@
+<app-md-generico [title]="title()" type="5" [showAlerta]="!isUpdate()" [textAlerta]="isUpdate() ? '' : textAlerta"
+    [validaCierre]="isUpdate()" (cerrar)="onCancelar()">
+    <ng-template #body>
+        @let templates = {
+        'general':Cgeneral,
+        'clases':Cclases
+        };
+        <div class="pb-3 d-flex flex-column flex-sm-row justify-content-between">
+            <div>
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    @if (isUpdate()) {
+                    <app-button texto="Guardar y cerrar" icon="guardar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    <app-button texto="Guardar" icon="guardar" color="azul" (accion)="save()" class="pb-1 pb-lg-0" />
+                    <app-button color="rojo" texto="Eliminar" icon="eliminar" (accion)="delete()"
+                        class="pb-1 pb-lg-0" />
+                    }@else {
+                    <app-button texto="Guardar" icon="guardar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button color="amarillo" texto="Cancelar" icon="cancelar" (accion)="onCancelar()" />
+                </div>
+            </div>
+        </div>
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            @for (item of dataTab(); track $index) {
+            <app-tab-item [id]="item.active" [title]="item.title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        <ng-template #Cgeneral>
+            <div class="row pt-2 px-3">
+                @if (!isUpdate()) {
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap px-0">
+                    <app-button [sunatButton]="true" color="negro" texto="Importar de SUNAT"
+                        (accion)="openImportar('sunat')" />
+                    <app-button color="negro" texto="Importar DNI" icon="bajar" (accion)="openImportar('dni')" />
+                </div>
+                }
+                <div class="col-12 col-lg-6 {{padding}}" [class.pt-3]="!isUpdate()">
+                    <app-input [label]="inputs.TIPO_SUBCENTRO.title" [wlabel]="wlabel" type="select"
+                        [(value)]="sender().tipcli" [lista]="tipoList()" [withTodos]="false" keyCodigo="codigo"
+                        keyDescri="descri" [disabled]="isUpdate()" />
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-lg-6 pe-0 {{padding}}">
+                        <app-input [label]="inputs.CODIGO.title" [wlabel]="wlabel" [(value)]="sender().codcli"
+                            [isRequired]="inputs.CODIGO.required" [maxLength]="inputs.CODIGO.len"
+                            [disabled]="isUpdate()" [validaCodigo]="true" />
+                    </div>
+                    <div class="col-12 col-lg-4 {{padding}}">
+                        <app-check-box [id]="'valident'" name="valident" [label]="inputs.VALIDA_IDENTIDAD.title"
+                            value="valident" [(binding)]="sender().valident" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-8 {{padding}}">
+                    <app-input [label]="inputs.APELLIDOS_NOMBRES.title" [wlabel]="wlabel" [(value)]="sender().descri"
+                        [isRequired]="inputs.APELLIDOS_NOMBRES.required" [maxLength]="inputs.APELLIDOS_NOMBRES.len" />
+                </div>
+
+                <div class="col-12 col-lg-6 {{padding}}">
+                    <app-input [label]="inputs.TIPO_IDENTIDAD.title" type="select" [wlabel]="wlabel"
+                        [(value)]="sender().tident" [lista]="identidadesList" [withTodos]="false" keyCodigo="tident"
+                        keyDescri="descri" [isRequired]="inputs.TIPO_IDENTIDAD.required"
+                        [maxLength]="inputs.TIPO_IDENTIDAD.len" (valueChange)="cleanDocumentoIdentidad($event)"
+                        [disabled]="isUpdate()" />
+                </div>
+
+                <div class="col-12 col-lg-6 {{padding}}">
+                    <app-input [label]="inputs.DOCUMENTO_IDENTIDAD.title" type="number" [wlabel]="wlabel"
+                        [(value)]="sender().dident" [isRequired]="inputs.DOCUMENTO_IDENTIDAD.required"
+                        [maxLength]="getMaxLengthDocumento(sender().tident)" />
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #Cclases>
+            <app-tab-subcentro-costo-table [(data)]="sender().clases" [tipcli]="tipcli()" [codcli]="codcli()" />
+        </ng-template>
+    </ng-template>
+</app-md-generico>

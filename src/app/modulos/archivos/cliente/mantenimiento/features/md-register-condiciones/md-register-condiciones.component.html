@@ -1,0 +1,19 @@
+<app-md-generico [title]="title()" (continuar)="save()">
+    <ng-template #body>
+        <div class="row">
+            <div class="col-lg-9 {{padding}}">
+                <app-doble-input label="Cond. Pago" [wlabel]="wlabel" [tipoInput2]="2" [(value)]="sender.codpag"
+                    [lista]="lstCondiciones()" [withTodos]="false" keyCodigo="codpag" keyDescri="despag"
+                    [disabled1]="true" [disabled2]="isUpdate()" [isRequired]="true" />
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <app-switch-activo [valueOff]="false" [valueOn]="true" [(model)]="sender.activo"
+                    id="toggle_active_banco" />
+            </div>
+
+            <div class="col-sm-6 col-lg-12">
+                <app-check-box label="Predeterminado" [(binding)]="sender.predeterminado" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,67 @@
+<app-md-generico [title]="title" (continuar)="save()" type="7"  >
+
+    @let sender = store.header();
+    @let rs = resourcesStore;
+
+    <ng-template #body>
+
+        <div class="px-2 pb-2">
+            <app-ui-info-reg-compras [wlabel]="wlabel" [asiento]="sender.asiento" [situac]="sender.situac"
+                [periodo]="sender.periodo" [mes]="sender.mes" text="" />
+
+            <div class="row {{padding}}">
+                <div class="col-md-12 col-lg-6">
+                    <app-input label="Libro" [wlabel]="wlabel" [(value)]="sender.libro" type="select"
+                        [lista]="rs.lstLibro" keyCodigo="codlib" keyDescri="descri" [withTodos]="false"
+                        [joinInfo]="true" [allDisabled]="true" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 pt-3 pb-2">
+            <app-header-retencion [(sender)]="store.data" [lstCuentas]="rs.lstCuentas()" [lstMonedas]="rs.lstMonedas"
+                [lstSeries]="rs.lstSeries()" [blurFemisi]="blurFemisi" [showNumero]="true" classContainer="px-2"
+                paddingBottom="pb-1" [mode]="mode()" />
+        </div>
+
+        <div class="row px-2 border-top pt-3">
+            <div class="col-lg-3 {{padding}} ">
+                <app-input label="Total de pagos" [wlabel]="wlabel" [allDisabled]="true" [value]="store.totPago() | number:'1.2-2'" position="end" />
+            </div>
+
+            <div class="col-lg-3 {{padding}} ">
+                <app-input label="Total retención" [wlabel]="wlabel" [allDisabled]="true" [value]="store.totRetencion() | number: '1.2-2'" position="end" />
+            </div>
+
+        </div>
+        <div>
+            <app-button color="verde" icon="agregar" texto="Agregar" (accion)="openModal()" />
+        </div>
+
+        <div class="col-md-12 pt-2">
+
+            <app-ui-row-registro-compras-sire [rows]="store.detail()" [columns]="store.tableHeader()"
+                [withCheckbox]="false">
+                <ng-template #options let-row>
+                    <i (click)="deleteApi(row)"
+                        class="fas fa-trash-alt fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Eliminar"></i>
+                </ng-template>
+            </app-ui-row-registro-compras-sire>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template #footer >
+        @if (usecaseUpdate()) {
+            <app-button color="azul" icon="guardar" texto="Guardar" (accion)="save()" />
+        }@else {
+            <app-button outline="azul" icon="marcar" texto="Contabilizar" (accion)="contabilizar()" />
+        }
+    </ng-template>
+</app-md-generico>
+
+<ng-template #inputPago let-row let-column="column">
+    <app-input type="number-format-decimal" [(value)]="row.pago" position="end" [blur]="blurPago" />
+</ng-template>

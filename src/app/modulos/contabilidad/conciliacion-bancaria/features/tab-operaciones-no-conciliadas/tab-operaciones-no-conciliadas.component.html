@@ -1,0 +1,19 @@
+<div>
+    <app-button color="verde" icon="excel" texto="Exportar excel" (accion)="exportExcel()" [disabled]="!haveData()" />
+    <app-button color="azul" icon="guardar" texto="Guardar" (accion)="save()" [disabled]="countCheck() == 0" />
+    <app-button outline="azul" icon="marcar" texto="Contabilizar y conciliar" (accion)="account()" [disabled]="!haveData()" />
+</div>
+
+@if (haveData()) {
+<app-table-ultimate @fadeInOut [rows]="dataList()" [columns]="header()" [withFiltro]="true" [altoContainer]="450"
+    [withDetails]="true" [activeMobileMode]="false">
+</app-table-ultimate>
+}
+
+
+<ng-template #checkOperations let-row let-column>
+    <div class="text-center pt-1">
+        <app-check-box [id]="`checkbox_${row.idListTsi}`" [name]="`checkbox_${row.idListTsi}`"
+            [(binding)]="row.selected_auto" (bindingChange)="add(row.numite, $event)" />
+    </div>
+</ng-template>

@@ -1,0 +1,76 @@
+<app-md-generico [title]="title" (continuar)="save()">
+    <ng-template #body>
+        <div class="row">
+            <div class="col-lg-8 order-2 order-lg-1 {{padding}}">
+                <app-input label="Clase" type="select" [wlabel]="wlabel" [(value)]="sender.clase" [lista]="claseList"
+                    [withTodos]="false" keyCodigo="clase" keyDescri="descri" [firstItemDefault]="true"
+                    (changeInput)="change()" />
+            </div>
+
+            <div class="col-lg-4 order-1 order-lg-2 d-flex d-lg-block justify-content-end {{padding}}">
+                <app-switch-activo valueOff="N" valueOn="S" [id]="'switch_activo_defecto_compras'"
+                    [(model)]="sender.situac" />
+            </div>
+        </div>
+        <div>
+            @if (sender.clase == defectosKey.BIEN_SERVICIO) {
+            <app-input label="Bien y servicio" type="select" [wlabel]="wlabel" [(value)]="sender.valor"
+                [lista]="resource.lstBys()" keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false"
+                [joinInfo]="true" />
+            }
+            @if (sender.clase == defectosKey.MOTIVO) {
+            <app-input label="Motivo" type="select" [wlabel]="wlabel" [(value)]="sender.valor"
+                [lista]="resource.lstMotivos()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                [joinInfo]="true" />
+            }
+            @else if (sender.clase == defectosKey.CONCEPTO) {
+            <app-input label="Concepto" [wlabel]="wlabel" [(value)]="sender.valor" [maxLength]="75" />
+            }
+            @else if (sender.clase == defectosKey.MONEDA_REGISTRO_MANUAL) {
+            <app-input label="Moneda" type="select" [wlabel]="wlabel" [(value)]="sender.valor"
+                [lista]="resource.lstMonedas()" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                [joinInfo]="true" />
+            }
+            @else if (sender.clase == defectosKey.REGIMEN) {
+            <app-input label="Regimen" type="select" [wlabel]="wlabel" [(value)]="sender.valor"
+                [lista]="resource.lstRegimen" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                [joinInfo]="true" />
+            }
+            @else if( sender.clase == defectosKey.CUENTA_GASTO){
+                @let contabilidad = contabilidadStore.sender();
+            <div class="{{padding}}">
+                <app-doble-input-buscar label="Cuenta gasto" [wlabel]="wlabel" [(valuecod)]="contabilidad.cuenta"
+                    [(valuedes)]="contabilidad.descuenta" [(disabled)]="contabilidad.disabledCuenta"
+                    [lista]="resource.lstCuentasGasto()" type="cuenta" [withDetails]="true"
+                    (emitirAdicionalData)="onCuenta($event)" (disabledChange)="disabledCuenta($event)"
+                    [withBuscar]="true" [withBuscar2]="true" />
+            </div>
+
+            <div class="{{padding}}">
+                <app-doble-input-buscar label="Centro costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.ccosto"
+                    [(valuedes)]="contabilidad.desccosto" [(disabled)]="contabilidad.disabledCCosto"
+                    [lista]="resource.lstCentroCosto()" type="centro-costo" [withDetails]="true"
+                    (emitirAdicionalData)="onCentroCosto($event)"
+                    (disabledChange)="disabledCcosto($event)"
+                    [allDisabled]="!contabilidadStore.enableCcosto()" [withBuscar]="true"
+                    [withBuscar2]="true" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input-buscar label="Sub centro costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.subcco"
+                    [(valuedes)]="contabilidad.dessubcco" [(disabled)]="contabilidad.disabledSubcco" type="subccosto"
+                    [allDisabled]="!contabilidadStore.enableSubccosto()" [withBuscar]="true"
+                    [withBuscar2]="true" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel" [(valuecod)]="contabilidad.proyec"
+                    [(valuedes)]="contabilidad.desproyec" [(disabled)]="contabilidad.disabledProyec"
+                    [lista]="resource.lstProyectos()" type="proyecto"
+                    [allDisabled]="!contabilidadStore.enableProyecto()" [withBuscar]="true"
+                    [withBuscar2]="true" />
+            </div>
+            }
+        </div>
+    </ng-template>
+</app-md-generico>

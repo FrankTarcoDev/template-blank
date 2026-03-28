@@ -1,0 +1,47 @@
+<app-md-generico [title]="title()" [textAlerta]="textAlerta" [showAlerta]="showAlerta()" type="5">
+
+    <ng-template #body>
+
+        @if(!validaNuevo() || (validaNuevo() && !haveData())){
+        <app-button @fadeInOut color="verde" icon="agregar" texto="Nuevo" (accion)="openAdicionar()" />
+        }
+
+        <div class="pt-3">
+            @if (haveData()) {
+            <app-table-ultimate [rows]="listFinal()" [columns]="header()" [withCheckbox]="true"
+                [activeMobileMode]="false" [(selectItems)]="selected">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+            }
+        </div>
+
+        @if (haveSelected()) {
+        <div @fadeInOut>
+            <app-button color="gris" icon="eliminar" texto="Eliminar" (accion)="config().delete()" />
+        </div>
+        }
+
+    </ng-template>
+
+    @if (!showAlerta()) {
+    <ng-template #footer>
+
+        <div class="text-start w-100">
+            <span class="fw-bold fs-7">Imp.Tot.Documento: {{simbolo()}} {{importe() | number:'1.2-2'}} |
+                Imp.Tot.Guías Vinculadas:
+                <span [ngClass]="!haveData() || suma() > importe() ? 'text-error': 'text-exito'">{{simbolo()}} {{suma()
+                    | number:'1.2-2'}}</span>
+                | Diferencia:
+                <span [ngClass]="!haveData() || diferencia() < 0 ? 'text-error': 'text-exito'">
+                    {{simbolo()}} {{diferencia() | number:'1.2-2'}}
+                </span>
+            </span>
+        </div>
+
+    </ng-template>
+    }
+
+
+</app-md-generico>

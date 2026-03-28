@@ -1,0 +1,10 @@
+<app-md-generico title="Rendondear importe" type="1" (continuar)="asignarRedondeo()" [scrollable]="false">
+    <ng-template #body>
+        <div class="row">
+            <div class="col-10">
+                 <app-input label="Importe" [wlabel]="120" type="number-format-decimal" position="end"
+                                    [value]="importe()" (valueChange)="importe.set($event)" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

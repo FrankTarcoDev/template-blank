@@ -1,0 +1,94 @@
+@if (isVertical()) {
+<label for="{{'id_' + label()}}" [style.min-width]="wlabel() + 'px'"> {{label()}} @if (isRequired()) {<span
+        class="fw-bold text-danger">(*)</span>}</label>
+}
+<div class="d-flex align-items-center">
+    @if (!isVertical()) {
+
+    @if (dropOptions().length > 0) {
+        <div ngbDropdown class="d-inline-block" [style.min-width]="wlabel() + 'px'" container="body">
+        <div class="h-100 bg-sidebar d-flex align-items-center">
+            <button class="border-0 bg-none text-input label-style px-0 mx-0" ngbDropdownToggle>
+            {{label()}} @if (isRequired()) {<span class="fw-bold text-danger">(*)</span>}
+            </button>
+        </div>
+        <div ngbDropdownMenu class="my-0 py-0">
+            @for (item of dropOptions(); track $index; let last = $last) {
+             <app-button [texto]="item.text"
+            [extraClass]="($index == 0 ? 'border-top-radius ' : '') + (last ? 'border-bottom-radius' : '')"
+            [disabled]="item.condition ?? false"
+            [dropdownButton]="true" (accion)="item?.action()" />
+            }
+        </div>
+    </div>
+    }@else {
+        <label for="{{'id_' + label()}}" [style.min-width]="wlabel() + 'px'"> {{label()}} @if (isRequired()) {<span
+            class="fw-bold text-danger">(*)</span>}</label>
+    }
+    }
+    @if (!oneinput() || (oneinput() && viewInput() == 'cod')) {
+    <div [ngClass]="oneinput() ? 'content-3 me-2' : 'content-1 me-1' ">
+        <input type="text" class="form-control"  [class.show-input]="!(oneinput() && viewInput() == 'cod')"
+            [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+            [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+            [style.--focus-transition]="customTransition()" [(ngModel)]="valuecod" [disabled]="allDisabled() ? true : disabled()"
+            (keyup.enter)="buscar(true)" id="{{'id_' + label()}}" name="{{'id_' + label()}}"
+            [attr.maxlength]="maxLength()" [style.width.px]="inputWidth()"
+            (focus)="invalidInput.set(false)">
+        @if (withBuscar()) {
+        <button class="btn btn-dark boton-buscar fs-7" [disabled]="allDisabled() ? true :  false" (click)="buscar()" (focus)="invalidInput.set(false)">
+            <i [ngClass]="disabled() ? 'fa fa-times' : 'fa fa-search'"></i>
+        </button>
+        }
+    </div>
+    }
+
+    @if (!oneinput() || (oneinput() && viewInput() == 'descri')) {
+
+        <div class="w-100">
+            <div [ngClass]="oneinput() ? 'content-3' : 'content-2'" class="position-relative me-2" >
+            @if (tipoInput2() == 2) {
+            <select class="form-select" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [(ngModel)]="valuecod" id="{{'id_content' + label()}}"
+                name="{{'id_content' + label()}}" (change)="emitirChange()" (focus)="invalidInput.set(false)">
+                @if (withTodos()) {
+                <option [value]="-1">Todos</option>
+                }
+                @for (item of lista(); track $index) {
+                <option [value]="item[keyCodigo()]"> {{ joinInfo() ? item[keyCodigo()] + ' - ' + item[keyDescri()] :
+                    item[keyDescri()]}}</option>
+                }
+            </select>
+            }
+            @if (tipoInput2() == 1) {
+            <input #inputBuscar type="text" [(ngModel)]="valuedes" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [disabled]="allDisabled() ? true : disabled()" class="form-control text-{{position()}}"
+                [placeholder]="placeHolder()"
+                (keyup.enter)="buscar()" id="{{'id_content' + label()}}" name="{{'id_content' + label()}}"
+                [attr.maxlength]="maxLength()"
+                (focus)="invalidInput.set(false)" [style.width.px]="inputWidth()" />
+            }
+            @if (withBuscar2()) {
+            <button class="btn btn-dark boton-buscar fs-7" [disabled]="allDisabled() ? true : false" (click)="buscar()" (focus)="invalidInput.set(false)">
+                <i [ngClass]="disabled() ? 'fa fa-times' : 'fa fa-search'"></i>
+            </button>
+            }
+            @if (withCheckTodos()) {
+               <div class="px-2"> <app-check-box label="Todos" name="check_todos" [value]="true" [(binding)]="allDisabled" (bindingChange)="valuecod.set(''); valuedes.set(''); disabled.set(false)" /></div>
+            }
+            @if (invalidInput()) {
+                <div class="infoBox" @fadeInOut><i class="fas fa-exclamation-triangle fs-9 text-danger"></i> Ocurrió un
+                error: El campo es obligatorio, asegúrese de ingresar datos válidos.</div>
+            }
+        </div>
+        </div>
+    }
+    
+    
+    <!-- <div class="flex-grow-1 me-2">
+        
+    </div> -->
+    
+</div>

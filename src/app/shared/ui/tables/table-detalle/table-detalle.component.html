@@ -1,0 +1,246 @@
+@if (withViewModeScanner() && hasFieldEtiqueta()) {
+<div class="row py-1">
+    <div class="d-flex align-items-center gap-2">
+        <app-check-box label="Modo Scanner" [(binding)]="autoFocusNext" (change)="toggleAutoFocus($event)" />
+
+        <i class="fa fa-info-circle text-info mtn-8"
+            ngbTooltip="Si está activo, al completar una etiqueta el cursor bajara automáticamente al siguiente campo vacío.">
+        </i>
+    </div>
+</div>
+}
+@if (withFiltro()) {
+<div class="col-12 mb-2 mt-2 d-flex justify-content-end align-items-center">
+    <label for="" class="form-label me-2 pt-2">Buscar:</label>
+    <input type="text" class="form-control cw-250 ch-30" [(ngModel)]="busqueda">
+</div>
+}
+<div class="table-container table-responsive overflow-auto" [style.max-height]="generateValueContainer()">
+    <table #table class="table table-striped normal-table" [ngClass]="isDarkMode() ? 'table-dark' : ''">
+        <thead>
+            <tr class="shadow-sm">
+                @if (withCheckbox()) {
+                <th scope="col" class="text-center b-table w-min"
+                    [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'">
+                    <label>
+                        <input type="checkbox" class="form-check-input fs-8 border border-secondary"
+                            [checked]="validaAllCheck()" (change)="allCheck($event)" animatedCheckbox>
+                    </label>
+                </th>
+                }
+
+                @if (withEditItem()) {
+                <th scope="col" class="text-center b-table w-min"
+                    [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'">
+                </th>
+                }
+
+                @if (customActions) {
+                <th scope="col" class="b-table w-min mwp-50"
+                    [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'"></th>
+                }
+
+                @for (column of columns(); track $index) {
+                @if (column.visible) {
+                <th scope="col" class="b-table" #thElement [title]="column.caption"
+                    [style.width]="widthDefault(column) + 'px'" [style.min-width]="widthDefault(column) + 'px'"
+                    [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'">
+                    {{ column.caption }}
+                </th>
+                }
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (row of rows(); track iRow; let iRow = $index) {
+            @let isLast = validaAccionDescri(iRow);
+            <tr [ngClass]="{'table-active': (identifier().length < 1 ? selectedRow() == $index : selectedRow() == concatenarValue(row,identifier()))}"
+                (click)="selectRow(identifier().length < 1 ? $index : row)"
+                [id]="identifier().length < 1 ? ('row_table_' + $index) : ('row_table_'+ concatenarValue(row,identifier()))">
+
+                @if (withCheckbox()) {
+                <td scope="col" class="text-center b-table w-min">
+                    <label>
+                        <input type="checkbox" class="form-check-input fs-8 border border-secondary my-0 py-0"
+                            [disabled]="!lastItemDisabled() ? false : validaLastRegistro($index)"
+                            [checked]="isItemSelected($index)" (change)="toogleItem($index, $event)" animatedCheckbox>
+                    </label>
+                </td>
+                }
+
+                @if (withEditItem()) {
+                <td scope="col" class="text-start b-table w-min">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i (click)="validaEdit(iRow) ? editItem.emit(row) : null "
+                            class="fas fa-pen fs-7 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm"
+                            [ngClass]="validaEdit(iRow) ? 'cursor-pointer' : ''" title="Editar articulo"></i>
+                    </div>
+                </td>
+                }
+
+                @if (customActions) {
+                <td class="text-center mwp-90 b-table w-min">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <ng-container
+                            *ngTemplateOutlet="customActions; context: { $implicit: row , indexSelected : iRow }"></ng-container>
+                    </div>
+
+                </td>
+                }
+
+                @for (column of columns(); track $index) {
+                @if (column.visible) {
+                @switch (column.tipo) {
+
+                @case ('input-radio') {
+                <td scope="col" class="text-center b-table">
+                    <input type="radio" class="form-check-input fs-8 border border-secondary m-0 p-0"
+                        [disabled]="lastItemDisabled() && validaLastRegistro(iRow)" [checked]="selectedRadio() === iRow"
+                        (change)="clickRadio(iRow)">
+                </td>
+                }
+
+                @case ('fecha') {
+                <td class="b-table" [title]="row[column.fieldname] | date:'dd/MM/yyyy'"
+                    [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    {{ row[column.fieldname] | date:'dd/MM/yyyy' }}
+                </td>
+                }
+
+                @case ('decimal') {
+                <td class="text-end b-table" [title]="limpiarNumero(row[column.fieldname]) | number:'1.2-2'"
+                    [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    {{limpiarNumero(row[column.fieldname]) | number:'1.2-2'}}
+                </td>
+                }
+
+                @case ('list-select') {
+                <td class="text-center b-table" [title]="row[column.fieldname]">
+                    <div ngbDropdown class="d-inline-block" container="body">
+                        <div class="h-100 bg-sidebar d-flex align-items-center px-1">
+                            <button [disabled]="!isLast" class="border-0 bg-none"
+                                [ngClass]="!isLast ? 'text-muted' : 'text-input'" ngbDropdownToggle>
+                                {{row[column.fieldname]}}
+                            </button>
+                        </div>
+                        <div ngbDropdownMenu class="my-0 py-0">
+                            @for (item of column.lista; track $index; let last = $last) {
+                            <app-button [texto]="item.text"
+                                [extraClass]="($index == 0 ? 'border-top-radius ' : '') + (last ? 'border-bottom-radius' : '')"
+                                [dropdownButton]="true" (accion)="item?.action(row,item.codigo)" />
+                            }
+                        </div>
+                    </div>
+                    <!-- <app-dropdown-menu [options]="column.lista" [disabled]="lastItemDisabled() ? false : !validaLastRegistro($index)" [buttonProperties]="{color:'none',texto:row[column.fieldname]}"/> -->
+                </td>
+
+                }
+
+                @case ('input') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <input type="text" class="form-control" [(ngModel)]="row[column.fieldname]"
+                        (focus)="focusData(row[column.fieldname])"
+                        (blur)="!validarData(row[column.fieldname]) ? null : column?.blur(row)"
+                        (keyup.enter)="!validarData(row[column.fieldname]) ? null : column?.enter(row)"
+                        [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)">
+                </td>
+                }
+
+                @case ('input-date') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <input type="date" class="form-control" [(ngModel)]="row[column.fieldname]"
+                        (blur)="column?.blur(row)" (keyup.enter)="column?.enter(row)"
+                        [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)">
+                </td>
+                }
+
+                @case ('input-etiqueta') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <app-doble-input-buscar #etiqueta [inputWidth]="100" [oneinput]="true" type="etiqueta"
+                        [withDetails]="true" [(valuedes)]="row[column.fieldname]" [(disabled)]="row.disabledEtiqueta"
+                        [auxiliarData]="{tipinv:row.tipinv,codart:row.codart,codtit:row.codtit,codalm:row.codalm,detalle:rows(),keyDocumento: keyDocumento()}"
+                        (emitirAdicionalData)="manejarDataEtiqueta($event,row)"
+                        (disabledChange)="limpiarEtiqueta($event,row)" [withBuscar2]="true"
+                        [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)" />
+                </td>
+                }
+
+                @case ('input-number') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <input type="text" class="form-control text-end"
+                        [ngClass]="(!column.valida ? '' : (row[column.fieldname] ?? 0) <= 0 ? 'input-error' : '')"
+                        [(ngModel)]="row[column.fieldname]" (blur)="validarFunction(column.blur)?.(row)"
+                        [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)" onlyNumber>
+                </td>
+                }
+
+                @case ('input-decimal') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <input type="text" class="form-control text-end w-100"
+                        [ngClass]="(!column.valida ? '' : (row[column.fieldname] ?? 0) <= 0 ? 'input-error' : '')"
+                        [(ngModel)]="row[column.fieldname]" (blur)="validarFunction(column.blur)?.(row)"
+                        [appDecimal]="column.pipe" [readonly]="column.readonly ? column.readonly(row) : false"
+                        [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)" onlyNumber>
+                </td>
+                }
+
+                @case ('input-select') {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <select class="form-select" name="{{`cbo_lista_${row[column.fieldname]}`}}"
+                        id="{{`cbo_lista_${row[column.fieldname]}`}}" [(ngModel)]="row[column.fieldname]"
+                        (change)="validarFunction(column.change)?.(row)">
+                        @for (item of column.lista; track $index) {
+                        <option [value]="item[column.keyCodigo]"> {{ item[column.keyDescri]}} </option>
+                        }
+                    </select>
+                    <!-- <input type="text" class="form-select"
+                                    [ngClass]="(!column.valida ? '' : (row[column.fieldname] ?? 0) <= 0 ? 'input-error' : '')"
+                                    [(ngModel)]="row[column.fieldname]" (blur)="validarFunction(column.blur)?.(row)"
+                                    [disabled]="row.disabledAll ?? false" onlyNumber> -->
+                </td>
+                }
+
+                @case ('stock') {
+                <td class="b-table text-center" [title]="row[column.fieldname] ? row[column.fieldname] : 'Sin Stock'">
+                    @if (limpiarNumero(row[column.fieldname]) > 0) {
+                    {{row[column.fieldname]}}
+                    }@else {
+                    <i class="fas fa-times text-danger fw-bold fs-4"></i>
+                    }
+                </td>
+                }
+                @case('input-afecto'){
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <app-doble-input-buscar [oneinput]="true" type="afecto" viewInput="cod"
+                        [(valuecod)]="row[column.fieldname]" [inputWidth]="100" [withBuscar]="true" [withEvaluar]="true"
+                        (emitirAdicionalData)="manejarDataAfecto($event,row)"
+                        (disabledChange)="limpiarAfecto($event,row)" />
+                </td>
+                }
+
+                @case('input-checkbox'){
+                <td class="b-table text-center" [title]="row[column.fieldname]"
+                    [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <label>
+                        <input type="checkbox" class="form-check-input fs-8 border border-secondary m-0 p-0"
+                            [(ngModel)]="row[column.fieldname]" (change)="column.change?.(row)"
+                            [disabled]="row.disabledAll ?? generateKeyDisabled(row,column)" animatedCheckbox>
+                    </label>
+                </td>
+                }
+
+                @default {
+                <td class="b-table" [title]="row[column.fieldname]" [ngClass]="row.situac == 'J' ? 'text-error':''">
+                    <span [ngClass]="isLast ? 'cursor-pointer' : ''"
+                        (click)="isLast ? validarFunction(column?.clic)?.() : null">{{row[column.fieldname]}}</span>
+                </td>
+                }
+                }
+                }
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,51 @@
+<app-md-generico [title]="title()" [type]="type()" (continuar)="save()">
+    <ng-template #body>
+        <div class="row">
+            <div class="d-sm-flex align-items-center">
+                <div class="w-100 flex-1">
+                    @if (isUpdate()) {
+                    <app-doble-input [label]="form.CODIGO.title" [wlabel]="wlabel" [(value)]="sender.codigo"
+                        [(value2)]="sender.descri" [disabled1]="true" [isRequired]="form.CODIGO.required" />
+
+                    }@else{
+                    <app-doble-input-buscar [label]="form.CODIGO.title" [wlabel]="wlabel" [(valuecod)]="sender.codigo"
+                        [(valuedes)]="sender.descri" [(disabled)]="sender.disabledCodigo" [withBuscar2]="true"
+                        type="cuenta" [isRequired]="form.CODIGO.required" />
+                    }
+                </div>
+                <div>
+                    <app-switch-activo valueOn="S" valueOff="N" [(model)]="sender.swacti" />
+                </div>
+            </div>
+
+            <div class="col-lg-3 py-2">
+                <app-check-box [label]="form.SWSUBCCO.title" [(binding)]="sender.boolSubccosto"
+                    [name]="'check_subcco_tccosto'" [id]="'check_subcco_tccosto'" />
+            </div>
+
+            <div class="col-lg-3 py-2">
+                <app-check-box [label]="form.SWDESTIN.title" [(binding)]="sender.boolDestino"
+                    [name]="'check_destino_tccosto'" [id]="'check_destino_tccosto'"
+                    (bindingChange)="changeDestino($event)" />
+            </div>
+
+            <div class="{{padding}}">
+                <app-doble-input-buscar [label]="form.DESTIN.title" [wlabel]="wlabel" [(valuecod)]="sender.destin"
+                    [(valuedes)]="sender.desdestin" [(disabled)]="sender.disabledDestin"
+                    [allDisabled]="!sender.boolDestino" [withBuscar2]="true" type="cuenta"
+                    [isRequired]="form.DESTIN.required" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-input [label]="form.PRESUP01.title" [wlabel]="wlabel" [(value)]="sender.presup01"
+                    type="number-format-decimal" position="end" [isRequired]="form.PRESUP01.required" />
+            </div>
+
+            <div class="w-100"></div>
+            <div class="col-lg-6 {{padding}}">
+                <app-input [label]="form.PRESUP02.title" [wlabel]="wlabel" [(value)]="sender.presup02"
+                    type="number-format-decimal" position="end" [isRequired]="form.PRESUP02.required" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="es" translate="no">
+
+<head>
+  <meta charset="utf-8">
+  <title>ERP TSI</title>
+  <base href="/">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="assets/images/logo-tsi-tres.png">
+  <style>
+    #initial-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #040a18 0%, #0b1a3d 55%, #040e22 100%);
+      z-index: 9999;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #initial-loader::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(-55deg, transparent 0px, transparent 22px, rgba(57, 139, 247, .045) 22px, rgba(57, 139, 247, .045) 23px);
+      animation: ilLines 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #initial-loader::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -25%;
+      width: 25%;
+      background: linear-gradient(90deg, transparent 0%, rgba(57, 139, 247, .025) 30%, rgba(57, 139, 247, .06) 50%, rgba(57, 139, 247, .025) 70%, transparent 100%);
+      animation: ilScan 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes ilLines {
+      to {
+        transform: translate(46px, 46px);
+      }
+    }
+
+    @keyframes ilScan {
+
+      0%,
+      100% {
+        left: -25%;
+      }
+
+      50% {
+        left: 120%;
+      }
+    }
+
+    .il-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, .05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .il-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+      animation: ilBlob var(--d, 11s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    .il-blob--1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(57, 139, 247, .42) 0%, transparent 70%);
+      --d: 11s;
+    }
+
+    .il-blob--2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(124, 58, 237, .36) 0%, transparent 70%);
+      --d: 14s;
+      --delay: -5s;
+      animation-direction: reverse;
+    }
+
+    .il-blob--3 {
+      width: 280px;
+      height: 280px;
+      bottom: -60px;
+      right: 100px;
+      background: radial-gradient(circle, rgba(14, 165, 233, .3) 0%, transparent 70%);
+      --d: 9s;
+      --delay: -3s;
+    }
+
+    .il-blob--4 {
+      width: 160px;
+      height: 160px;
+      top: 38%;
+      left: 12%;
+      background: radial-gradient(circle, rgba(57, 139, 247, .18) 0%, transparent 70%);
+      --d: 16s;
+      --delay: -9s;
+    }
+
+    @keyframes ilBlob {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      33% {
+        transform: translate(18px, -24px) scale(1.06)
+      }
+
+      66% {
+        transform: translate(-12px, 14px) scale(.95)
+      }
+    }
+
+    .il-trail {
+      position: absolute;
+      left: 0;
+      top: calc(50% - 14px);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .il-trail span {
+      display: block;
+      height: 1.5px;
+      border-radius: 2px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, transparent 0%, rgba(57, 139, 247, .5) 50%, rgba(57, 139, 247, .08) 100%);
+      animation: ilTrail 1.1s ease-out forwards;
+    }
+
+    .il-trail span:nth-child(1) {
+      width: 56vw;
+      animation-delay: .05s;
+    }
+
+    .il-trail span:nth-child(2) {
+      width: 46vw;
+      animation-delay: 0s;
+    }
+
+    .il-trail span:nth-child(3) {
+      width: 37vw;
+      animation-delay: .10s;
+    }
+
+    @keyframes ilTrail {
+      0% {
+        transform: scaleX(0);
+        opacity: 0
+      }
+
+      18% {
+        transform: scaleX(1);
+        opacity: 1
+      }
+
+      70% {
+        opacity: .45
+      }
+
+      100% {
+        opacity: 0
+      }
+    }
+
+    .il-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .il-logo-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: ilArrive 1.5s cubic-bezier(.25, .46, .45, .94) both, ilFloat 4s ease-in-out 1.6s infinite;
+    }
+
+    .il-ring {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .il-ring--outer {
+      inset: -18px;
+      border: 1px solid rgba(57, 139, 247, .22);
+      animation: ilRing 3s ease-in-out 1.6s infinite;
+    }
+
+    .il-ring--inner {
+      inset: 0;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .1);
+      box-shadow: 0 0 0 14px rgba(57, 139, 247, .06), 0 0 60px rgba(57, 139, 247, .22);
+      backdrop-filter: blur(8px);
+    }
+
+    .il-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      filter: brightness(1.05) drop-shadow(0 0 14px rgba(57, 139, 247, .55));
+    }
+
+    @keyframes ilArrive {
+      0% {
+        transform: translateX(-75vw) translateY(-18px) scale(.48) rotate(-8deg);
+        opacity: 0;
+        filter: blur(4px);
+      }
+
+      14% {
+        opacity: 1;
+        filter: blur(0);
+      }
+
+      38% {
+        transform: translateX(-22vw) translateY(10px) scale(.72) rotate(-2deg);
+      }
+
+      62% {
+        transform: translateX(4vw) translateY(-10px) scale(.94) rotate(1.5deg);
+      }
+
+      80% {
+        transform: translateX(9px) translateY(7px) scale(1.07) rotate(.5deg);
+      }
+
+      100% {
+        transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    @keyframes ilFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg)
+      }
+
+      30% {
+        transform: translateY(-9px) rotate(.4deg)
+      }
+
+      65% {
+        transform: translateY(-5px) rotate(-.3deg)
+      }
+    }
+
+    @keyframes ilRing {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .35
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: .85
+      }
+    }
+
+    .il-brand {
+      margin-top: 28px;
+      animation: ilUp .5s ease-out .65s both;
+    }
+
+    .il-brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      background: linear-gradient(135deg, #fff 20%, #93c5fd 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .il-progress {
+      width: 160px;
+      height: 2px;
+      background: rgba(57, 139, 247, .12);
+      border-radius: 2px;
+      margin-top: 28px;
+      overflow: hidden;
+      animation: ilUp .5s ease-out .8s both;
+    }
+
+    .il-progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #1e5fc4, #398bf7, #93c5fd);
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(57, 139, 247, .7);
+      animation: ilFill 3s ease-out .9s both;
+    }
+
+    @keyframes ilFill {
+      from {
+        width: 0%
+      }
+
+      to {
+        width: 88%
+      }
+    }
+
+    .il-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      animation: ilUp .5s ease-out .95s both;
+    }
+
+    .il-status {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .28);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .il-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .il-dots span {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(57, 139, 247, .7);
+      animation: ilDot 1.2s ease-in-out infinite;
+    }
+
+    .il-dots span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .il-dots span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes ilDot {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .3
+      }
+
+      50% {
+        transform: translateY(-5px);
+        opacity: 1
+      }
+    }
+
+    @keyframes ilUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    if (global === undefined) {
+      var global = window;
+    }
+  </script>
+</head>
+
+<body class="">
+  <app-root>
+    <div id="initial-loader">
+      <div class="il-grid"></div>
+      <div class="il-blob il-blob--1"></div>
+      <div class="il-blob il-blob--2"></div>
+      <div class="il-blob il-blob--3"></div>
+      <div class="il-blob il-blob--4"></div>
+      <div class="il-trail"><span></span><span></span><span></span></div>
+      <div class="il-content">
+        <div class="il-logo-wrap">
+          <div class="il-ring il-ring--outer"></div>
+          <div class="il-ring il-ring--inner"></div>
+          <img src="assets/images/logo-tsi-tres.png" class="il-logo" alt="TSI">
+        </div>
+        <div class="il-brand">
+          <span class="il-brand-name">ERP TSI</span>
+        </div>
+        <div class="il-progress">
+          <div class="il-progress-bar"></div>
+        </div>
+        <div class="il-footer">
+          <p class="il-status">Iniciando sistema</p>
+          <div class="il-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </app-root>
+</body>
+
+</html>

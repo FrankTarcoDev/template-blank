@@ -1,0 +1,51 @@
+<div class="d-flex flex-column justify-content-between flex-sm-row pt-2">
+    <div class="d-flex flex-column justify-content-between flex-sm-row">
+        <app-button icon="atras" texto="Atrás" atajo="b" color="negro" (accion)="back()" />
+
+        <app-dropdown-menu [options]="opcionesDropdownImportacion()"
+        [buttonProperties]="{color:'verde', icon:'excel', texto:'Formato importación'}" />
+
+    </div>
+</div>
+
+<div class="p-2">
+    <div class="row bg-white shadow-sm rounded pb-4 px-2">
+        <app-cabecera-documento-planilla [keyDocumento]="usecase" [(dataSender)]="store.sender" [lstLibros]="store.lstLibros()"
+            [hasApproveCxP]="store.canApprobe" [disabledDay]="store.haveDetails()" />
+        <div class="row px-0 ms-1">
+            <div class="pt-3">
+
+                <div class="row pb-1">
+                    <div class="d-flex flex-column justify-content-start flex-sm-row pt-1 pt-sm-0 pb-3">
+                        <app-button texto="Nuevo" icon="agregar" color="verde" (accion)="openModal()" />
+                    </div>
+                </div>
+
+
+                @if (store.haveDetails()) {
+                <div @fadeInOut class="col-md-12">
+                    <app-table-ultimate [rows]="store.details()" [columns]="store.header" [activeMobileMode]="false"
+                        >
+                        <ng-template #customActions let-row>
+                            <app-dropdown-menu [options]="opcionesDropdownDetalle(row)" />
+                        </ng-template>
+                    </app-table-ultimate>
+                </div>
+                }
+            </div>
+        </div>
+
+
+        @if (store.haveDetails()) {
+        <div class="d-flex flex-column flex-sm-row mt-2">
+            <app-button icon="guardar" texto="Guardar" atajo="g" outline="azul" (accion)="save()" />
+            @if (store.canApprobe) {
+                <app-button @fadeInOut icon="aprobar" texto="Aprobar" atajo="a" outline="azul" (accion)="approbe()" [disabled]="!store.update()" />
+            }
+            
+            <app-button icon="marcar" texto="Contabilizar" atajo="t" outline="azul" (accion)="account()" [disabled]="store.disabledAccount()" />
+        </div>
+        }
+
+    </div>
+</div>

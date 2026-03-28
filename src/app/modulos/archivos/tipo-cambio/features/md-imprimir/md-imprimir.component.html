@@ -1,0 +1,17 @@
+<app-md-generico [title]="title" type="3" (continuar)="imprimir()">
+    <ng-template #body>
+        <div class="col-10 {{padding}}">
+            <app-input label="Periodo" type="number" [wlabel]="wlabel" [(value)]="periodo" />
+        </div>
+
+        <div class="col-10 {{padding}}">
+            <app-input label="Mes" type="select" [wlabel]="wlabel" [(value)]="mes" [lista]="mesesList"
+                [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+        </div>
+
+        <div class="col-10">
+            <app-input label="Moneda" type="select" [wlabel]="wlabel" [(value)]="moneda" [lista]="monedasList"
+                [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+        </div>
+    </ng-template>
+</app-md-generico>

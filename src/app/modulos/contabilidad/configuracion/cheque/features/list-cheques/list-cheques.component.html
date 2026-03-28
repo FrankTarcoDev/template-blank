@@ -1,0 +1,37 @@
+<div class="pb-3 w-auto">
+  <app-alerta [mensaje]="textAlerta" [validateSalto]="true" />
+</div>
+
+<div class="d-flex flex-column justify-content-between flex-sm-row">
+  <div class="d-flex flex-column justify-content-between flex-sm-row">
+    <app-button icon="buscar" color="azul" texto="Buscar" (accion)="rxLista.reload()" class="pb-1 pb-sm-0" />
+    <app-button icon="agregar" color="verde" texto="Nuevo" (accion)="openRegister()" class="pb-1 pb-sm-0" />
+  </div>
+  <app-button icon="refresh" color="negro" texto="Historial eliminación" (accion)="openAuditoria()" />
+</div>
+
+<div class="row pt-2">
+
+  <div class="col-md-6 col-xl-4">
+    <app-input label="Banco" [lista]="lstBancos()" [wlabel]="80" keyCodigo="codban" keyDescri="descri" [joinInfo]="true"
+      type="select" [(value)]="codban" [isVertical]="true" (changeInput)="change()" />
+  </div>
+
+  <div class="col-md-6 col-xl-4">
+    <app-input label="Filtrar por correlativo" [(value)]="correlativo" [wlabel]="80" [isVertical]="true"
+      [allDisabled]="disabledCorrelativo()" />
+  </div>
+
+
+  @if (haveData()) {
+  <div @fadeInOut class="col-md-12 mt-3">
+    <app-table-ultimate [columns]="tableHeader" [rows]="dataList()" [withFiltro]="true" [altoContainer]="280"
+      [withFiltro]="true" (rowEvent)="rowEvent($event)">
+      <ng-template #customActions let-row>
+        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+      </ng-template>
+    </app-table-ultimate>
+  </div>
+  }
+
+</div>

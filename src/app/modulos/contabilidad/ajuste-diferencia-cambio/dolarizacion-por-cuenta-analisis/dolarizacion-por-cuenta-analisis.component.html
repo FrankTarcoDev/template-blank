@@ -1,0 +1,18 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+      <app-button texto="Contabilizar" outline="azul" icon="marcar" (accion)="account()" />
+      <app-button texto="Reiniciar" color="amarillo" icon="refresh" (accion)="reboot()" />
+    </div>
+    <div class="px-2">
+      <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+          <app-header
+            [title]="title()"
+            [withFiltro]="false"
+            [showFiltro]="false"
+          />
+        </div>
+
+        <app-ui-header-ajuste-diferencia-cambio [(sender)]="sender" [lstAnalitica]="lstAnalitica()" [blurFecha]="cambioFecha" [blurCambio]="cambioFemisi" />
+
+        </div>
+    </div>

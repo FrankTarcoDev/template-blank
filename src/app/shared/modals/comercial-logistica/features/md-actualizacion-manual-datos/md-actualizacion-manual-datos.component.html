@@ -1,0 +1,88 @@
+<app-md-generico [title]="title" type="7">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row mb-3 flex-wrap">
+            <app-button icon="imprimir" texto="Imprimir" color="gris" (accion)="onImprimir()" />
+            @if (canEnviarKardex()) {
+            <app-button icon="visar" texto="Enviar al kardex" color="gris" (accion)="onEnviarKardex()" />
+            }
+            <app-button icon="refresh" texto="Actualizar relación" color="gris" (accion)="onActualizarRelacion()" />
+            @if(canEnviarCtaCte()){
+            <app-button icon="visar" texto="Enviar a ctactes" color="gris" (accion)="onEnviarCtaCtes()" />
+            }
+        </div>
+
+        <div class="row px-1 {{padding}}">
+
+            <div class="col-md-12">
+                <div class="row mb-1">
+                    <div class="col-md-5 col-lg-3">
+
+                        <app-input label="Fecha emisión" type="date" [wlabel]="wlabel" [(value)]="sender().femisi"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-md-4 col-lg-3 col-xl-2 mt-1 mt-md-0">
+                        <div class="d-flex align-items-end align-items-md-center">
+                            <app-input label="T.C." type="number-format-decimal" [wlabel]="wlabel2()"
+                                [(value)]="sender().tipcam" [disabled]="disabledTc()" />
+                            @if(disabledTc()){
+                            <div class="mln-8">
+                                <app-button [inputButton]="true" color="plomo" icon="cerrar"
+                                    (accion)="disabledTc.set(false)" />
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-7 col-sm-6 col-md-5 col-lg-3 col-xl-2 mt-1 mt-lg-0">
+                        <app-input label="Moneda" [wlabel]="wlabel" [value]="sender().tipmon" [disabled]="true" />
+                    </div>
+                    <div class="col-9 col-sm-5 col-md-4 col-lg-3 col-xxl-2 mt-1 mt-lg-0">
+
+                        <div class="d-flex align-items-center justify-content-start justify-content-sm-center gap-2 px-2"
+                            [class.border]="disabledIgv()" [class.border-secondary]="disabledIgv()" [style.min-width]="'min-content'">
+
+                            <app-input-radio label="Incluye IGV" type="radio" name="incigv" [wlabel]="80"
+                                [(value)]="sender().incigv" [lista]="igvList" keyCodigo="codigo" keyDescri="descri"
+                                [onlyRow]="true" [allDisabled]="disabledIgv()" />
+
+                            @if (disabledIgv()) {
+                            <app-button [inputButton]="true" color="plomo" icon="cerrar"
+                                (accion)="disabledIgv.set(false)" />
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-12 d-flex flex-column gap-2 {{padding}}">
+                <div class="row">
+                    <div class="col-lg-6 col-xl-5">
+                        <app-doble-input label="Proveedor" [wlabel]="wlabel" [value]="sender().codcli"
+                            [value2]="sender().razonc" [disabled1]="true" [disabled2]="true" />
+                    </div>
+                    <div class="col-lg-3 col-xl-2 mt-1 mt-lg-0">
+                        <app-input label="N° de guía" [wlabel]="wlabel" [value]="sender().numint" [disabled]="true" />
+                    </div>
+                    <div class="col-lg-3 col-xl-2 mt-1 mt-lg-0">
+                        <app-input label="Serie" [wlabel]="wlabel" [value]="sender().series" [disabled]="true" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        @if (hasDetalle()) {
+        <div class="row card px-0 mx-2">
+            <div class="pt-3">
+                <app-table-detalle [columns]="tableHeader" [rows]="detalle()" [altoContainer]="425"
+                    [withCheckbox]="false" />
+            </div>
+        </div>
+        }
+    </ng-template>
+    <ng-template #footer>
+        <app-button icon="calcular" texto="Calcular" color="gris" (accion)="onCalcular()" />
+        <app-button icon="guardar" texto="Guardar" color="azul" (accion)="onSave()" />
+    </ng-template>
+</app-md-generico>

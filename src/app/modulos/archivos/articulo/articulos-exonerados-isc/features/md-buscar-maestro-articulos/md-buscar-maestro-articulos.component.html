@@ -1,0 +1,31 @@
+<app-md-generico [title]="title()" type="1" (continuar)="closeWithData()" [acceptDisabled]="!haveSelected()">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+            <app-button color="azul" texto="Buscar" icon="buscar" (accion)="findAll()" />
+        </div>
+
+        <div>
+            <div class="row">
+                <div class="col-md-8 pb-1">
+                    <app-doble-input label="Clases" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().clase"
+                        [lista]="lstClases()" keyCodigo="clase" keyDescri="descri" [firstItemDefault]="true"
+                        [validaLista]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <app-doble-input-buscar label="Proveedor" type="proveedor" [wlabel]="wlabel"
+                        [(valuecod)]="sender().codpro" [withBuscar2]="true" [withDetails]="true" />
+                </div>
+            </div>
+        </div>
+
+        @if(haveData()){
+        <div class="pt-3">
+            <app-table-ultimate [columns]="tableHeader" [rows]="dataList()" [altoContainer]="370" [withCheckbox]="true"
+                [(selectItems)]="selectedItems" [activeMobileMode]=" false" />
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

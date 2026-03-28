@@ -1,0 +1,44 @@
+@if(key() == mapKey.DETRACCION){
+<div [class.pb-3]="isConsult()">
+    <div class="col-lg-6 pt-2 {{padding}}">
+        <app-doble-input [label]="inputs.DETRACCION_TASA.title" [tipoInput2]="2" [wlabel]="wlabel"
+            [(value)]="sender().tasdet" [lista]="data1List()" [withTodos]="false" keyCodigo="codfac" keyDescri="nomfac"
+            [maxLength]="inputs.DETRACCION_TASA.len" [isRequired]="inputs.DETRACCION_TASA.required"
+            [disabled1]="isConsult()" [disabled2]="isConsult()" [joinInfo]="true" [validaLista]="true" />
+    </div>
+    <div class="col-lg-6 {{padding}}">
+        <app-doble-input [label]="inputs.DETRACCION_OPERACION.title" [tipoInput2]="2" [wlabel]="wlabel"
+            [(value)]="sender().tipope" [lista]="data2List()" [withTodos]="false" keyCodigo="codfac" keyDescri="nomfac"
+            [maxLength]="inputs.DETRACCION_OPERACION.len" [isRequired]="inputs.DETRACCION_OPERACION.required"
+            [disabled1]="isConsult()" [disabled2]="isConsult()" [joinInfo]="true" [validaLista]="true" />
+    </div>
+    <div class="col-lg-6 {{padding}}">
+        <app-doble-input [label]="inputs.DETRACCION_BIEN_SERVICIO.title" [tipoInput2]="2" [wlabel]="wlabel"
+            [(value)]="sender().tipbys" [lista]="data3List()" [withTodos]="false" keyCodigo="codfac" keyDescri="nomfac"
+            [maxLength]="inputs.DETRACCION_BIEN_SERVICIO.len" [isRequired]="inputs.DETRACCION_BIEN_SERVICIO.required"
+            [disabled1]="isConsult()" [disabled2]="isConsult()" [joinInfo]="true" [validaLista]="true" />
+    </div>
+</div>
+}
+
+@if(key() == mapKey.GLOSA && tipinv() && codart()){
+<div class="py-2">
+    <app-button [disabled]="senderGlosa.observ == '' || !senderGlosa.observ" texto="Guardar glosa" icon="guardar"
+        color="azul" (accion)="saveGlosa()" />
+</div>
+
+<div class="col-md-4 pt-2 {{padding}}">
+    <app-input [label]="''" type="select" [(value)]="tipo" [lista]="glosaList" [withTodos]="false" keyCodigo="codigo"
+        keyDescri="descri" />
+</div>
+
+<div class="col-9 col-sm-6 col-lg-4">
+    <app-check-box [id]="'predeterminado'" name="predeterminado" label="Predeterminado" value="senderGlosa.swdefaulBool"
+        [(binding)]="senderGlosa.swdefaulBool" />
+</div>
+
+<div class="col-lg-10 {{padding}}">
+    <app-input [label]="''" type="text-area" [alto]="20" [(value)]="senderGlosa.observ" [maxLength]="4000"
+        [sinAyuda]="true" position_row="start" />
+</div>
+}

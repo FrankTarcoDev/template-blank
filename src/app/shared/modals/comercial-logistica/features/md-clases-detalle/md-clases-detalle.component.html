@@ -1,0 +1,41 @@
+<app-md-generico [title]="title" (continuar)="continuar()">
+    <ng-template #body>
+        <app-table-ultimate [rows]="clasesDetalle()" [columns]="dataTableClases" [activeMobileMode]="false">
+            <ng-template #customActions let-row>
+                <app-dropdown-menu [options]="optionsDropdownDetalle(row)" />
+            </ng-template>
+        </app-table-ultimate>
+    </ng-template>
+</app-md-generico>
+
+<ng-template #accionTemplate let-row let-column="column">
+    @switch (row.tipo) {
+    @case ('vchar') {
+    <app-input [maxLength]="1" [(value)]="row.vchar" />
+    }
+    @case ('vstrg') {
+    <app-input [maxLength]="80" [(value)]="row.vstrg" />
+    }
+    @case ('ventero') {
+    <app-input position="end" type="number-integer" [(value)]="row.ventero" />
+    }
+    @case ('vreal') {
+    <app-input position="end" type="number-format-decimal" [(value)]="row.vreal" />
+    }
+    @case ('vdate') {
+    <app-input type="date" [(value)]="row.vdate" />
+    }
+    @case ('vtime') {
+    <app-input type="date" [(value)]="row.vtime" />
+    }
+    @case ('codigo') {
+    <!--  <app-doble-input-buscar [oneinput]="true" type="clase" [(disabled)]="row.disabledCodigo" [viewInput]="'cod'"
+                        [(valuecod)]="row.codigo"
+                        [auxiliarData]="{tipdoc: tipdoc, clase: row.clase}" [withBuscar]="true"/>-->
+    }
+    @case ('swcodigo'){
+    <app-doble-input-buscar [oneinput]="true" type="clase" [(disabled)]="row.disabledCodigo" [viewInput]="'cod'"
+        [(valuecod)]="row.codigo" [auxiliarData]="{tipdoc: tipdoc(), clase: row.clase}" [withBuscar]="true" />
+    }
+    }
+</ng-template>

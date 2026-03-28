@@ -1,0 +1,71 @@
+<app-md-generico [title]="isEdit ? 'Modificar letra' :'Nueva letra'" [type]="isEdit ? '6' : '4'"
+    (continuar)="onContinuar()">
+
+    <ng-template #body>
+        <div class="row py-2 px-2">
+            <div class="col-12 col-lg-7">
+
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-doble-input-buscar [label]="interlocutor()" [wlabel]="wlabel" [type]="typeInterlocutor()"
+                            [(valuecod)]="sender.codcli" [(valuedes)]="sender.doc_razonc"
+                            [(disabled)]="sender.disabledcodcli" [withBuscar2]="true" />
+                    </div>
+                    @if(key() === null){
+                    <div class="col-md-12">
+                        <app-doble-input-buscar label="Aceptante" [wlabel]="wlabel" type="cliente"
+                            [(valuecod)]="sender.codacep" [(valuedes)]="sender.doc_razonc_acep"
+                            [(disabled)]="sender.disabledcodacep" [withBuscar2]="true" />
+                    </div>
+                    }
+                    <div class="col-md-12">
+                        <app-doble-input label="T. Documento" [disabled1]="true" [disabled2]="true"
+                            [(value)]="sender.tipdoc" [wlabel]="wlabel" [tipoInput2]="2" [withTodos]="false"
+                            [lista]="documentosList()" [keyCodigo]="key() !== 'letras' ? 'tipdoc' : 'codigo'" keyDescri="descri" [joinInfo]="true" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="N° Documento" type="number" [wlabel]="wlabel" [maxLength]="15"
+                            [(value)]="sender.series" [disabled]="true" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 pt-2 pt-lg-0">
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-input label="Importe" [wlabel]="wlabel" type="number-format-decimal" position="end"
+                            [(value)]="sender.importe" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="Referencia" [wlabel]="wlabel" [(value)]="sender.refere" [maxLength]="20" />
+                    </div>
+                    @if(key() === 'letras'){
+                    <div class="col-md-12">
+                        <app-input label="Referencia 2" [wlabel]="wlabel" [(value)]="sender.refere02" [maxLength]="20" />
+                    </div>
+                    }
+                    <div class="col-md-12">
+                        <app-input label="F. Emisión" type="date" [wlabel]="wlabel" [disabled]="true"
+                            [(value)]="sender.femisi" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="F. Vencimiento" type="date" [wlabel]="wlabel" [(value)]="sender.fvenci"
+                            [blur]="onChangeVencimiento.bind(this)" />
+                    </div>
+                    @if(this.key() === null){
+                    <div class="col-md-12">
+                        <app-input label="Primer aval" [wlabel]="wlabel" [(value)]="sender.desaval01"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="Segundo aval" [wlabel]="wlabel" [(value)]="sender.desaval02"
+                            [disabled]="true" />
+                    </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>

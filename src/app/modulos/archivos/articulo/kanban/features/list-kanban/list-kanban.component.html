@@ -1,0 +1,22 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button texto="Nuevo" icon="agregar" color="verde" (accion)="openRegister()" />
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+
+        @if (haveData()) {
+        <div class="pt-3">
+            <app-table-advance-optimizada [rows]="lstKanban()" [columns]="tableHeader" [titleTabla]="titleTabla"
+                [altoContainer]="altoContainer" [rendered]="condicionesCeldas" (rowEvent)="rowEvent($event)">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdown(row)" />
+                </ng-template>
+            </app-table-advance-optimizada>
+        </div>
+        }
+    </div>
+</div>

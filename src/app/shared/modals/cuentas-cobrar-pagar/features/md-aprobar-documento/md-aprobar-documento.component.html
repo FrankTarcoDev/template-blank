@@ -1,0 +1,152 @@
+<app-md-generico [title]="title()" type="APROB" [scrollable]="false" (continuar)="aprobar()" (continuar2)="anular()">
+    <ng-template #body>
+        @let templates = {
+        'planilla-pago':modeloPagos,
+        'planilla-canjes':modeloCanjes,
+        'documentos-varios':modeloDocumentosVarios,
+        'documentos-varios-cargos-abonos':modeloDocumentosVarios,
+        };
+
+        <div class="p-2">
+            @let head = sender.cabecera ?? {};
+            <div class="row">
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Tipo de planilla" [wlabel]="wlabel" [disabled]="true"
+                        [value]="head.libro + ' - ' + head.deslibro" />
+                </div>
+
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Fecha de emisión" type="date" [wlabel]="wlabel" [disabled]="true"
+                        [value]="head.femisi" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Periodo" [wlabel]="wlabel" [disabled]="true" [value]="head.periodo" />
+                </div>
+
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Mes" [wlabel]="wlabel" [disabled]="true" [value]="mapMeses[head.mes]" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Asiento" [wlabel]="wlabel" [disabled]="true" [value]="head.secuencia" />
+                </div>
+
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Moneda" [wlabel]="wlabel" [disabled]="true" [value]="head.tipmon" />
+                </div>
+            </div>
+
+            <div class="col-lg-12 {{padding}}">
+                <app-input label="Concepto" [wlabel]="wlabel" [disabled]="true" [value]="head.concep" />
+            </div>
+
+            <div class="col-lg-12 {{padding}}">
+                <app-input label="Comentario" type="text-area" [wlabel]="wlabel" [(value)]="comentario"
+                    position_row="start" [alto]="3" [maxLength]="200" />
+            </div>
+            <ng-container [ngTemplateOutlet]="templates[key]"></ng-container>
+        </div>
+        <div class="p-2">
+
+            <div class="input-group">
+                <div class="col-6">
+                    <label class="col-4">Creado por </label>
+                    <label>{{head.nomucreac ?? ''}}</label>
+                </div>
+                <div class="col-6">
+                    <label class="col-4">Hora </label>
+                    <label>{{head.fcreac ?? '' | date:'dd/MM/yyyy'}} {{head.hcreac ?? ''}}</label>
+                </div>
+            </div>
+            <br>
+            <div class="input-group col-6">
+                <div class="col-6">
+                    <label class="col-4">Actualizado por </label>
+                    <label>{{head.nomuactua ?? ''}}</label>
+                </div>
+                <div class="col-6">
+                    <label class="col-4">Hora </label>
+                    <label>{{head.factua ?? '' | date:'dd/MM/yyyy'}} {{head.hactua ?? ''}}</label>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>
+
+<ng-template #modeloPagos>
+    <div class="col-md-12 pt-2">
+        @let pagar = sender.doc_proveedor ?? [];
+        @let cobrar = sender.doc_cliente ?? [];
+        @let opera = sender.depositos ?? [];
+        @let aplica = sender.doc_aplicacion ?? [];
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            @if(pagar.length > 0) {
+            <app-tab-item [id]="dataTab()['pagar'].active" [title]="dataTab()['pagar'].title">
+                <ng-template>
+                    <app-table-ultimate [rows]="pagar" [columns]="tableHeaderCxp" [activeMobileMode]="false">
+                        <ng-template #customActions let-row>
+                            <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                        </ng-template>
+                    </app-table-ultimate>
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if(cobrar.length > 0) {
+            <app-tab-item [id]="dataTab()['cobrar'].active" [title]="dataTab()['cobrar'].title">
+                <ng-template>
+                    <app-table-ultimate [rows]="cobrar" [columns]="tableHeaderCxp" [activeMobileMode]="false">
+                        <ng-template #customActions let-row>
+                            <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                        </ng-template>
+                    </app-table-ultimate>
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (opera.length > 0) {
+            <app-tab-item [id]="dataTab()['operacion'].active" [title]="dataTab()['operacion'].title">
+                <ng-template>
+                    <app-table-ultimate [rows]="opera" [columns]="tableHeaderOpera" [activeMobileMode]="false" />
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (aplica.length > 0) {
+            <app-tab-item [id]="dataTab()['aplicacion'].active" [title]="dataTab()['aplicacion'].title">
+                <ng-template>
+                    <app-table-ultimate [rows]="aplica" [columns]="tableHeaderAplica" [activeMobileMode]="false" />
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+    </div>
+
+    <div class="col-md-12 text-end">
+        @let totales = sender.totales ?? {};
+        <p class="fw-bold fs-7 my-0">Total depósito ME: <span class="ps-3"> {{totales.totdeposito_me | number: '1.2-2'}}
+            </span></p>
+        <p class="fw-bold fs-7 my-0">Total depósito MN: <span class="ps-3"> {{totales.totdeposito_mn | number:
+                '1.2-2'}}</span></p>
+    </div>
+
+</ng-template>
+
+<ng-template #modeloCanjes> </ng-template>
+
+<ng-template #modeloDocumentosVarios>
+    <div class="col-md-12 pt-2">
+        @let documentos = sender.documentos ?? [];
+        <app-table-ultimate [rows]="documentos" [columns]="tableHeaderDocumento" [activeMobileMode]="false" />
+    </div>
+
+    <div class="col-md-12 text-end mt-4">
+        <p class="fw-bold fs-7 my-0">Total: <span class="ps-3"> {{resultadoDocumento() | number: '1.2-2'}}
+            </span></p>
+    </div>
+</ng-template>

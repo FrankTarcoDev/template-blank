@@ -1,0 +1,92 @@
+<app-md-generico [title]="key() !== 'cxp' ? 'Letra dinámica' : 'Documento dinámico'" type="4"
+    (continuar)="onContinuar()">
+
+    <ng-template #body>
+        <div class="pb-1">
+            <app-button texto="Generar" icon="refresh" color="azul" (accion)="generateLetras()"
+                [disabled]="isDisabledGenerar()" />
+        </div>
+        <div class="row py-2 px-2">
+            @if(key() === 'cxp') {
+            <div class="col-md-12 col-lg-8">
+                <app-doble-input-buscar label="Proveedor" [(valuecod)]="codcli" [(valuedes)]="doc_razonc"
+                    [wlabel]="wlabel" type="proveedor" [withBuscar2]="true" [isVertical]="false" [isRequired]="true" />
+            </div>
+            <div class="col-md-12 col-lg-7  my-3">
+                <app-doble-input label="Tipo de documento" [(value)]="tipdoc" [(value2)]="destipdoc" [wlabel]="wlabel"
+                    [tipoInput2]="2" [withTodos]="false" [lista]="documentosVariosList()" keyCodigo="codigo"
+                    keyDescri="descri" [joinInfo]="true" />
+            </div>
+            }
+            <div class="col-md-6 my-3">
+                <div class="col-md-12 col-lg-7 mb-1">
+                    <app-input label="Número de letras" type="number" [wlabel]="wlabel" [(value)]="cantLetras" />
+                </div>
+                <div class="col-md-12 col-lg-7 mb-1">
+                    <app-input label="Intervalo (días)" type="number" [wlabel]="wlabel" [(value)]="intervalo" />
+                </div>
+                <div class="col-md-12 col-lg-7">
+                    <app-input label="Fecha inicio" type="date" [wlabel]="wlabel" [disabled]="true"
+                        [(value)]="fechainicio" />
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-6 my-3">
+                <div class="row mt-2 mt-lg-0">
+                    <div class="col-auto col-lg-5">
+                        <p class="py-0 my-0 fw-bold fs-7">
+                            {{key() !== 'cxp' ? 'Total documentos:' : 'Total cargos abonos:'}}
+                        </p>
+                        <p class="py-0 my-0 fw-bold fs-7">
+                            {{key() !== 'cxp' ? 'Total letras:' : 'Total documentos'}}
+                        </p>
+                        <p class="py-0 my-0 fw-bold fs-7">
+                            Diferencia:
+                        </p>
+                    </div>
+                    <div class="col-auto col-lg-3">
+                        <div class="row">
+                            <span class="col-1 fs-7 fw-bold">{{simboloMoneda()}}</span>
+                            <p class="py-0 my-0 fs-7 fw-bold text-end col">
+                                {{(key() !== 'cxp' ? totalDocumentos() : totalLetras()) | number:'1.2-2'}}
+                            </p>
+                        </div>
+                        <div class="row">
+                            <span class="col-1 fs-7 fw-bold">{{simboloMoneda()}}</span>
+                            <p class="py-0 my-0 fs-7 fw-bold text-end col">
+                                {{ (key() !== 'cxp' ? totalLetras() : totalDocumentos()) | number:'1.2-2'}}
+                            </p>
+                        </div>
+                        <div class="row">
+                            <span class="col-1 fs-7 fw-bold">{{simboloMoneda()}}</span>
+                            <p class="py-0 my-0 fs-7 fw-bold text-end col">
+                                {{diferencia() | number:'1.2-2'}}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 pt-2">
+                <app-table-simple [columns]="tableHeader()" [rows]="letras()" position="block" [altoContainer]="350" />
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>
+<ng-template #inputTable let-row let-column="column">
+    @if (column.fieldname == 'dias') {
+    <app-input type="number" [(value)]="row.dias" [blur]="onBlurDias.bind(this, row)" />
+    }
+
+    @if (column.fieldname == 'fecha') {
+    <app-input type="date" [(value)]="row.fecha" [blur]="onBlurFecha.bind(this, row)" />
+    }
+
+    @if (column.fieldname == 'referencia') {
+    <app-input [(value)]="row.referencia" />
+    }
+
+    @if (column.fieldname == 'importe') {
+    <app-input type="number-format-decimal" [(value)]="row.importe" [blur]="onBlurImporte.bind(this, row)"
+        position="end" />
+    }
+</ng-template>

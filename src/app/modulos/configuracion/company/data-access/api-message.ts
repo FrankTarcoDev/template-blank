@@ -1,0 +1,5 @@
+export const API_MESSAGE = {
+
+    "FIND_ALL_FACTORS_COMPANY": 'COMPAÑIA - BUSCAR FACTORES'
+
+}

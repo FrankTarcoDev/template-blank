@@ -1,0 +1,198 @@
+<app-md-generico [title]="titleComputed()" type="5"
+    [showAlerta]="!isUpdate() || (isUpdate() && ![4, 6, 8, 9].includes(activeTab()))"
+    [textAlerta]="isUpdate() ? textAlertaUpdate : textAlertaRegister" [validaCierre]="isUpdate()"
+    (cerrar)="onCancelar()">
+    <ng-template #body>
+        @let templates = {
+        'general':Cgeneral,
+        'clases':Cclases,
+        'especificaciones':Cespecificaciones,
+        'imagenes':Cimagenes,
+        'clasesalternativas':CclasesAlternativas,
+        'listaprecios':ClistaPrecios,
+        'detraccion':Cdetraccion,
+        'glosa':Cglosa,
+        'adjuntos':Cadjuntos,
+        'ean':Cean
+        };
+
+        <div class="pb-3 d-flex flex-column flex-sm-row justify-content-between">
+            <div>
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    @if (isUpdate()) {
+                    <app-button icon="guardar" texto="Guardar y cerrar" color="azul" (accion)="save(true)"
+                        [disabled]="[4, 6, 8, 9].includes(activeTab())" class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="guardar" texto="Guardar" color="azul" (accion)="save(isUpdate() ? false : true)"
+                        [disabled]="[4, 6, 8, 9].includes(activeTab())" class="pb-1 pb-lg-0" />
+                    @if (isUpdate()) {
+                    <app-button icon="eliminar" texto="Eliminar" color="rojo" (accion)="delete()"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="cancelar" texto="Cancelar" color="amarillo" (accion)="onCancelar()" />
+                </div>
+            </div>
+        </div>
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            @for (item of dataTab(); track $index) {
+            <app-tab-item [id]="item.active" [title]="item.title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        <ng-template #Cclases>
+            <app-tab-articulo-table [(data)]="sender().clases" [tipinv]="tipinv()" [codart]="codart()"
+                [key]="keysDetalleArticulo.CLASES" />
+        </ng-template>
+
+        <ng-template #Cespecificaciones>
+            <app-tab-articulo-table [(data)]="sender().especificaciones" [tipinv]="tipinv()" [codart]="codart()"
+                [key]="keysDetalleArticulo.ESPECIFICACION" />
+        </ng-template>
+
+        <ng-template #Cimagenes>
+            <app-tab-articulo-imagen [sender]="sender()" />
+        </ng-template>
+
+        <ng-template #CclasesAlternativas>
+            <app-tab-articulo-table [(data)]="sender().claseAlternativos" [unidadesList]="unidadesList()"
+                [tipinv]="tipinv()" [codart]="codart()" [key]="keysDetalleArticulo.CLASE_ALTERNATIVA" />
+        </ng-template>
+
+        <ng-template #ClistaPrecios>
+            <app-tab-articulo-table [data]="lstListaPrecio()" [key]="keysDetalleArticulo.LISTA_PRECIOS" />
+        </ng-template>
+
+        <ng-template #Cdetraccion>
+            <app-tab-articulo-detraccion-glosa [(sender)]="sender().detraccion" [data1List]="lstDetraccion()"
+                [data2List]="lstOperacion()" [data3List]="lstBienServicio()" [key]="keysDetalleArticulo.DETRACCION" />
+        </ng-template>
+
+        <ng-template #Cglosa>
+            <app-tab-articulo-detraccion-glosa [tipinv]="tipinv()" [codart]="codart()"
+                [key]="keysDetalleArticulo.GLOSA" />
+        </ng-template>
+
+        <ng-template #Cadjuntos>
+            <app-md-documentos-adjuntos typeAdjunto="articulo" [tipinv]="tipinv()" [codart]="codart()"
+                [isModal]="false" />
+        </ng-template>
+
+        <ng-template #Cean>
+            <app-tab-articulo-table [(data)]="sender().codigosean" [tipinv]="tipinv()" [codart]="codart()"
+                [key]="keysDetalleArticulo.EAN" />
+        </ng-template>
+
+        <ng-template #Cgeneral>
+            <div class="row pt-2 px-3">
+                @if (!isUpdate()) {
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap px-0">
+                    <app-button color="gris" texto="Generar código patrón" [inputButton]="true"
+                        (accion)="generateCodeFromPattern()" class="pb-1 pb-sm-0" />
+                    <app-button color="negro" texto="Generar código autoincremental" [inputButton]="true"
+                        (accion)="generateCode()" />
+                </div>
+                }
+
+                <div class="col-lg-8 {{padding}}" [class.pt-3]="!isUpdate()">
+                    <app-doble-input [label]="inputs.TIPO_INVENTARIO.title" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().tipinv" [lista]="inventariosList()" [withTodos]="false" [joinInfo]="true"
+                        keyCodigo="tipinv" keyDescri="dtipinv" [disabled1]="isUpdate()" [disabled2]="isUpdate()"
+                        [isRequired]="inputs.TIPO_INVENTARIO.required" [maxLength]="inputs.TIPO_INVENTARIO.len"
+                        [validaLista]="true" />
+                </div>
+
+                <div class="{{padding}}">
+                    <div class="row">
+                        <div class="col-8 col-sm-6 col-lg-5 col-xl-4 pe-0 me-0 pb-2 pb-sm-0">
+                            <app-input [label]="inputs.CODIGO.title" [wlabel]="wlabel" [(value)]="sender().codart"
+                                [disabled]="isUpdate()" [isRequired]="inputs.CODIGO.required"
+                                [maxLength]="inputs.CODIGO.len" [validaCodigo]="true" />
+                        </div>
+                        <div class="col-sm-6 col-lg-5 col-xl-6 ps-sm-0">
+                            <app-input [(value)]="sender().descri" [maxLength]="inputs.DESCRIPCION.len" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 {{padding}}">
+                    <app-doble-input [label]="inputs.UNIDAD_MEDIDA.title" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().coduni" [lista]="unidadesList()" [withTodos]="false" keyCodigo="coduni"
+                        keyDescri="desuni" [isRequired]="inputs.UNIDAD_MEDIDA.required"
+                        [maxLength]="inputs.UNIDAD_MEDIDA.len" [validaLista]="true" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-9 col-sm-6 col-lg-4 {{padding}}">
+                    <app-input [label]="inputs.FECHA_MATRICULA.title" type="date" [wlabel]="wlabel"
+                        [(value)]="sender().fmatri" [isRequired]="inputs.FECHA_MATRICULA.required" position="center" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-lg-8 {{padding}}">
+                    <app-doble-input [label]="inputs.CONTROL_STOCK.title" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().consto" [lista]="controlStockList()" [withTodos]="false" keyCodigo="tipo"
+                        keyDescri="descripcion" [isRequired]="inputs.CONTROL_STOCK.required"
+                        [maxLength]="inputs.CONTROL_STOCK.len" [validaLista]="true" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-9 col-sm-6 col-lg-4 {{padding}}">
+                    <app-input [label]="inputs.FACTOR_CONVERSION.title" type="number-format-decimal"
+                        formatNumber="1.4-4" [wlabel]="wlabel" [(value)]="sender().faccon"
+                        [isRequired]="inputs.FACTOR_CONVERSION.required" [maxLength]="inputs.FACTOR_CONVERSION.len"
+                        position="end" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    <div class="wlabel-div"></div>
+                    <app-check-box [id]="'agrupaBool'" name="agrupaBool" [label]="inputs.AGRUPA.title"
+                        value="agrupaBool" [(binding)]="sender().agrupaBool" />
+                    <div class="pe-2"></div>
+                    <app-check-box [id]="'conespBool'" name="conespBool" [label]="inputs.OBLIGA_PAGO.title"
+                        value="conespBool" [(binding)]="sender().conespBool" />
+                </div>
+
+                <div class="col-lg-8 {{padding}}">
+                    <app-input [label]="inputs.CODIGO_BARRA.title" [wlabel]="wlabel" [(value)]="sender().codbar"
+                        [isRequired]="inputs.CODIGO_BARRA.required" [maxLength]="inputs.CODIGO_BARRA.len" />
+                </div>
+
+                <div class="col-lg-10 {{padding}}">
+                    <app-doble-input-buscar [label]="inputs.PROVEEDOR.title" type="proveedor" [wlabel]="wlabel"
+                        [(valuecod)]="sender().codprv" [(valuedes)]="sender().nompro" [withBuscar2]="true"
+                        [withDetails]="true" [(disabled)]="sender().disabledProveedor"
+                        [isRequired]="inputs.PROVEEDOR.required" [maxLength]="inputs.PROVEEDOR.len" />
+                </div>
+
+                <div class="col-lg-6 {{padding}}">
+                    <app-input [label]="inputs.CODIGO_OEM.title" [wlabel]="wlabel" [(value)]="sender().codoem"
+                        [isRequired]="inputs.CODIGO_OEM.required" [maxLength]="inputs.CODIGO_OEM.len" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-lg-6 {{padding}}">
+                    <app-input [label]="inputs.CODIGO_FABRICANTE_MARCA.title" [wlabel]="wlabel"
+                        [(value)]="sender().proart" [isRequired]="inputs.CODIGO_FABRICANTE_MARCA.required"
+                        [maxLength]="inputs.CODIGO_FABRICANTE_MARCA.len" />
+                </div>
+
+                <div class="col-lg-10 {{padding}}">
+                    <app-input [label]="inputs.COMENTARIO.title" type="text-area" [alto]="6" [wlabel]="wlabel"
+                        [(value)]="sender().wglosa" [isRequired]="inputs.COMENTARIO.required"
+                        [maxLength]="inputs.COMENTARIO.len" position_row="start" />
+                </div>
+            </div>
+        </ng-template>
+    </ng-template>
+</app-md-generico>

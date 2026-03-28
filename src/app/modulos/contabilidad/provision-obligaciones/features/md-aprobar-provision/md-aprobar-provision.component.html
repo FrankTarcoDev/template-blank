@@ -1,0 +1,18 @@
+<app-md-generico [title]="title" type="APROB" [scrollable]="false" (continuar)="aprobar()" (continuar2)="anular()">
+    <ng-template #body>
+        <app-ui-header-aprobacion [sender]="cabecera()" [(comentario)]="comentario" >
+
+            <div class="col-md-12">
+                <app-table-ultimate [rows]="detalle()" [columns]="header" [activeMobileMode]="false" [altoContainer]="550" />
+            </div>
+
+            <div class="col-md-12 text-end">
+                <p class="fw-bold fs-7 my-0">Total provisionado: <span class="ps-3"> {{ totalProvisionado() | number: '1.2-2'}}
+                    </span></p>
+                <!-- <p class="fw-bold fs-7 my-0">Total depósito MN: <span class="ps-3"> {{totales.totdeposito_mn | number:
+                        '1.2-2'}}</span></p> -->
+            </div>
+
+        </app-ui-header-aprobacion>
+    </ng-template>
+</app-md-generico>

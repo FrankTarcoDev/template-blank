@@ -1,0 +1,25 @@
+<div class="header-outer" [ngClass]="{ 'align-items-center': !validateSalto(), 'align-items-start': validateSalto()}">
+    <div class="header-main">
+        <div (click)="toggleFiltro()" [ngClass]="{ 'cursor-pointer': !isModal() }"
+            class="header-title d-flex align-items-center mb-2">
+            <h5 class="fw-bold no-select" [ngClass]="['fs-' + tamanio(), isModal() ? 'pt-3' : 'pt-2']">
+                {{ title() }}
+            </h5>
+            @if(showFiltro()){
+            <div [ngClass]="{'pt-2': isModal()}">
+                <app-filter-toggle [hasData]="hasData()" [(withFiltro)]="withFiltro" />
+            </div>
+            }
+        </div>
+
+        @if (showAlerta()) {
+        <app-alerta class="header-alerta" [mensaje]="textAlerta()" [validateSalto]="validateSalto()" />
+        }
+    </div>
+
+    @if(isModal()){
+    <div class="header-close">
+        <app-button icon="cerrar" [closeButton]="true" (accion)="cerrar()" />
+    </div>
+    }
+</div>

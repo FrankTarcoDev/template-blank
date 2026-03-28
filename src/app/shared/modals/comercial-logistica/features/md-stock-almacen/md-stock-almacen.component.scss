@@ -1,0 +1,61 @@
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap;
+}
+
+.table-blank {
+  --bs-table-bg-state: white !important
+}
+
+.normal-table thead tr th {
+  font-size: 11px;
+  text-align: start;
+  font-weight: bold;
+  color: black;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgb(226, 226, 226);
+}
+
+.normal-table tbody tr {
+  height: 30px;
+}
+
+.normal-table tbody tr td {
+  font-size: 11px;
+  vertical-align: middle;
+  font-weight: 500;
+  color: black;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 1px solid rgb(226, 226, 226);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.normal-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (max-width:1600px) {
+  .normal-table tbody tr td {
+    font-size: 9px;
+  }
+
+  .normal-table thead tr th {
+    font-size: 10px;
+  }
+}

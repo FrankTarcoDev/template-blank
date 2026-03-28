@@ -1,0 +1,616 @@
+@let templates = {
+'motivo':inputmotivo,
+'serie':inputserie,
+'cliente':inputcliente,
+'dident':inputdident,
+'razonc':inputrazonc,
+'direc':inputdirec,
+'trans1': inputtrans1,
+'trans2': inputtrans2,
+'pentre': inputpentreg,
+'contac': inputcontac,
+'email': inputemail,
+'validez': inputvalidez,
+'fentreg': inputfentreg,
+'moneda':inputmoneda,
+'refere':inputreferencia,
+'enviar':inputenviar,
+'emailcombi':inputemailcombinado,
+'vendedor':inputvendedor,
+'condipag': inputcondipag,
+'observ':inputobserv,
+'comentario':inputcomentario,
+'comprobante':inputcomprobante,
+'comproselect':inputcomproselect,
+'comprapedido':inputcomprapedido,
+'cobrador':inputcobrador,
+'femisi':inputfemisi,
+'tipcam': inputtipcam,
+'igv':inputigv,
+'incigv':inputincigv,
+'monedahead':inputmonedahead,
+'vendedorhead':inputvendedorhead,
+'docpadre':inputdocpadre,
+'correlativo':inputcorrelativo,
+'vehiculo':inputvehiculo,
+'partida':inputpartida,
+'almdestino':inputalmdestino,
+'factura':inputFactura,
+'fecFactura':inputFecFactura,
+'inputdidentcompro':inputdidentcompro,
+'proyec':inputproyecto,
+'hrordpedido':inputhrordpedido
+};
+
+<div class="row">
+    <div class="d-flex flex-wrap pt-3 pb-2 border-bottom border-1 mb-3 border-secondary gap-2 align-items-center">
+        <div class="cursor-pointer no-select d-flex align-items-center" (click)="hasData() ? toggleFiltro() : null">
+            <span class="fw-bold fs-7"> {{ isUpdate() ? 'Modificar ' + nombreTipoDocumento().toLowerCase() :
+                nombreTipoDocumento() }}</span>
+            <app-filter-toggle [hasData]="hasData()" [(withFiltro)]="withFiltro" />
+        </div>
+        @if (!isUpdate()) {
+        <app-button icon="marcar" [atajo]="isUpdate() ? null : 'n'" outline="azul" [isNotStyle]="true"
+            (accion)="clean.set(true)" />
+        }@else{
+        <app-switch-activo [(model)]="dataSender().mantenerDocumento" [valueOn]="true" [valueOff]="false" labelOn=""
+            labelOff="" colorOff="bg-secondary" colorOn="bg-info" />
+        }
+        @for (item of (configuraciones()?.['head'] ?? []); track $index) {
+        <ng-container [ngTemplateOutlet]="templates[item.key]"
+            [ngTemplateOutletContext]="{ wlabel: widthColOne(), disabled: item.disabled, aux:item.aux }"></ng-container>
+        }
+    </div>
+    <div [@dropdownAnimation]="claseFiltro()">
+        @let sizeLastColumn = (configuraciones()?.['last'] ?? []).length;
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['general'].active" [title]="dataTab['general'].title">
+                <ng-template>
+                    <div class="row py-2 px-1">
+                        <div class="pe-md-0 me-md-0 pb-1"
+                            [ngClass]="sizeLastColumn == 0 ? 'col-md-12 col-lg-8' : 'col-md-6 col-lg-6'">
+                            <div class="row gap-1">
+                                @for (item of (configuraciones()?.['first'] ?? []); track $index) {
+                                <ng-container [ngTemplateOutlet]="templates[item.key]"
+                                    [ngTemplateOutletContext]="{ wlabel: widthColOne(), disabled: item.disabled, aux:item.aux , label: item.label }"></ng-container>
+                                }
+                            </div>
+                        </div>
+    
+                        <div class="col-md-6 col-lg-6">
+                            <div class="row gap-1">
+                                @for (item of (configuraciones()?.['last'] ?? []); track $index) {
+                                <ng-container [ngTemplateOutlet]="templates[item.key]"
+                                    [ngTemplateOutletContext]="{ wlabel: widhtColTwo(), aux:item.aux , label: item.label }"></ng-container>
+                                }
+    
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            @if(!dontIncludeClases.includes(keyDocumento())){
+            @let cabeceraItems = clasesCabecera.value();
+            <app-tab-item [id]="dataTab['clases'].active" [title]="dataTab['clases'].title">
+                <ng-template>
+                    <div class="row py-2 px-1">
+                        @let clases = dataSender()?.clases ?? [];
+                        @for (item of clases; track $index;) {
+                        @let itemClase = cabeceraItems?.[$index];
+                        @if (itemClase) {
+                        <app-input-clase [title]="crearTitleClase(itemClase)" [item]="itemClase"
+                            [required]="itemClase.obligatorio" [(value)]="item[getClase(itemClase)]" />
+                        }
+                        }
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(includeGlosa.includes(keyDocumento())){
+            <app-tab-item [id]="dataTab['glosa'].active" [title]="dataTab['glosa'].title">
+                <ng-template>
+                    <div class="row py-2">
+                        <app-input type="text-area" [sinAyuda]="true" [maxLength]="4000" [(value)]="dataSender().glossext"
+                            [alto]="10" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(includeComprobantesOrigen.includes(keyDocumento())){
+            <app-tab-item [id]="dataTab['comprobantesOrigen'].active" [title]="dataTab['comprobantesOrigen'].title">
+                <ng-template>
+                    <div class="row py-2">
+                        <app-comprobante-origen [(comprobanteOrigen)]="dataSender().comprobanteOrigen"
+                            [(diasLetras)]="dataSender().diasLetras" [(tipcam)]="dataSender().tipcam"
+                            [comprobantesList]="comprobantesOrigenList" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(includeVencimientos.includes(keyDocumento()) && clienteStoreService.isVisibleTabVencimientos()){
+            <app-tab-item [id]="dataTab['vencimientos'].active" [title]="dataTab['vencimientos'].title">
+                <ng-template>
+                    <div class="row py-2">
+                        <app-vencimientos [(diasLetras)]="dataSender().diasLetras"
+                            [comprobanteOrigen]="dataSender().comprobanteOrigen" [tipdoc]="dataSender().tipdoc"
+                            [femisi]="dataSender().femisi" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+            @if(includeDatosExportacion.includes(keyDocumento()) && dataSender().esClienteExtranjero){
+            <app-tab-item [id]="dataTab['datosExportacion'].active" [title]="dataTab['datosExportacion'].title">
+                <ng-template>
+                    <app-datos-exportacion [importeTotal]="importeTotal()" [(swtrans)]="dataSender().swtrans"
+                        [(seguro)]="dataSender().seguro" [(flete)]="dataSender().flete" [(gasadu)]="dataSender().gasadu" />
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+    </div>
+
+    
+</div>
+
+<!-- INPUTS HEADER -->
+<ng-template #inputfemisi>
+    <app-input [label]="inputs.FECHA_EMISION.title" [wlabel]="95" type="date" [(value)]="dataSender().femisi" [isRequired]="inputs.FECHA_EMISION.required"
+        [disabled]="!!fechaAlerta()" [blur]="getTipoCambio.bind(this)" />
+</ng-template>
+
+<ng-template #inputtipcam>
+    <app-input [label]="inputs.TIPO_CAMBIO.title" [disabled]="true" [maxWidth]="60" [(value)]="dataSender().tipcam" [wlabel]="30" [isRequired]="inputs.TIPO_CAMBIO.required" [maxLength]="inputs.TIPO_CAMBIO.len" />
+</ng-template>
+
+<ng-template #inputigv>
+    <app-input [label]="inputs.IGV.title" [disabled]="true" [maxWidth]="60" [(value)]="dataSender().monigv"
+        type="number-format-decimal" [wlabel]="35" [isRequired]="inputs.IGV.required"
+        [maxLength]="inputs.IGV.len" />
+</ng-template>
+
+<ng-template #inputincigv>
+    <div class="d-flex gap-2 align-items-center">
+        <app-input-radio [label]="inputs.INCLUYE_IGV.title" type="radio" [wlabel]="80" [lista]="igvList"
+            [allDisabled]="disabledMoneda()" keyCodigo="codigo" keyDescri="descri" [(value)]="dataSender().incigv"
+            [onlyRow]="true" />
+    </div>
+</ng-template>
+
+<ng-template #inputmonedahead let-disabled="disabled">
+    <app-input label="| Moneda" [wlabel]="70" [maxWidth]="100" [disabled]="disabled ?? disabledMoneda()"
+        position="center" type="select" [lista]="recursos().monedas" [(value)]="dataSender().codmon"
+        (valueChange)="getSimbolo()" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon" />
+</ng-template>
+
+<ng-template #inputvendedorhead>
+    <app-input label="| Vendedor" [wlabel]="70" [disabled]="true" position="center" type="select"
+        [(value)]="dataSender().codven" [lista]="recursos().vendedores" [withTodos]="false" keyCodigo="codven"
+        keyDescri="descven" />
+</ng-template>
+
+<ng-template #inputdocpadre let-aux="aux">
+    <!--   @if (!isUpdate()) {
+    @if (!aux) {
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="clienteStoreService.disabledDocPadre()" (accion)="handleDocPadre()" />
+    }@else {
+    @if(factorProcesaFacturacion() == 2){
+    <app-dropdown-menu [options]="optionsDocPadre()" [buttonProperties]="buttonListDocPadre" [inputButton]="true"
+        [disabled]="clienteStoreService.disabledDocPadre()" class="pb-1 pb-sm-0" />
+    }@else {
+    @if(dataSender().docayuda != 13){
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="clienteStoreService.disabledDocPadre()" (accion)="handleDocPadre()" />
+    }@else {
+    <app-dropdown-menu [options]="optionsDocPadre()" [buttonProperties]="buttonListDocPadre" [inputButton]="true"
+        [disabled]="clienteStoreService.disabledDocPadre()" class="pb-1 pb-sm-0" />
+    }
+    }
+    }
+    } -->
+    @switch (aux) {
+
+    <!-- ================= PROCESO FACTURACIÓN ================= -->
+    @case ('validation') {
+
+    @switch (factorProcesaFacturacion()) {
+
+    <!-- Caso 0 -->
+    @case (0) {
+    <app-dropdown-menu [options]="optionsDocRelacion()" [buttonProperties]="buttonListDocRelacion" [inputButton]="true"
+        [disabled]="haveDataDocumento()" class="pb-1 pb-sm-0" />
+    }
+
+    <!-- Caso 2 -->
+    @case (2) {
+    @if (tipoDocumento() == 1 || tipoDocumento() == 3) {
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="haveDataDocumento()" (accion)="handleDocPadre(101)" />
+    }@else if(tipoDocumento() == 102){
+    <app-dropdown-menu [options]="optionsDocPadre()" [buttonProperties]="buttonListDocPadre" [inputButton]="true"
+        [disabled]="haveDataDocumento()" class="pb-1 pb-sm-0" />
+    }
+    }
+
+    <!-- Default -->
+    @default {
+    @if(dataSender().docayuda != 13){
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="haveDataDocumento()" (accion)="handleDocPadre()" />
+    }@else {
+    <app-dropdown-menu [options]="optionsDocPadre()" [buttonProperties]="buttonListDocPadre" [inputButton]="true"
+        [disabled]="haveDataDocumento()" class="pb-1 pb-sm-0" />
+    }
+    }
+
+    }
+    }
+
+    <!-- ================= COMPROBANTE ================= -->
+    @case ('comprobante') {
+
+    @if (
+    tipoDocumento() == 7 ||
+    tipoDocumento() == 8 ||
+    dataSender().permiteHerenciaDocOrigen
+    ) {
+    <app-button color="plomo" texto=" Doc. Origen" icon="buscar" [inputButton]="true"
+        [disabled]="haveDataDocumento()" (accion)="handleDocOrigen()" />
+
+    @if (dataSender().docayuda == 102 || dataSender().docayuda == 103) {
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="haveDataDocumento()" (accion)="handleDocPadre(dataSender().docayuda)" />
+    }
+
+    }
+    }
+
+    <!-- ================= DEFAULT ================= -->
+    @default {
+    @if (!isUpdate() && showDocPadre()) {
+    <app-button color="plomo" texto=" Doc.Padre" icon="buscar" [inputButton]="true"
+        [disabled]="haveDataDocumento()" (accion)="handleDocPadre()" />
+    }
+    }
+
+    }
+</ng-template>
+
+<ng-template #inputhrordpedido>
+    <app-button color="plomo" texto=" Hr. O.Pedido" icon="buscar" [inputButton]="true" (accion)="handleHrPedido()"
+        [disabled]="haveDataDocumento()" />
+</ng-template>
+
+<ng-template #inputcorrelativo>
+    @if (!isUpdate()) {
+    <app-button color="plomo" texto=" Obtener correlativo" icon="buscar" [inputButton]="true"
+        (accion)="alertObtenerCorrelativo()" />
+    }
+</ng-template>
+
+<!-- INPUTS PARA LA PRIMERA COLUMNA  -->
+<ng-template #inputcomprobante let-wlabel="wlabel">
+    <app-input-radio [label]="inputs.COMPROBANTE.title" [wlabel]="wlabel" [lista]="comprobantesList" type="radio" keyCodigo="tipdoc"
+        [allDisabled]="disabledMoneda()" keyDescri="descri" [(value)]="dataSender().tipdoc"
+        (valueChange)="getRecursos(dataSender().tipdoc)" />
+</ng-template>
+
+<ng-template #inputcomproselect let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.COMPROBANTE.title" [wlabel]="wlabel" [lista]="comprobantesList" keyCodigo="tipdoc"
+        keyDescri="descri" [disabled1]="true" [disabled2]="disabledMoneda()" [tipoInput2]="2" [withTodos]="false"
+        [(value)]="dataSender().tipdoc" (valueChange)="onTipoDocumentoChange(dataSender().tipdoc)" />
+</ng-template>
+
+<ng-template #inputmotivo let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.MOTIVO.title" [wlabel]="wlabel" [disabled1]="manejarDisabled()" [disabled2]="manejarDisabled()"
+        [tipoInput2]="2" [blur1]="manejarDataMotivo" (changeInput)="manejarDataMotivo()" [lista]="recursos().motivos"
+        [(value)]="dataSender().codmot" [withTodos]="false" keyCodigo="codmot" keyDescri="desmot" [isRequired]="inputs.MOTIVO.required"
+        [maxLength]="inputs.MOTIVO.len" />
+</ng-template>
+
+<ng-template #inputserie let-wlabel="wlabel" let-disabled="disabled" let-aux="aux">
+    @if (!aux) {
+    <app-doble-input [label]="inputs.SERIE.title" [wlabel]="wlabel" [disabled1]="disabled ?? true"
+        [disabled2]="dataSender().obligaSerieDisabled ?? false" [tipoInput2]="2" [lista]="recursos().series"
+        [(value)]="dataSender().serie" (valueChange)="changeGlosaBySerie()" [withTodos]="false" keyCodigo="series"
+        keyDescri="descri" [isRequired]="inputs.SERIE.required" [maxLength]="inputs.SERIE.len"  />
+    }@else {
+    <div class="row pe-0">
+        <div class="col-lg-8 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-doble-input [label]="inputs.SERIE.title" [wlabel]="wlabel" [disabled1]="disabled ?? true"
+                [disabled2]="dataSender().obligaSerieDisabled ?? false" [tipoInput2]="2" [lista]="recursos().series"
+                [(value)]="dataSender().serie" (valueChange)="changeGlosaBySerie()" [withTodos]="false"
+                keyCodigo="series" keyDescri="descri" [isRequired]="inputs.SERIE.required" [maxLength]="inputs.SERIE.len"  />
+        </div>
+        <div class="col-lg-4 pt-md-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.NUMERO.title" type="number-integer" [(value)]="dataSender().numero"
+                [wlabel]="widthResponsive() ? 60 : wlabel" [blur]="validateNumero.bind(this)" />
+        </div>
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputcliente let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input-buscar [label]="inputs.CLIENTE.title" [(valuecod)]="dataSender().codcli" [dropOptions]="opcionesDropdownCliente()"
+        [(valuedes)]="dataSender().descli" [wlabel]="wlabel" type="cliente"
+        [withBuscar2]="dataSender().obligaClienteDisabled ?? true" [withDetails]="true"
+        (disabledChange)="limpiar($event)" [allDisabled]="isUpdate() || dataSender().esDocPadreOrdenPedido == true"
+        [isRequired]="inputs.CLIENTE.required"
+        [(disabled)]="disabledCliente" (emitirAdicionalData)="manejarDataClient($event)" />
+</ng-template>
+
+<ng-template #inputdident let-wlabel="wlabel" let-aux="aux">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.DOC_IDENTIDAD.title" [(value)]="dataSender().dident"
+                [disabled]="clienteStoreService.disabledDident()" [wlabel]="wlabel" [isRequired]="inputs.DOC_IDENTIDAD.required"
+                [maxLength]="inputs.DOC_IDENTIDAD.len"  />
+        </div>
+        @switch (aux) {
+        @case ('telef'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.TELEFONO.title" [(value)]="dataSender().telef" [wlabel]="widthResponsive() ? 60 : wlabel"
+                [disabled]="clienteStoreService.disabledDident()" [isRequired]="inputs.TELEFONO.required" [maxLength]="inputs.TELEFONO.len" />
+        </div>
+        }
+        @case ('fecoc') {
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_DOCP.title" [wlabel]="widthResponsive() ? 80 : wlabel" [(value)]="dataSender().fordcom"
+                type="date" [disabled]="true" />
+        </div>
+        }
+        @case ('tdocume') {
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.NUMERO_DOCUMENTO.title" [(value)]="dataSender().dident" [wlabel]="wlabel"
+                [disabled]="clienteStoreService.disabledDident()" [isRequired]="inputs.NUMERO_DOCUMENTO.required" [maxLength]="inputs.NUMERO_DOCUMENTO.len"  />
+        </div>
+        }
+        @case ('refere'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.REFERENCIA.title" [(value)]="dataSender().refere" [wlabel]="widthResponsive() ? 70 : wlabel" [isRequired]="inputs.REFERENCIA.required" [maxLength]="inputs.REFERENCIA.len"  />
+        </div>
+        }
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputrazonc let-wlabel="wlabel">
+    <app-input [label]="inputs.RAZON_SOCIAL.title" [(value)]="dataSender().razonc" [disabled]="true" [wlabel]="wlabel" [isRequired]="inputs.RAZON_SOCIAL.required" [maxLength]="inputs.RAZON_SOCIAL.len" />
+</ng-template>
+
+<ng-template #inputdirec let-wlabel="wlabel">
+    <app-input [label]="inputs.DIRECCION.title" [(value)]="dataSender().direc" [wlabel]="wlabel" [withBuscar]="true"
+        [type]="clienteStoreService.tipoInputDirecciones()" [disabled]="clienteStoreService.disabledDirecciones()"
+        [lista]="clienteStoreService.direcciones()" [allDisabled]="clienteStoreService.disabledDirecciones()"
+        [withTodos]="false" [isRequired]="inputs.DIRECCION.required"
+        [maxLength]="inputs.DIRECCION.len" />
+</ng-template>
+
+<ng-template #inputcobrador let-wlabel="wlabel">
+    <app-doble-input-buscar [label]="inputs.COBRADOR.title" [(valuecod)]="dataSender().codcob" [(valuedes)]="dataSender().descob"
+        [(disabled)]="cobradorStoreService.disabledCobrador" [wlabel]="wlabel" [withBuscar2]="true" type="cobradores"
+        [lista]="cobradoresList()" />
+</ng-template>
+
+<ng-template #inputtrans1 let-wlabel="wlabel" let-aux="aux">
+    <div class="d-flex flex-column flex-sm-row gap-1 align-items-center">
+        <div class="w-100">
+            <app-doble-input-buscar [label]="inputs.PRIMER_TRANSPORTISTA.title" [(valuecod)]="dataSender().codtrans1"
+                [(valuedes)]="dataSender().destrans1" [(disabled)]="transportistaStoreService.disabledTransportista1"
+                [wlabel]="wlabel" [withBuscar2]="true" type="transportista" [lista]="recursos().transportistas" />
+        </div>
+        @switch (aux) {
+        @case ('button'){
+        <div class="pe-1 w-sm-100">
+            <app-button color="plomo" texto="Transportista" (accion)="openTransportista()" [inputButton]="true" />
+        </div>
+        }
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputtrans2 let-wlabel="wlabel">
+    <app-doble-input-buscar [label]="inputs.SEGUNDO_TRANSPORTISTA.title" [(valuecod)]="dataSender().codtrans2"
+        [(valuedes)]="dataSender().destrans2" [(disabled)]="transportistaStoreService.disabledTransportista2"
+        [wlabel]="wlabel" [withBuscar2]="true" type="transportista" [lista]="recursos().transportistas" />
+</ng-template>
+
+<ng-template #inputvehiculo let-wlabel="wlabel">
+    <app-doble-input-buscar [label]="inputs.VEHICULO.title" [(valuecod)]="dataSender().codigovehiculo"
+        [(valuedes)]="dataSender().desveh" [wlabel]="wlabel" [withBuscar2]="true" type="vehiculo"
+        [lista]="recursos().vehiculos" />
+</ng-template>
+
+<ng-template #inputpartida let-wlabel="wlabel" let-label="label">
+    @let labelInputPartida = label ? label : 'Punto de partida';
+    <app-doble-input [label]="labelInputPartida" [wlabel]="wlabel" [(value)]="dataSender().ubigeoPuntoPartida"
+        [(value2)]="dataSender().direccionPuntoPartida" [withBuscar2]="true" [disabled1]="true" [disabled2]="true"
+        (accion2)="openDireccionEnvio()" />
+</ng-template>
+
+<ng-template #inputpentreg let-wlabel="wlabel">
+    <app-input [label]="inputs.PLAZO_ENTREGA.title" [wlabel]="wlabel" [(value)]="dataSender().plaentreg" />
+</ng-template>
+
+<ng-template #inputcontac let-wlabel="wlabel">
+    <app-input [label]="inputs.CONTACTO.title" [wlabel]="wlabel" [(value)]="dataSender().contacto" [withBuscar]="true"
+        [type]="clienteStoreService.tipoInputContacto()" [disabled]="false" [lista]="clienteStoreService.contactos()"
+        [allDisabled]="clienteStoreService.disabledContactos()" [withTodos]="false"
+        (changeInput)="clienteStoreService.tomarValoresContactos(dataSender)" />
+</ng-template>
+
+<ng-template #inputemail let-wlabel="wlabel">
+    <app-input [label]="inputs.EMAIL_CONTACTO.title" [wlabel]="wlabel" [(value)]="dataSender().emailcontacto" />
+</ng-template>
+
+<ng-template #inputvalidez let-wlabel="wlabel">
+    <app-input [label]="inputs.VALIDEZ.title" [wlabel]="wlabel" [(value)]="dataSender().validez" />
+</ng-template>
+
+<ng-template #inputfentreg let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input [label]="inputs.ENTREGA_PACTADA.title" type="date" [wlabel]="wlabel" [(value)]="dataSender().fentreg" />
+        </div>
+        <div class="col-lg-6 pt-md-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.HORA_PACTADA.title" type="time" [wlabel]="wlabel" [(value)]="dataSender().horapactada" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputFactura let-wlabel="wlabel">
+    <app-input [label]="inputs.FACTURA.title" [(value)]="dataSender().factura" [wlabel]="wlabel" />
+</ng-template>
+
+<ng-template #inputFecFactura let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input [label]="inputs.FECHA_FACTURA.title" type="date" [wlabel]="wlabel" [(value)]="dataSender().fecFactura" />
+        </div>
+    </div>
+</ng-template>
+<ng-template #inputdidentcompro let-wlabel="wlabel" let-disabled="disabled">
+    <div class="row pe-0">
+        <div class="col-md-12 col-lg-7 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input [label]="inputs.DOC_IDENTIDAD.title" type="select" [(value)]="dataSender().tident"
+                [lista]="clienteStoreService.tiposIdentidad()" [disabled]="!disabledCliente()" [wlabel]="wlabel"
+                [withTodos]="false" keyCodigo="tident" keyDescri="descri" />
+        </div>
+        <div class="col-md-12 col-lg-5 pt-md-0 pe-0 px-lg-0">
+            <app-input [(value)]="dataSender().dident" [wlabel]="widthResponsive()? 0 : wlabel"
+                [disabled]="!disabledCliente()" />
+        </div>
+    </div>
+
+</ng-template>
+
+<!-- INPUTS PARA LA SEGUNDA COLUMNA  -->
+<ng-template #inputmoneda let-wlabel="wlabel" let-aux="aux">
+    @if (!aux) {
+    <app-doble-input [label]="inputs.MONEDA.title" [wlabel]="wlabel" [(disabled1)]="isMonedaDisabled" [(disabled2)]="isMonedaDisabled"
+        [tipoInput2]="2" [lista]="recursos().monedas" [(value)]="dataSender().codmon" (valueChange)="getSimbolo()"
+        [withTodos]="false" keyCodigo="codmon" keyDescri="desmon" [validaLista]="true" [isRequired]="inputs.MONEDA.required"
+        [maxLength]="inputs.MONEDA.len" />
+    }@else {
+    <div class="row pe-0">
+        <div class="col-lg-8 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-doble-input [label]="inputs.MONEDA.title" [wlabel]="wlabel" [(disabled1)]="isMonedaDisabled"
+                [(disabled2)]="isMonedaDisabled" [tipoInput2]="2" [lista]="recursos().monedas"
+                [(value)]="dataSender().codmon" (valueChange)="getSimbolo()" [withTodos]="false" keyCodigo="codmon"
+                keyDescri="desmon" [validaLista]="true" [isRequired]="inputs.MONEDA.required" [maxLength]="inputs.MONEDA.len" />
+        </div>
+        <div class="col-8 col-lg-4 pt-md-0 pe-0 px-lg-0">
+            @switch (aux) {
+            @case ('comisi') {
+            <app-input [label]="inputs.COMISION.title" type="number-integer" [(value)]="dataSender().comisi" [wlabel]="wlabel" />
+            }
+            @case ('fentreg') {
+            <app-input [label]="inputs.FEC_INICIO_TRASLADO.title" [wlabel]="wlabel" [(value)]="dataSender().fentreg" type="date" />
+            }
+            }
+        </div>
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputalmdestino let-wlabel="wlabel">
+    @if (motivoStoreService.showAlmacenDestino()) {
+    <div class="row pe-0">
+        <div class="col-lg-8 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-doble-input [label]="inputs.ALMACEN_DESTINO.title" [wlabel]="wlabel" [(value)]="dataSender().almacenDestino"
+                [tipoInput2]="2" [lista]="almacenesComputed()" [withTodos]="false" keyCodigo="codalm" keyDescri="descri"
+                [firstItemDefault]="true" [validaLista]="true" [isRequired]="inputs.ALMACEN_DESTINO.required"
+                [maxLength]="inputs.ALMACEN_DESTINO.len" />
+        </div>
+        <div class="col-lg-4 pt-md-0 pe-0 px-lg-0">
+            <app-input label="Tipo inventario" [wlabel]="wlabel" [(value)]="tipinvdes" type="select"
+                [lista]="inventariosList" keyCodigo="tipinv" keyDescri="dtipinv" [withTodos]="false"
+                [joinInfo]="true" />
+        </div>
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputcomprapedido let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input label="N. Pedido" [wlabel]="wlabel" />
+        </div>
+        <div class="col-lg-6 pt-md-0 pe-0 px-lg-0">
+            <app-input label="N. Pedido" [wlabel]="wlabel" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputreferencia let-wlabel="wlabel">
+    <div class="d-flex flex-column flex-sm-row gap-1 align-items-center">
+        <div class="w-100">
+            <app-input [label]="inputs.REFERENCIA.title" [wlabel]="wlabel" [(value)]="dataSender().refere" [isRequired]="inputs.REFERENCIA.required" [maxLength]="inputs.REFERENCIA.len" />
+        </div>
+        @if (buttonReferencia()){
+        <div class="pe-1 w-sm-100">
+            <app-button color="plomo" [texto]="buttonReferencia()" (accion)="openOrdenGenerico()"
+                [inputButton]="true" />
+        </div>
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputemailcombinado let-wlabel="wlabel">
+    <div class="d-flex flex-column flex-sm-row gap-1 align-items-center">
+        <div class="w-100">
+            <app-input [label]="inputs.EMAIL_CONTACTO.title" [wlabel]="wlabel" [(value)]="dataSender().emailcontacto" />
+        </div>
+        @if (buttonReferencia()){
+        <div class="pe-1 w-sm-100">
+            <app-button color="plomo" [texto]="buttonReferencia()" (accion)="openOrdenGenerico()"
+                [inputButton]="true" />
+        </div>
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputenviar let-wlabel="wlabel" let-aux="aux" let-label="label">
+    <div class="d-flex flex-column flex-sm-row gap-1 align-items-center">
+        <div class="w-100">
+            @let labelInputEnviar = label ? label : inputs.DIRECCION_ENVIO.title;
+            <app-doble-input-buscar [label]="labelInputEnviar" [(disabled)]="clienteStoreService.disabledDesenv" (disabledChange)="limpiarDireccionEnvio($event)"
+                [(valuecod)]="dataSender().codenv" [(valuedes)]="dataSender().direc1" [wlabel]="wlabel" [oneinput]="true"
+                [withBuscar2]="true" [lista]="clienteStoreService.direccionesEnvio()" type="direcciones" [withDetails]="true" (emitirAdicionalData)="selectedDireccionEnvio($event)" />
+        </div>
+        @if(aux){
+        <div class="pe-1 w-sm-100">
+            <app-button color="plomo" texto="Dirección manual" (accion)="openDireccionManual()" [inputButton]="true" />
+        </div>
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputvendedor let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input [label]="inputs.VENDEDOR.title" [(value)]="dataSender().codven" [disabled1]="disabled ?? !factorEditaVendedor()"
+        [disabled2]="disabled ?? !factorEditaVendedor()" [wlabel]="wlabel" [tipoInput2]="2"
+        [lista]="recursos().vendedores" [withTodos]="false" keyCodigo="codven" keyDescri="descven"
+        [validaLista]="true" [isRequired]="inputs.VENDEDOR.required" [maxLength]="inputs.VENDEDOR.len" />
+</ng-template>
+
+<ng-template #inputcondipag let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.CONDICION_PAGO.title" [(value)]="dataSender().condipag"
+        (changeInput)="clienteStoreService.tomarValoresCondicionPago(dataSender)" [wlabel]="wlabel" [tipoInput2]="2"
+        [withTodos]="false" [lista]="clienteStoreService.condicionesPago()" keyCodigo="codpag" keyDescri="despag"
+        [(disabled1)]="clienteStoreService.disabledConPago" [(disabled2)]="clienteStoreService.disabledConPago"
+        [validaLista]="true" [isRequired]="inputs.CONDICION_PAGO.required" [maxLength]="inputs.CONDICION_PAGO.len" />
+</ng-template>
+
+<ng-template #inputobserv let-wlabel="wlabel">
+    <app-input [label]="inputs.OBSERVACION.title" type="text-area" position_row="start" [(value)]="dataSender().observ"
+        [wlabel]="wlabel" [alto]="altoObservacion[tipoDocumento()]" [isRequired]="inputs.OBSERVACION.required"
+        [maxLength]="inputs.OBSERVACION.len" />
+</ng-template>
+
+<ng-template #inputcomentario let-wlabel="wlabel">
+    <app-input [label]="inputs.COMENTARIO.title" [wlabel]="wlabel" [(value)]="dataSender().comentario" [isRequired]="inputs.COMENTARIO.required" [maxLength]="inputs.COMENTARIO.len" />
+</ng-template>
+<ng-template #inputproyecto let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.PROYECTO.title" [(value)]="dataSender().proyec" [wlabel]="wlabel" [tipoInput2]="2"
+        [lista]="proyectos()" [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+</ng-template>

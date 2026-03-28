@@ -1,0 +1,81 @@
+<app-md-generico [title]="title" [scrollable]="false" type="5">
+    <ng-template #body>
+        <div>
+            <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+                <app-button color="azul" texto="Buscar" icon="buscar" (accion)="findResumen()" />
+            </div>
+
+            <div class="col-lg-6">
+                <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="tipinv"
+                    [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv"
+                    [validaLista]="true" />
+            </div>
+
+            <div class="w-100"></div>
+
+            <div class="col-9 col-sm-6 col-md-5 col-lg-4 {{padding}}">
+                <app-input label="Descripción etiqueta" [wlabel]="wlabel" [(value)]="desart" [maxLength]="50"
+                    [enter]="findResumen" />
+            </div>
+
+            @if(haveData()){
+            <div class="pt-3">
+                <div class="py-2 px-3 mb-3 fs-7 fw-6 shadow-sm d-inline-block">
+                    {{articuloSelected()}}
+                </div>
+                <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+                    @if(dataTab['resumen'].visible){
+                    <app-tab-item [id]="dataTab['resumen'].active" [title]="dataTab['resumen'].title">
+                        <ng-template>
+                            <div class="pt-3">
+                                <app-table-ultimate [columns]="tableHeader()" [rows]="dataResumenList()"
+                                    [altoContainer]="altoContainer" [activeMobileMode]="false"
+                                    (rowEvent)="rowEvent($event)" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+                    }
+
+                    @if(dataTab['dioptria'].visible){
+                    <app-tab-item [id]="dataTab['dioptria'].active" [title]="dataTab['dioptria'].title">
+                        <ng-template>
+                            <div class="pt-3">
+                                <app-table-ultimate [columns]="tableHeader()" [rows]="dataDioptriaList()"
+                                    [altoContainer]="altoContainer" [activeMobileMode]="false"
+                                    (rowEvent)="rowEvent($event)" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+                    }
+
+                    @if(dataTab['etiqueta'].visible){
+                    <app-tab-item [id]="dataTab['etiqueta'].active" [title]="dataTab['etiqueta'].title">
+                        <ng-template>
+                            <div class="pt-3">
+                                <app-table-ultimate [columns]="tableHeader()" [rows]="dataEtiquetasList()"
+                                    [altoContainer]="altoContainer" [activeMobileMode]="false"
+                                    (rowEvent)="rowEvent($event)" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+                    }
+
+                    @if(dataTab['movimientos'].visible){
+                    <app-tab-item [id]="dataTab['movimientos'].active" [title]="dataTab['movimientos'].title">
+                        <ng-template>
+                            <div class="pt-3">
+                                <app-table-ultimate [columns]="tableHeader()" [rows]="dataMovimientosList()"
+                                    [altoContainer]="altoContainer" [activeMobileMode]="false"
+                                    (rowEvent)="rowEvent($event)" />
+                            </div>
+                        </ng-template>
+                    </app-tab-item>
+                    }
+                </app-nav-tabs>
+            </div>
+            <label class="w-100">Registro recuperados: {{dataListLength()}}</label>
+            <label class="w-100">Registro máximos: 1000</label>
+            }
+        </div>
+    </ng-template>
+</app-md-generico>

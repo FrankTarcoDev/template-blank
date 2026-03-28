@@ -1,0 +1,46 @@
+<app-md-generico [title]="title()" type="4" (continuar)="onContinuar()">
+    <ng-template #body>
+        @let templates = {
+            'interlocutor': interlocutor,
+            'documento': documento,
+            'comprobante': comprobante
+        };
+        <div class="row">
+            <div class="col-11 pe-0">
+                @for(item of fieldConfig(); track $index) {
+                <ng-container [ngTemplateOutlet]="templates[item.key]" [ngTemplateOutletContext]="{ aux: item.aux }"></ng-container>
+                }
+            </div>
+        </div>
+        <div class="py-2">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="onBuscar()" />
+        </div>
+        @if (dataList().length > 0) {
+        <div @fadeInOut class="col-md-12">
+            <app-table-advance [rows]="dataList()" [columns]="tableHeader[keyDetalle()]" [withCheckbox]="hasCheckbox()" (emitirRadio)="onSelect($event)"
+                [withFiltro]="true" [altoContainer]="470" [(selectItems)]="selectedItems" />
+        </div>
+        }
+    </ng-template>
+</app-md-generico>
+
+<ng-template #interlocutor let-aux="aux">
+    @let isCliente = aux == 'cliente' ? true : false;
+    @let labelConfig = isCliente ? 'Cliente' : 'Proveedor';
+    @let typeSearch = isCliente ? 'cliente': 'proveedor';
+    <div class="col-lg-12 col-md-12 pe-0 mb-1">
+        <app-doble-input-buscar [label]="labelConfig" [wlabel]="wlabel()" [type]="typeSearch" [(valuecod)]="codcli"
+            [withBuscar2]="true" [(disabled)]="disabledCliente" (disabledChange)="onReset($event)" />
+    </div>
+</ng-template>
+<ng-template #documento>
+    <div class="col-lg-9 col-md-9 mb-1">
+        <app-doble-input label="T. Documento" [wlabel]="wlabel()" [lista]="documentosList()" [tipoInput2]="2"
+            [(value)]="tipdoc" keyCodigo="tipdoc" keyDescri="descri" [joinInfo]="true" typeKey="string" (valueChange)="onReset($event)" />
+    </div>
+</ng-template>
+<ng-template #comprobante>
+    <div class="col-xl-4 col-lg-6 col-md-8">
+        <app-input label="Comprobante" [wlabel]="wlabel()" [(value)]="numdoc" (accion)="onBuscar()" />
+    </div>
+</ng-template>

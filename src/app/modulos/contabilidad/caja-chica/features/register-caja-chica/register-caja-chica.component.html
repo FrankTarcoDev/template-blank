@@ -1,0 +1,216 @@
+@let rs = resources;
+@let st = store.data();
+@let sal = store.saldo();
+<div class="d-flex flex-column flex-sm-row align-items-center flex-wrap gap-sm-1 py-2"
+    [ngClass]="readonly() ? 'justify-content-end' : 'justify-content-between'">
+    @if (!readonly()) {
+    <div>
+        <app-button icon="atras" color="negro" texto="Atras" (accion)="back()" atajo="b" />
+        @if (editModeValue()) {
+        <app-button icon="marcar" texto="Contabilizar" outline="azul" (accion)="goToContabilizar()"
+            [disabled]="!(det_store.enabledContabilizar() && store.enableDesaprobar())" />
+
+        @if (store.enableAprobar()) {
+        <app-dropdown-menu [options]="opcionesDropdownImportacion()"
+            [buttonProperties]="{color:'verde', icon:'excel', texto:'Formato de importación'}" />
+        }
+        <app-button icon="imprimir" color="gris" texto="Imprimir" atajo="p" (accion)="facade.printCajaRendicionPDF()" />
+        }
+    </div>
+    }
+    @if (editModeValue()) {
+    <app-ui-steps @fadeInOut [list]="resources.lstEstados" [(selected)]="st.aprobado"></app-ui-steps>
+    }
+
+</div>
+
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="px-3">
+            <fieldset>
+                <legend class="fs-7">Registro de caja chica</legend>
+                <div class="row">
+                    <app-ui-info-reg-compras [wlabel]="wlabel" [asiento]="st.asiento" [periodo]="st.periodo"
+                        [mes]="st.mes" [situac]="st.situac" [text]="null" [size]="18" />
+                    <div class="col-md-4 col-lg-3 {{padding}}">
+                        <app-input label="N° Caja" [wlabel]="wlabel"
+                            [value]="`${st.tipo}${st.docume ? `-${st.docume}` : ''}`" [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-4 col-lg-2 {{padding}}">
+                        <app-input label="F. Emisión" [wlabel]="wlabelH" [(value)]="st.femisi" type="date"
+                            [blur]="blurFemisi" [allDisabled]="readonly()" />
+                    </div>
+
+                    <div class="col-md-4 col-lg-2 {{padding}}">
+                        <app-input label="T.Cambio" [wlabel]="wlabelH" [value]="st.tcambio | number: '1.3-3'"
+                            [allDisabled]="true" position="end" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-5 {{padding}}">
+                        <app-doble-input label="Usuario" [wlabel]="wlabel" [value]="st.usuari" [value2]="st.nomuser"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="row px-3 pt-3 pb-3">
+
+                <div class="col-md-7">
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Libro" [wlabel]="wlabel" [(value)]="st.libro" [tipoInput2]="2"
+                            [lista]="rs.lstLibros()" keyCodigo="codlib" keyDescri="descri" [withTodos]="false"
+                            [disabled1]="true" [disabled2]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Personal" [wlabel]="wlabel" [(valuecod)]="st.codper"
+                            [(valuedes)]="st.personal" [(disabled)]="st.disabledper" type="personal"
+                            [lista]="resources.lstPersonal()" [withBuscar]="true" [withBuscar2]="true"
+                            [allDisabled]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Centro de costo" [wlabel]="wlabel" [(valuecod)]="st.ccosto"
+                            [(valuedes)]="st.ccostoDesc" [(disabled)]="st.disabledccosto" type="centro-costo"
+                            [lista]="rs.lstCCostos()" [withBuscar]="true" [withBuscar2]="true"
+                            [allDisabled]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Medio de pago" [wlabel]="wlabel" [(value)]="st.tippago" [tipoInput2]="2"
+                            [lista]="rs.lstMpagos()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [firstItemDefault]="!editModeValue()" [disabled1]="readonly()" [disabled2]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="st.concep"
+                            [allDisabled]="readonly()" />
+                    </div>
+
+                    @if (store.enableRefConta) {
+                    <div class="col-md-12 pt-2">
+                        <app-ui-referencia-contable [config]="{showDirecc:false, showDescri:false}"
+                            [(sender)]="ref_store.sender" [onClienteRef]="ref_facade.onClienteRef"
+                            [disabledClienteRef]="ref_facade.disabledClienteRef"
+                            [changeSedeClienteRef]="ref_facade.changeSedeClienteRef"
+                            [direcciones]="ref_store.direcciones()" [readonly]="readonly()" />
+                    </div>
+                    }
+
+                </div>
+                <div class="col-md-5">
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Moneda" [wlabel]="wlabel" [(value)]="st.moneda" [tipoInput2]="2"
+                            [lista]="rs.lstMonedas()" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                            [disabled1]="readonly()" [disabled2]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Fondo" [wlabel]="wlabel" [(value)]="st.fondo" type="number-format-decimal"
+                            position="end" [allDisabled]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Motivo" [wlabel]="wlabel" [(value)]="st.motivo" [tipoInput2]="2"
+                            [lista]="rs.lstMotivos" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [firstItemDefault]="!editModeValue()" [disabled1]="readonly()" [disabled2]="readonly()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Cta de pago" [wlabel]="wlabel" [(value)]="st.ctapago" [tipoInput2]="2"
+                            [lista]="rs.lstCtapago()" keyCodigo="cuenta" keyDescri="nombre" [withTodos]="false"
+                            [firstItemDefault]="!editModeValue()" [disabled1]="readonly()" [disabled2]="readonly()" />
+                    </div>
+
+                    @if (rs.canApprove()) {
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Aprobación" [wlabel]="wlabel" [(value)]="st.uaprob" [tipoInput2]="2"
+                            [disabled1]="true" [disabled2]="readonly()" [lista]="rs.lstUserApprove()"
+                            keyCodigo="CODUSER" keyDescri="NOMBRES" [joinInfo]="true" [withTodos]="false" />
+                    </div>
+                    }
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input label="Areas" [wlabel]="wlabel" [(value)]="st.codarea" [tipoInput2]="2"
+                            [lista]="rs.lstAreas()" keyCodigo="codarea" keyDescri="desarea" [withTodos]="false"
+                            [disabled1]="readonly()" [disabled2]="readonly()" />
+                    </div>
+
+                    @if (!readonly()) {
+
+                    <div class="text-end my-2">
+                        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="save()" atajo="s" />
+
+                        @if (store.enablePagado()) {
+                        <app-button color="verde" texto="Pagado" icon="calcular"
+                            (accion)="aprobarCajaChica(store.ESTADOS_CAJA.PAGADO)" />
+                        }
+
+                        @if (store.enableEnRendicion()) {
+                        <app-button color="verde" texto="Listo para registrar" icon="enviarSunat"
+                            (accion)="aprobarCajaChica(store.ESTADOS_CAJA.EN_RENDICION)" />
+                        }
+
+                        @if (store.enableAprobar()) {
+                        <app-button color="verde" texto="Aprobar" icon="aprobar"
+                            (accion)="aprobarCajaChica(store.ESTADOS_CAJA.APROBADO)" />
+
+                        }
+                        @if (store.enableDesaprobar()){
+                        <app-button color="rojo" texto="Desaprobar" icon="desaprobar"
+                            (accion)="aprobarCajaChica(store.ESTADOS_CAJA.DESAPROBADO)" />
+                        }
+                    </div>
+
+                    }
+
+                    @if (editModeValue()) {
+                    <div class="text-end pt-2 px-2">
+                        <p class="py-0 my-0 fs-7 fw-6"> Fondo: {{ sal.fondo | number: '1.2-2' }} </p>
+                        <p class="py-0 my-0 fs-7 fw-6"
+                            [ngClass]="{'text-error': sal?.saldo < 0, 'text-exito' : sal?.saldo >= 0} "> Disponible: {{
+                            sal.saldo | number: '1.2-2' }} </p>
+                    </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+
+        @if (showOptions()) {
+        <div @fadeInOut class="d-flex flex-column flex-sm-row flex-wrap gap-sm-1 py-2">
+            <app-button icon="agregar" color="verde" texto="Nuevo" (accion)="addRegCompras()" />
+
+            <app-button icon="trazabilidad" color="plomo" texto="Vincular"
+                (accion)="vincular()" />
+
+            @if (det_store.countSelected() > 0) {
+            <app-button @fadeInOut icon="marcar" texto="Contabilizacion masiva" outline="azul"
+                (accion)="contabilizarMasivo()" />
+            }
+        </div>
+        }
+
+        @if (det_store.count() > 0) {
+        <div @fadeInOut class="col-md-12">
+            <app-table-ultimate [rows]="det_store.data()" [columns]="det_store.tableHeader"
+                [(selectItems)]="det_store.selectedItems" [withCheckbox]="!readonly()" [withFiltro]="true"
+                [rowDisabledFn]="det_store.disabledCheckRule" [rendered]="det_store.condicionesCeldas"
+                [activeMobileMode]="false">
+
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                </ng-template>
+
+            </app-table-ultimate>
+        </div>
+        }
+
+
+    </div>
+
+</div>

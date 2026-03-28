@@ -1,0 +1,22 @@
+<app-md-generico title="Buscar centro de costos" (continuar)="send()">
+
+    <ng-template #body>
+
+        <div class="row">
+            @if (haveData()) {
+            <div class="col-md-12 mt-3">
+                <app-table-ultimate [columns]="tableHeader" [rows]="dataList()" [withFiltro]="true" [activeMobileMode]="false"
+                    [withCheckbox]="true" [(selectItems)]="selected">
+                </app-table-ultimate>
+            </div>
+            }@else {
+                <div>
+                <p class="text-center mt-4 fs-7 fw-6">No hay datos disponibles.</p>
+                </div>
+            }
+
+        </div>
+
+    </ng-template>
+
+</app-md-generico>

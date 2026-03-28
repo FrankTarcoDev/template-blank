@@ -1,0 +1,23 @@
+@if(isUpdate()){
+<div class="pt-2 pb-3">
+    <app-button color="verde" texto="Nuevo" icon="agregar" (accion)="openRegister()" />
+</div>
+}
+
+@if (haveData()) {
+<div @fadeInOut [class.pt-2]="!isUpdate()">
+    <app-table-advance [rows]="dataList()" [columns]="tableHeader()" [altoContainer]="420"
+        [rendered]="condicionesCeldas" (rowEvent)="rowEvent($event)">
+        @if (isUpdate()) {
+        <ng-template #customActions let-row>
+            @if (key() == keyDetalle.CLASE_ARTICULLO) {
+            <i class="fa fa-pen fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="openRegister(row)" [title]="`Modificar ${key()}`"></i>
+            }
+            <i class="fa fa-trash fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="delete(row)" [title]="`Eliminar ${key()}`"></i>
+        </ng-template>
+        }
+    </app-table-advance>
+</div>
+}

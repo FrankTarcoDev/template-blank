@@ -1,0 +1,51 @@
+<app-md-generico title="Asignar fecha de recepcion de planilla de envio" type="2" (continuar)="onContinuar()">
+
+    <ng-template #body>
+        @if(sender()){
+        <div class="row py-2">
+            <div class="row mb-1">
+                <div class="col-12 col-lg-4">
+                    <app-input label="Planilla" [wlabel]="100" [(value)]="sender().planilla" [disabled]="true"
+                        position="center" />
+                </div>
+            </div>
+        </div>
+        <hr>
+        <p class="fs-7 fw-bold">Datos de planilla</p>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-xl-4">
+                <app-input label="Banco" [(value)]="sender().codcob" [wlabel]="100" keyCodigo="codban" keyDescri="descri"
+                    [lista]="lstOperacionesDocumentos()" [withTodos]="false" type="select" [joinInfo]="true"
+                    [disabled]="true" />
+            </div>
+            <div class="col-12 col-md-6 col-xl-4 mt-md-0 mt-1">
+                <app-input label="Referencia" [wlabel]="100" [(value)]="sender().referencia" [disabled]="true" />
+            </div>
+            <div class="col-12 col-md-6 col-xl-4 mt-xl-0 mt-1">
+                <app-input label="Tipo de envío" [(value)]="sender().conpag" [wlabel]="100" keyCodigo="codigo"
+                    keyDescri="descri" [lista]="tipoEnvioList" [withTodos]="false" type="select" [joinInfo]="true"
+                    [disabled]="true" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-xl-8">
+                <app-input label="Concepto" [wlabel]="100" [(value)]="sender().concep" [disabled]="true" />
+            </div>
+            <div class="col-12 col-md-6 col-xl-4 mt-md-0 mt-1">
+                <app-input label="Fecha" [wlabel]="100" type="date" [(value)]="sender().femisi" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-xl-4">
+                <app-input label="F. Recepción" type="date" [wlabel]="100" [(value)]="sender().fechaRecepcion" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-xl-8">
+                <app-input label="Comentario" [wlabel]="100" [(value)]="sender().comentario" [maxLength]="100" />
+            </div>
+        </div>
+        }
+    </ng-template>
+
+</app-md-generico>

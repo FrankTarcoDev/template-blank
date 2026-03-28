@@ -1,0 +1,18 @@
+
+@if(isCobranza()){
+    <app-button texto="CP. por cobrar" color="verde" icon="agregar" (accion)="openCxc()" />
+}@else{
+    <app-button texto="Carga rápida"  outline="azul" icon="marcar" (accion)="openCargaRapida()" />
+}
+<div class="row card px-1 pt-3 m-1 mt-4">
+        <app-table-detalle [rows]="dataCobrar()" [columns]="tableHeaderCxc" [(deleteItems)]="deleteItemsCxc"
+            [lastItemDisabled]="false">
+        </app-table-detalle>
+</div>
+
+@if (deleteItemsCxc().length > 0) {
+<div class="py-3" @fadeInOut>
+    <app-button icon="eliminar" color="gris" texto="Eliminar" atajo="d" (accion)="deleteCxc()" />
+    <span class="fs-7 fw-6"> {{deleteItemsCxc().length}} registro(s) seleccionados</span>
+</div>
+}

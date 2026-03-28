@@ -1,0 +1,64 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button texto="Buscar" icon="buscar" color="azul" (accion)="findAll()" class="pb-1 pb-sm-0" />
+    <app-button texto="Nuevo masivo" icon="agregar" color="verde" (accion)="openBuscarArticulosMasivo()"
+        class="pb-1 pb-sm-0" />
+    @if(!isArticuloExonerado()){
+    <app-dropdown-menu [options]="optionsDropdown()" [buttonProperties]="buttonPropertiesIscExcel"
+        class="pb-1 pb-sm-0" />
+    <app-button texto="Importar de maestro de artículos" icon="subir" color="azul"
+        (accion)="openBuscarMaestroArticulos()" />
+    }
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title()" [showFiltro]="false" />
+        </div>
+
+        <div>
+            @if(isArticuloExonerado()){
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-doble-input label="Sucursal" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().codsuc"
+                        [lista]="sucursalesList" [withTodos]="false" keyCodigo="codsuc" keyDescri="sucursal"
+                        [firstItemDefault]="true" [isRequired]="true" [validaLista]="true" />
+                </div>
+            </div>
+            }
+
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-doble-input label="Tipo de inventario" [wlabel]="wlabel" [tipoInput2]="2"
+                        [(value)]="sender().tipinv" [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv"
+                        keyDescri="dtipinv" [isRequired]="true" />
+                </div>
+            </div>
+
+            @if(!isArticuloExonerado()){
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-input label="Descripción artículo" [wlabel]="wlabel" [(value)]="sender().desart"
+                        [maxLength]="100" [isRequired]="true" [enter]="findAll" />
+                </div>
+            </div>
+            }
+        </div>
+
+        @if (haveData()) {
+        <div class="pt-3">
+            <app-table-ultimate [rows]="dataList()" [columns]="tableHeader()" [titleTabla]="titleTabla"
+                [altoContainer]="altoContainer" (rowEvent)="rowEvent($event)">
+                <ng-template #customActions let-row>
+                    @if(!isArticuloExonerado()){
+                    <i class="fas fa-pen fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Modificar" (click)="openUpdate(row)"></i>
+                    }
+                    <i class="fas fa-trash fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Eliminar" (click)="delete(row)"></i>
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+    </div>
+</div>

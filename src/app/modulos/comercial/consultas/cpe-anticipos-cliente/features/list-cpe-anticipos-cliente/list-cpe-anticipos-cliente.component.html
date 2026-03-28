@@ -1,0 +1,69 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="findAll()" />
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title()" [showAlerta]="true" [(withFiltro)]="withFiltro" [hasData]="haveData()" />
+        </div>
+
+        <div class="row" [@dropdownAnimation]="claseFiltro()">
+            <div class="col-md-4 col-lg-3 ps-xl-3">
+                <label class="mtp-10">Filtrar por situación</label>
+                <app-list-option type="radio" position="column" [(value)]="sender().situac" [lista]="indices"
+                    keyCodigo="codigo" keyDescri="descri" />
+            </div>
+
+            <div class="col-md-8 col-lg-9">
+                <div class="row pb-1">
+                    <div class="col-lg-7">
+                        <label>Filtrar por fecha</label>
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-lg-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="sender().fdesde"
+                                    [disabled]="sender().ftodos" position="center" />
+                            </div>
+
+                            <div class="col-8 col-sm-7 col-lg-5">
+                                <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="sender().fhasta"
+                                    [disabled]="sender().ftodos" position="center" />
+                            </div>
+
+                            <div class="col-2">
+                                <app-check-box [id]="'todos-checkbox'" [name]="'todos-checkbox'" [label]="'Todos'"
+                                    [(binding)]="sender().ftodos" (bindingChange)="changeFechaFiltro($event)" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row pb-2">
+                    <div>
+                        <app-doble-input-buscar label="Filtrar por cliente" type="cliente" [isVertical]="true"
+                            [withBuscar2]="true" [(valuecod)]="sender().codcli" [(valuedes)]="sender().descli" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div>
+                        <app-check-box [id]="'detalle'" [name]="'detalle'"
+                            [label]="'Incluye detalle de documentos aplicados'" [(binding)]="detaplBoolean"
+                            [(binding)]="detaplBoolean" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (haveData()) {
+        <div>
+            <app-table-advance-optimizada [columns]="tableHeader" [rows]="dataList()" [titleTabla]="titleTabla()"
+                [withFiltro]="true" [identifier]="['NUMINT']" [altoContainer]="altoContainer()">
+                <ng-template #customActions let-row>
+                    <i class="fa fa-plus fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Detalle de documento" (click)="detalleDocumento(row)"></i>
+                </ng-template>
+            </app-table-advance-optimizada>
+        </div>
+        }
+    </div>
+</div>

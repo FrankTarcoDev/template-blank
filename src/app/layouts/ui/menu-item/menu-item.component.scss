@@ -1,0 +1,295 @@
+.active-route {
+  color: var(--sidebar-active-text) !important;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  border-left: 3px solid var(--sidebar-accent, #c50048) !important;
+  border-radius: 0 8px 8px 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.cursor-drow {
+  cursor: default;
+}
+
+.acceso-tooltip-fixed {
+  position: fixed;
+  z-index: 99999;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  padding: 4px 10px 4px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  white-space: nowrap;
+
+  background: #0f0f14;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 2px solid var(--sidebar-accent, #c50048);
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .tooltip-label {
+    font-size: 10px;
+    font-weight: 400;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .tooltip-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sidebar-accent, #c50048);
+  }
+
+  animation: tooltipFadeIn 0.14s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 4px solid transparent;
+    border-right-color: var(--sidebar-accent, #c50048);
+  }
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.sidebar-text {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.15s ease 0.22s, transform 0.15s ease 0.22s;
+
+  &--hidden {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.12s ease 0s, transform 0.12s ease 0s;
+  }
+}
+
+.sidebar-chevron {
+  opacity: 1;
+  transition: opacity 0.15s ease 0.22s;
+
+  &--hidden {
+    opacity: 0;
+    transition: opacity 0.12s ease 0s;
+  }
+}
+
+.item-sidebar {
+  color: var(--sidebar-text-color) !important;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.item-sidebar:hover {
+  color: var(--sidebar-active-text) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  transform: translateX(2px);
+}
+
+.sidebar-flyout {
+  position: fixed;
+  left: 70px;
+  z-index: 9999;
+  min-width: 220px;
+  max-width: 300px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: linear-gradient(160deg, var(--sidebar-gradient-start, #1a1a2e) 0%, var(--sidebar-bg, #16213e) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--flyout-accent, #c50048);
+  border-radius: 0 12px 12px 12px;
+  box-shadow: 8px 6px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  animation: flyout-slide-in 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: auto;
+}
+
+.flyout-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.flyout-header-icon {
+  color: var(--flyout-accent, #c50048);
+  font-size: 14px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.flyout-header-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sidebar-active-text, #fff);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.flyout-header-acceso {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: monospace;
+  color: var(--flyout-accent, #c50048);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 2px solid var(--flyout-accent, #c50048);
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.flyout-items {
+  padding: 6px;
+  margin: 0;
+}
+
+.flyout-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--sidebar-text-color, rgba(255, 255, 255, 0.7));
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sidebar-active-text, #fff);
+    transform: translateX(3px);
+  }
+}
+
+.flyout-item-active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  color: var(--sidebar-active-text, #fff) !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 3px;
+    background: var(--flyout-accent, #c50048);
+    border-radius: 0 2px 2px 0;
+  }
+}
+
+.flyout-item-icon {
+  font-size: 12px;
+  min-width: 14px;
+  text-align: center;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.flyout-item-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flyout-chevron {
+  font-size: 10px;
+  opacity: 0.5;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.flyout-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.flyout-item-has-children {
+  cursor: default;
+}
+
+.flyout-item-expanded {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: var(--sidebar-active-text, #fff) !important;
+}
+
+.flyout-subitems {
+  margin: 0 0 4px 0;
+  padding: 2px 6px 2px 14px;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  margin-left: 20px;
+  margin-right: 6px;
+}
+
+.flyout-subitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--sidebar-text-color, rgba(255, 255, 255, 0.65));
+  font-size: 12px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--sidebar-active-text, #fff);
+    transform: translateX(2px);
+  }
+}
+
+.flyout-subitem-active {
+  color: var(--sidebar-active-text, #fff) !important;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 20%;
+    height: 60%;
+    width: 2px;
+    background: var(--flyout-accent, #c50048);
+    border-radius: 1px;
+  }
+}
+
+@keyframes flyout-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

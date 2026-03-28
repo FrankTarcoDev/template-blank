@@ -1,0 +1,211 @@
+<app-md-generico [title]="'Panel de control'" type="2" (continuar)="onContinuar()">
+    <ng-template #body>
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['datos'].active" [title]="dataTab['datos'].title">
+                <ng-template>
+                    <div class="pt-2 px-2">
+                        <p class="fw-bold fs-7">Modificar Usuario</p>
+                        <div class="row mb-1">
+                            <div class="col-9 col-lg-7 col-xl-5">
+                                <app-input label="Código" [wlabel]="wlabel" [(value)]="sender.coduser" [disabled]="true"
+                                    [maxLength]="10" />
+                            </div>
+                            <div class="col-3 col-lg-5 col-xl-7">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="check_activo"
+                                        [(ngModel)]="sender.activo" [disabled]="true">
+                                    <label class="form-check-label" for="check_activo">
+                                        Activo
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Nombre y apellido" [wlabel]="wlabel" [(value)]="sender.nombres"
+                                    [maxLength]="45" />
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+                            <div class="col-12 col-lg-8">
+                                <app-input label="Cargo" [wlabel]="wlabel" [(value)]="sender.cargo" [maxLength]="45" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-lg-8">
+                                <div class="d-flex input-container align-items-center">
+                                    <label for="email" [style.min-width.px]="wlabel">Correo</label>
+                                    <div class="flex-grow-1 me-2">
+                                        <input type="text" class="form-control" maxlength="100" id="email"
+                                            [(ngModel)]="sender.email" autocomplete="none"
+                                            [ngClass]="[getValidationClass('email')]">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
+                                        <div class="d-flex input-container align-items-center">
+                                            <label for="claveActual" [style.min-width.px]="wlabel">Clave
+                                                actual</label>
+                                            <div class="flex-grow-1 d-flex gap-1">
+                                                <input type="text" class="form-control" maxlength="20"
+                                                    [(ngModel)]="sender.clave" id="claveActual" name="claveActual"
+                                                    autocomplete="none"
+                                                    [ngClass]="[passwordVisibility.actual ? 'visible-password' : 'hidden-password']"
+                                                    [disabled]="disabledPassword()">
+                                                <span class="eye-toggle">
+                                                    @if(canModifyPassword()){
+                                                    <i class="cursor-pointer fa"
+                                                        [ngClass]="passwordVisibility.actual ? 'fa-eye-slash' : 'fa-eye'"
+                                                        (click)="togglePassword('actual')"
+                                                        [attr.aria-label]="passwordVisibility.actual ? 'Ocultar clave' : 'Mostrar clave'"></i>
+                                                    }
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
+                                        <div class="d-flex input-container align-items-center">
+                                            <label for="nuevaClave" [style.min-width.px]="wlabel">Nueva
+                                                clave</label>
+                                            <div class="flex-grow-1 d-flex gap-1">
+                                                <input type="text" class="form-control" maxlength="20"
+                                                    [(ngModel)]="sender.nuevaclave" id="nuevaClave" name="nuevaClave"
+                                                    autocomplete="none"
+                                                    [ngClass]="[passwordVisibility.nueva ? 'visible-password' : 'hidden-password', getValidationClass('nuevaclave')]"
+                                                    (input)="validatePasswordRequirements(sender.nuevaclave)"
+                                                    [disabled]="disabledPassword()">
+                                                <span class="eye-toggle">
+                                                    @if(canModifyPassword()){
+                                                    <i class="cursor-pointer fa"
+                                                        [ngClass]="passwordVisibility.nueva ? 'fa-eye-slash' : 'fa-eye'"
+                                                        (click)="togglePassword('nueva')"
+                                                        [attr.aria-label]="passwordVisibility.nueva ? 'Ocultar clave' : 'Mostrar clave'"></i>
+                                                    }
+                                                </span>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
+                                        <div class="d-flex input-container align-items-center">
+                                            <label for="confirmarNuevaClave" [style.min-width.px]="wlabel">Confirmar
+                                                nueva
+                                                clave</label>
+                                            <div class="flex-grow-1 d-flex gap-1">
+                                                <input type="text" class="form-control" maxlength="20"
+                                                    autocomplete="none" [(ngModel)]="sender.confirmarNuevaClave"
+                                                    id="confirmarNuevaClave" name="confirmarNuevaClave"
+                                                    [ngClass]="[passwordVisibility.confirmar ? 'visible-password' : 'hidden-password', getValidationClass('confirmarNuevaClave')]"
+                                                    [disabled]="disabledPassword()">
+                                                <span class="eye-toggle">
+                                                    @if(canModifyPassword()){
+                                                    <i class="cursor-pointer fa"
+                                                        [ngClass]="passwordVisibility.confirmar ? 'fa-eye-slash' : 'fa-eye'"
+                                                        (click)="togglePassword('confirmar')"
+                                                        [attr.aria-label]="passwordVisibility.confirmar ? 'Ocultar clave' : 'Mostrar clave'"></i>
+                                                    }
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="d-flex">
+                                            <div class="flex-grow-1">
+                                                <app-input label="Fecha de expiración" type="date" [wlabel]="wlabel"
+                                                    [(value)]="sender.fexpira" [disabled]="true" />
+                                            </div>
+                                            <div [style.width.px]="18"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="row mb-1 mt-2 mt-lg-0">
+                                    <div class="col-12">
+                                        <app-check-box label="🔒︎ Modificar clave" [(binding)]="canModifyPassword"
+                                            (bindingChange)="onResetPassword()" name="check_modificarClave"
+                                            [id]="`check_modificarClave`" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 d-flex mt-3 mt-sm-0" [style.min-height.px]="120">
+                                        <ul class="fs-7 mb-0">
+                                            @for (req of requerimentsClave(); track req) {
+                                            <li>{{ req }}</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row mb-1">
+                            <div class="col-12 col-lg-6">
+                                <app-input label="Sucursal" [(value)]="sender.codsuc" [wlabel]="wlabel"
+                                    keyCodigo="codsuc" keyDescri="sucursal" [lista]="sucursalesList" [withTodos]="false"
+                                    type="select" [joinInfo]="true" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <app-input label="Theme" [(value)]="sender.themes" [wlabel]="wlabel" keyCodigo="codigo"
+                                    keyDescri="descri" [lista]="themesList" [withTodos]="false" type="select"
+                                    (valueChange)="onChangeTheme()" />
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            <app-tab-item [id]="dataTab['firma'].active" [title]="dataTab['firma'].title">
+                <ng-template>
+                    <div class="row mb-2">
+                        <div class="col-12 col-lg-7 col-xxl-6">
+                            <app-input label="Tipo de firma" [(value)]="tipoFirma" [wlabel]="wlabel" keyCodigo="codigo"
+                                (valueChange)="onChangeTipoFirma()" keyDescri="descri" [lista]="tipoFirmaList"
+                                [withTodos]="false" type="select" [joinInfo]="true" />
+                        </div>
+                    </div>
+                    <div class="pt-2 pb-3">
+                        @if(!hasImageLoaded()){
+                        <input type="file" accept=".jpg" class="d-none" id="inputArchivo"
+                            (change)="processImagen($event)" #fileInput />
+                        <app-button color="azul" texto="Importar archivo" icon="subir" (accion)="fileInput.click()" />
+                        }@else{
+                        <app-button color="rojo" texto="Eliminar" icon="eliminar" (accion)="onDeleteFirma()" />
+                        }
+                    </div>
+
+                    <div class="row">
+                        <div [ngClass]="hasImageLoaded() ? 'col-12 col-lg-4' : 'col-8 col-sm-3 col-md-2'">
+                            <div class="card">
+                                <img class="card-img-top img-fluid border w-100" [src]="noImage" (error)="imageError()">
+                            </div>
+                        </div>
+
+                        <div class="col-9 col-lg-8 d-flex align-items-center mt-3 mt-lg-0">
+                            <ul class="fs-7 mb-0">
+                                @for (req of requeriments; track req) {
+                                <li>{{ req }}</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+        </app-nav-tabs>
+    </ng-template>
+</app-md-generico>

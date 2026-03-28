@@ -1,0 +1,42 @@
+@keyframes metronomeSwing {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg)
+    }
+
+    50% {
+        transform: rotate(10deg)
+    }
+
+    75% {
+        transform: rotate(-10deg)
+    }
+
+    100% {
+        transform: rotate(0deg)
+    }
+}
+
+.color-icon {
+    animation: metronomeSwing 1.5s infinite ease-in-out;
+    font-size: 80px;
+    color: #e9a837;
+}
+
+.textarea-container {
+    position: relative;
+}
+
+.color-caracter {
+    color: #e9a837 !important;
+}
+
+.character-counter {
+    font-size: 0.8rem;
+    color: #666;
+    text-align: right;
+    margin-top: 0.25rem;
+}

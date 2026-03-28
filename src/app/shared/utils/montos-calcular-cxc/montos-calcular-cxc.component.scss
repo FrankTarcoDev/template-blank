@@ -1,0 +1,36 @@
+.table-responsive-custom {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .total-table {
+            font-size: 14px;
+            min-width: 280px;
+            width: 100%;
+        }
+        
+        .total-table tbody tr td {
+            padding: 0 25px;
+            border: none;
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+        
+        @media (max-width: 380px) {
+            .container {
+                padding: 5px 0;
+                margin: 0;
+            }
+            
+            .total-table tbody tr td {
+                padding: 0 5px;
+                text-align: left;
+            }
+            .table-responsive-custom {
+                -webkit-overflow-scrolling: touch;
+                overflow-x: auto;
+                display: block;
+            }
+        }

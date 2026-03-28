@@ -1,0 +1,70 @@
+<div class="row">
+    <div class="col-md-4 col-lg-3 ps-xl-3">
+        <app-list-situaciones [data]="rxTipDoc.value()" [(dataselected)]="sender().situac" />
+    </div>
+
+    <div class="col-md-8 col-lg-9">
+        <div class="row {{padding}}">
+            <div class="col-lg-6">
+                <label>Filtrar por fecha</label>
+                <div class="row">
+                    <div class="col-8 col-sm-7 col-lg-6 pb-1 pb-sm-2 pb-lg-0">
+                        <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="sender().fdesde"
+                            position="center" />
+                    </div>
+                    <div class="col-8 col-sm-7 col-lg-6">
+                        <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="sender().fhasta"
+                            position="center" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="{{padding}}">
+                        <app-doble-input label="Filtrar por sucursal" listName="sucursal" [tipoInput2]="2"
+                            [isVertical]="true" [(value)]="sender().codsuc" [lista]="sucursalesList" keyCodigo="codsuc"
+                            keyDescri="sucursal" [validaLista]="true" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input label="Filtrar por vendedor" listName="vendedor" [tipoInput2]="2"
+                            [isVertical]="true" [(value)]="sender().codven" [lista]="vendedoresList" keyCodigo="codven"
+                            keyDescri="descven" [validaLista]="true" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="{{padding}}">
+                        <app-doble-input label="Filtrar por motivo" listName="motivo" [tipoInput2]="2"
+                            [isVertical]="true" [(value)]="sender().codmot" [lista]="motivosList" keyCodigo="codmot"
+                            keyDescri="desmot" [validaLista]="true" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input label="Filtrar por estado de envío a SUNAT" listName="estado de envío a SUNAT"
+                            [tipoInput2]="2" [isVertical]="true" [(value)]="sender().estadoSunat"
+                            [lista]="lstEstadosSunat()" keyCodigo="codest" keyDescri="descri" [validaLista]="true" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 mb-2 d-md-flex justify-content-between">
+    <app-button texto="Buscar" icon="buscar" color="azul" (accion)="findAll()" />
+    <app-alerta />
+</div>
+
+
+@if (haveData()) {
+<app-table-advance [columns]="header" [rows]="dataList()" [withDetails]="true" [altoContainer]="590">
+    <ng-template #customActions let-row>
+    </ng-template>
+</app-table-advance>
+}

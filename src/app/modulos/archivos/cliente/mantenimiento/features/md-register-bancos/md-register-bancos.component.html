@@ -1,0 +1,35 @@
+<app-md-generico [title]="title()" (continuar)="save()">
+    <ng-template #body>
+        <div class="row">
+            <div class="col-lg-6 {{padding}}">
+                <app-doble-input [label]="inputs.FINANCIERA.title" [wlabel]="wlabel" [(value)]="sender.codban"
+                    [(value2)]="sender.desban" [tipoInput2]="2" [lista]="lstEntidades()" [withTodos]="false"
+                    keyCodigo="codigo" keyDescri="descri" [firstItemDefault]="!isUpdate()" [withAdicionalInfo]="true"
+                    [blur1]="blurFinanciera" [disabled1]="isUpdate()" [disabled2]="isUpdate()"
+                    [isRequired]="inputs.FINANCIERA.required" (changeInput)="disabledTipoCuentas.set(false)" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-doble-input [label]="inputs.TIPO_CUENTA.title" [wlabel]="wlabel" [(value)]="sender.tipcta"
+                    [(value2)]="sender.descta" [blur1]="blurCuenta" [tipoInput2]="2" [lista]="lstTipoCuentas()"
+                    [withTodos]="false" keyCodigo="codigo" keyDescri="descri" [withAdicionalInfo]="true"
+                    [disabled1]="isUpdate() ? true : disabledTipoCuentas()"
+                    [disabled2]="isUpdate() ? true : disabledTipoCuentas()" [isRequired]="inputs.TIPO_CUENTA.required"
+                    (changeInput)="disabledMoneda.set(false)" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-doble-input [label]="inputs.MONEDA.title" [wlabel]="wlabel" [(value)]="sender.tipmon"
+                    [tipoInput2]="2" [lista]="lstMonedas" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon"
+                    [disabled1]="isUpdate() ? true : disabledMoneda()"
+                    [disabled2]="isUpdate() ? true : disabledMoneda()" [isRequired]="inputs.MONEDA.required" />
+            </div>
+
+            <div class="col-lg-6 {{padding}}">
+                <app-input [label]="inputs.NRO_CUENTA.title" [wlabel]="wlabel" [(value)]="sender.cuenta"
+                    type="number-integer" [maxLength]="inputs.NRO_CUENTA.len"
+                    [isRequired]="inputs.NRO_CUENTA.required" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

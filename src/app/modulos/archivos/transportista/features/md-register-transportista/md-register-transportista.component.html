@@ -1,0 +1,240 @@
+<app-md-generico [title]="title()" type="5" [showAlerta]="!isUpdate()" [textAlerta]="isUpdate() ? '' : textAlerta">
+    <ng-template #body>
+        @let templates = {
+        'general':Cgeneral,
+        'ayuda':Cayuda
+        };
+
+        <div class="pb-3 d-flex flex-column flex-sm-row justify-content-between">
+            <div>
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    @if (isUpdate()) {
+                    <app-button texto="Guardar y cerrar" icon="guardar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    <app-button texto="Guardar" icon="guardar" color="azul" (accion)="save()" class="pb-1 pb-lg-0" />
+                    <app-button color="rojo" texto="Eliminar" icon="eliminar" (accion)="delete()"
+                        class="pb-1 pb-lg-0" />
+                    }@else {
+                    <app-button texto="Guardar" icon="guardar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button color="amarillo" texto="Cancelar" icon="cancelar" (accion)="onCancelar()" />
+                </div>
+            </div>
+        </div>
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            @for (item of dataTab; track $index) {
+            <app-tab-item [id]="item.active" [title]="item.title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        <ng-template #Cgeneral>
+            <div class="row px-3">
+                <app-list-option [label]="inputs.MODALIDAD.title" type="radio" [wlabel]="wlabel"
+                    [(value)]="sender().modalidad" [lista]="tiposTransportistaRadioList" keyCodigo="codigo"
+                    keyDescri="descri" position="row" (valueChange)="cleanByModalidad($event)"
+                    [allDisabled]="sender().modificaendoc" />
+
+                <div class="col-sm-7 col-lg-4 {{padding}}">
+                    <app-input [label]="inputs.CODIGO.title" type="input-switch" [wlabel]="wlabel"
+                        [(value)]="sender().codtra" [(value2)]="sender().activoString"
+                        [isRequired]="inputs.CODIGO.required" [maxLength]="inputs.CODIGO.len" [disabled]="isUpdate()"
+                        [validaCodigo]="true" />
+                </div>
+
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap {{padding}}">
+                    <div class="wlabel-div"></div>
+                    <app-check-box [id]="'modificaendoc'" name="modificaendoc" [label]="inputs.MODIFICA_DOC.title"
+                        value="modificaendoc" [(binding)]="sender().modificaendoc" />
+                    <div class="pe-3"></div>
+                    <app-check-box [id]="'defaul'" name="defaul" [label]="inputs.DEFECTO.title" value="defaulBoolean"
+                        [(binding)]="sender().defaulBoolean" />
+                </div>
+
+                <div class="col-lg-8 {{padding}}">
+                    <app-input [label]="inputs.RAZON_SOCIAL.title" [wlabel]="wlabel" [(value)]="sender().razonc"
+                        [isRequired]="isRequiredByModalidad(MODALIDAD.PUBLICO)" [maxLength]="inputs.RAZON_SOCIAL.len"
+                        [disabled]="sender().modificaendoc" />
+                </div>
+
+                <div class="col-lg-8 {{padding}}">
+                    <app-input [label]="inputs.DESCRIPCION.title" [wlabel]="wlabel" [(value)]="sender().descri"
+                        [isRequired]="inputs.DESCRIPCION.required" [maxLength]="inputs.DESCRIPCION.len" />
+                </div>
+
+                <div class="col-md-5 {{padding}}">
+                    <app-input [label]="inputs.DOMICILIO.title" [wlabel]="wlabel" [(value)]="sender().domici"
+                        [isRequired]="inputs.DOMICILIO.required" [maxLength]="inputs.DESCRIPCION.len"
+                        [disabled]="sender().modificaendoc" />
+                </div>
+
+                <div class="d-flex row">
+                    <div class="col-md-5 {{padding}}">
+                        <app-input [label]="inputs.RUC.title" type="number-integer" [wlabel]="wlabel"
+                            [(value)]="sender().ruc" [isRequired]="isRequiredByModalidad(MODALIDAD.PUBLICO)"
+                            [maxLength]="inputs.RUC.len" [disabled]="sender().modificaendoc" />
+                    </div>
+
+                    <div class="col-md-5 {{padding}}">
+                        <app-input [label]="inputs.TELEFONO.title" [wlabel]="wlabel" [(value)]="sender().telefono"
+                            [isRequired]="inputs.TELEFONO.required" [maxLength]="inputs.TELEFONO.len"
+                            [disabled]="sender().modificaendoc" />
+                    </div>
+                </div>
+
+                <div class="d-flex row">
+                    <div class="col-md-5 {{padding}}">
+                        <app-input [label]="inputs.CERTIFICADO.title" [wlabel]="wlabel" [(value)]="sender().certificado"
+                            [isRequired]="inputs.CERTIFICADO.required" [maxLength]="inputs.CERTIFICADO.len"
+                            [disabled]="sender().modificaendoc" />
+                    </div>
+
+                    <div class="col-md-5 {{padding}}">
+                        <app-input [label]="inputs.CORREO.title" [wlabel]="wlabel" [(value)]="sender().email"
+                            [isRequired]="inputs.CORREO.required" [maxLength]="inputs.CORREO.len"
+                            [disabled]="sender().modificaendoc" />
+                    </div>
+                </div>
+
+                <div class="d-flex row">
+                    <div class="col-md-5 {{padding}}">
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.PLACA.title" [wlabel]="wlabel" [(value)]="sender().placa"
+                                [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)" [maxLength]="inputs.PLACA.len"
+                                [disabled]="sender().modificaendoc" />
+                        </div>
+
+                        <div>
+                            <app-input [label]="inputs.OBSERVACION.title" type="text-area" [alto]="6" [wlabel]="wlabel"
+                                [(value)]="sender().observ" [isRequired]="inputs.OBSERVACION.required"
+                                [maxLength]="inputs.OBSERVACION.len" position_row="start"
+                                [disabled]="sender().modificaendoc" />
+                        </div>
+                    </div>
+
+                    <fieldset class="col-md-5 {{padding}}">
+                        <legend class="fs-9">Información de chofer</legend>
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.NOMBRES_CHOFER.title" [wlabel]="wlabel"
+                                [(value)]="sender().chofer" [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)"
+                                [maxLength]="inputs.NOMBRES_CHOFER.len" [disabled]="sender().modificaendoc" />
+                        </div>
+
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.APELLIDOS_CHOFER.title" [wlabel]="wlabel"
+                                [(value)]="sender().chofer_apell"
+                                [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)"
+                                [maxLength]="inputs.APELLIDOS_CHOFER.len" [disabled]="sender().modificaendoc" />
+                        </div>
+
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.TIPO_IDENTIDAD_CHOFER.title" type="select" [wlabel]="wlabel"
+                                [(value)]="sender().chofer_tident" [lista]="identidadesList" [withTodos]="false"
+                                keyCodigo="tident" keyDescri="descri"
+                                [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)"
+                                [maxLength]="inputs.TIPO_IDENTIDAD_CHOFER.len"
+                                (valueChange)="cleanDocumentoIdentidad($event)" [disabled]="sender().modificaendoc" />
+                        </div>
+
+                        @if(sender().chofer_tident){
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.DOCUMENTO_IDENTIDAD_CHOFER.title" type="number" [wlabel]="wlabel"
+                                [(value)]="sender().chofer_dident"
+                                [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)"
+                                [maxLength]="getMaxLengthDocumento(sender().chofer_tident)"
+                                [disabled]="sender().modificaendoc" />
+                        </div>
+                        }
+
+                        <div class="{{padding}}">
+                            <app-input [label]="inputs.LICENCIA_CHOFER.title" [wlabel]="wlabel"
+                                [(value)]="sender().licencia" [isRequired]="isRequiredByModalidad(MODALIDAD.PRIVADO)"
+                                [maxLength]="inputs.LICENCIA_CHOFER.len" [disabled]="sender().modificaendoc" />
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #Cayuda>
+            <div class="fs-7">
+                <div class="section pt-4">
+                    <h5 class="fw-bold">Transporte propio o privado</h5>
+                    <ul>
+                        <li>Registrar el transportista con la razón social de la empresa tantas
+                            veces como conductores tenga la empresa. Colocando en la descripción
+                            la referencia el nombre del conductor.</li>
+                        <li>Indicar placa del Vehículo.(Registrar sin Espacios ni guiones)</li>
+                        <li>
+                            <span class="fw-bold">Completar datos del conductor o chofer:</span>
+                            <ul>
+                                <li>Nombres</li>
+                                <li>Apellidos</li>
+                                <li>Tipo de documento de identidad</li>
+                                <li>Número de documento de identidad</li>
+                                <li>Número de licencia de conducir (Registrar sin Espacios ni
+                                    guiones)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="fw-bold">Transporte público o particular</h5>
+                    <div>
+                        <ul>
+                            <li>Si el transportista a registrar es una empresa que comúnmente usa el
+                                cliente registrar los datos completos como:
+                                <ul>
+                                    <li>Razón Social</li>
+                                    <li>Descripción. Puede ser la razón social del cliente</li>
+                                    <li>Domicilio, RUC, Placa del vehículo. (Registrar sin Espacios
+                                        ni guiones)</li>
+                                </ul>
+                            </li>
+                            <li>Si el transportista a registrar no es siempre el mismo, completar
+                                los siguientes datos:
+                                <ul>
+                                    <li>Marcar la casilla
+                                        <ul>
+                                            <li>Permite modificar datos del transportista</li>
+                                        </ul>
+                                    </li>
+                                    <li>Colocar en descripción <strong>CLIENTE RECOGE</strong>.</li>
+                                    <li>Las dos primeras configuraciones permiten, que al momento de
+                                        emitir la Guía se pueda registrar los datos del
+                                        transportista que no es frecuente:
+                                        <ul>
+                                            <li>Transportista (En caso sea movilidad del cliente se
+                                                colocará la razón social o nombre del cliente; de
+                                                ser otro se indicará la razón social de la empresa
+                                                de transporte)</li>
+                                            <li>RUC (En caso sea movilidad de cliente se colocará el
+                                                RUC del cliente; de ser otro se indicará el RUC de
+                                                la empresa de transporte)</li>
+                                            <li>Indicar la información del chofer.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>Si el cliente no cuenta con movilidad ya que el producto adquirido
+                                no lo requiere:
+                                <ul>
+                                    <li>Seleccionar como transportista <strong>CLIENTE
+                                            RECOGE</strong></li>
+                                    <li>Ingresar al botón en la guía que indica transportista</li>
+                                    <li>Marcar la casilla <strong>Cliente usa propio
+                                            transporte</strong> y presionar el botón continuar.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </ng-template>
+</app-md-generico>

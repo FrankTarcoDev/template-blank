@@ -1,0 +1,23 @@
+<div class="pb-3">
+    <app-button color="azul" icon="buscar" texto="Buscar" (accion)="search.emit()" />
+</div>
+
+<div class="row">
+    @if(withProveedor()){
+    <div class="{{padding}}">
+        <app-doble-input-buscar label="Proveedor" type="proveedor" [wlabel]="wlabel" [(valuecod)]="sender().codcli"
+            [(valuedes)]="sender().descli" [withBuscar2]="true" [withDetails]="true" [withCheckTodos]="true"
+            [auxiliarData]="sender()" [(allDisabled)]="sender().disabled" />
+    </div>
+    }
+
+    <div class="col-md-6 col-lg-4 col-xl-3 {{padding}}">
+        <app-input label="Periodo" type="number-integer" [wlabel]="wlabel" [(value)]="sender().periodo" [maxLength]="4"
+            position="center" />
+    </div>
+
+    <div class="col-md-6 col-lg-4 col-xl-3 {{padding}}">
+        <app-input label="Mes" type="select" [wlabel]="wlabel" [(value)]="sender().mes" [lista]="mesesList"
+            keyCodigo="codigo" keyDescri="descri" typeKey="number" />
+    </div>
+</div>

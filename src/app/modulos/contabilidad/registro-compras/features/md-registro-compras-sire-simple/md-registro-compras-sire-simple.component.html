@@ -1,0 +1,107 @@
+<app-md-generico [title]="`Documentos pendientes para ${mapMeses[+store.mes] ?? ''} del ${store.periodo ?? ''}`" type="2" (continuar)="save()"
+[acceptDisabled]="!store.canSave()" >
+
+    <ng-template #body>
+        <div class="row">
+
+            <div class="d-md-flex justify-content-between pb-3">
+                <div class="d-md-flex flex-row gap-1 mb-1">
+                <div class="d-flex align-items-center gap-1">
+                    <span class="indicator error"></span>
+                    <span class="fw-bold fs-7">Fila con errores</span>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <span class="indicator deleted"></span>
+                    <span class="fw-bold fs-7">Fila desactivada</span>
+                </div>
+                </div>
+                <div class="col-md-3">
+                    <app-input  label="Buscar por" [wlabel]="80" [(value)]="store.searchText" />
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <app-ui-row-registro-compras-sire [rows]="store.searchList()" [columns]="store.header()" [altoContainer]="store.altoContainer"
+                [(deleteItems)]="store.selectedRows"
+                [rowDisabledFn]="disabledCheckRule"
+                [rowClassFn]="rowClass"
+                [withCheckbox]="true">
+                
+                 <ng-template #options let-row>
+                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+            </ng-template>
+            </app-ui-row-registro-compras-sire>
+                <div class="d-flex justify-content-center mt-3">
+                    <app-paginador [total]="store.dataLen()" [limit]="50" [(page)]="store.page" [loaddata]="facade.loadPaginado" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template #footer >
+        <app-button color="verde" icon="check" texto="Validar" (click)="facade.validate()" />
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #inputBys let-row let-column="column" >
+    @if (column.fieldname == 'bienser') {
+    <app-input type="select" [(value)]="row.bienser" [lista]="rs.lstBys()" keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false"
+        [joinInfo]="true" />
+    }
+
+    @if (column.fieldname == 'motivo') {
+    <app-input type="select" [(value)]="row.motivo" [lista]="rs.lstMotivos()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+        [joinInfo]="true" />
+    }
+    @if (column.fieldname == 'swafeccion') {
+    <div class="d-flex">
+        <div class="w-100">
+            <app-input type="select" [(value)]="row.swafeccion" [lista]="rs.lstRegimen" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                [joinInfo]="true" />
+        </div>
+        @if (showDetraccion(row.swafeccion)) {
+            <button class="btn btn-info btn-square" style="margin-left: -8px !important; margin-right: 8px;" (click)="facade.openDetraccion(row)" > <img height="15" width="15"
+                src="assets/images/Sunat.ico" alt=""> </button>
+        }
+    </div>
+    }
+
+    @if (column.fieldname == 'concep') {
+        <app-input [(value)]="row.concep" />
+    }
+
+    @if (column.fieldname == 'ctagasto') {
+
+    <app-doble-input-buscar [withBuscar]="true" [oneinput]="true" viewInput="cod" [(valuecod)]="row.ctagasto"
+        [(valuedes)]="row.desctagasto" [(disabled)]="row.disabledCtagasto"
+        (emitirAdicionalData)="facade.onCuenta($event, row.idListTsi)" (disabledChange)="facade.disabledCuenta($event, row.idListTsi)"
+        [lista]="rs.lstCuentasGasto()" type="cuenta" [withDetails]="true" />
+    }
+
+    @if (column.fieldname == 'ccosto') {
+    <app-doble-input-buscar [withBuscar]="true" [oneinput]="true" viewInput="cod" [(valuecod)]="row.ccosto"
+        [(valuedes)]="row.desccosto" [(disabled)]="row.disabledCCosto"
+        [lista]="rs.lstCentroCosto()" 
+        (emitirAdicionalData)="facade.onCcosto($event, row.idListTsi)"
+        (disabledChange)="facade.disabledCcosto($event, row.idListTsi)"
+        [allDisabled]="!store.enableCcosto()(row.idListTsi)" type="centro-costo" [withDetails]="true" />
+    }
+
+    @if (column.fieldname == 'subccosto') {
+        <app-doble-input-buscar [withBuscar]="true" [oneinput]="true" viewInput="cod" type="subccosto"
+        [(valuecod)]="row.subccosto" [(valuedes)]="row.dessubcco"
+        [(disabled)]="row.disabledSubcco" [allDisabled]="!store.enableSubccosto()(row.idListTsi)" />
+    }
+    
+    @if (column.fieldname == 'proyec') {
+        <app-doble-input-buscar [withBuscar]="true" [oneinput]="true" viewInput="cod" [lista]="rs.lstProyectos()"
+        type="proyecto" [(valuecod)]="row.proyec" [(valuedes)]="row.desproyec"
+        [(disabled)]="row.disabledProyec" [allDisabled]="!store.enableProyecto()(row.idListTsi)" /> 
+    }
+
+    @if (column.fieldname == 'fvenci') {
+        <input type="date" class="form-control" [(ngModel)]="row.fvenci" />
+    }
+</ng-template>

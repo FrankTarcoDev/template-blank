@@ -1,0 +1,71 @@
+#initial-loader {
+  background: linear-gradient(145deg, #18040b 0%, #3d0b1d 55%, #220409 100%);
+
+  &::before {
+    background-image: repeating-linear-gradient(-55deg,
+        transparent 0px,
+        transparent 22px,
+        rgba(209, 50, 111, .05) 22px,
+        rgba(209, 50, 111, .05) 23px);
+  }
+
+  &::after {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(209, 50, 111, .025) 30%,
+        rgba(209, 50, 111, .055) 50%,
+        rgba(209, 50, 111, .025) 70%,
+        transparent 100%);
+  }
+}
+
+.il-blob--1 {
+  background: radial-gradient(circle, rgba(220, 38, 38, .48) 0%, transparent 70%);
+}
+
+.il-blob--2 {
+  background: radial-gradient(circle, rgba(219, 39, 119, .40) 0%, transparent 70%);
+}
+
+.il-blob--3 {
+  background: radial-gradient(circle, rgba(239, 68, 68, .32) 0%, transparent 70%);
+}
+
+.il-blob--4 {
+  background: radial-gradient(circle, rgba(249, 115, 22, .22) 0%, transparent 70%);
+}
+
+.il-trail span {
+  background: linear-gradient(90deg, transparent 0%, rgba(209, 50, 111, .5) 50%, rgba(209, 50, 111, .08) 100%);
+}
+
+.il-ring--outer {
+  border-color: rgba(209, 50, 111, .25);
+}
+
+.il-ring--inner {
+  box-shadow: 0 0 0 14px rgba(209, 50, 111, .07), 0 0 60px rgba(209, 50, 111, .24);
+}
+
+.il-logo {
+  filter: brightness(1.05) drop-shadow(0 0 14px rgba(209, 50, 111, .6));
+}
+
+.il-brand-name {
+  background: linear-gradient(135deg, #fff 20%, #fca5a5 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.il-progress {
+  background: rgba(209, 50, 111, .12);
+}
+
+.il-progress-bar {
+  background: linear-gradient(90deg, #a82859, #d1326f, #f9a8d4);
+  box-shadow: 0 0 10px rgba(209, 50, 111, .65);
+}
+
+.il-dots span {
+  background: rgba(209, 50, 111, .7);
+}

@@ -1,0 +1,131 @@
+<app-md-generico [title]="title" (continuar)="save()">
+    <ng-template #body>
+        <div class="row {{padding}}">
+            <div>
+                <app-list-option label="Transporte" [wlabel]="wlabel" [(value)]="modalidad" [lista]="modalidadList"
+                    type="radio" keyCodigo="codigo" keyDescri="descri" [allDisabled]="propiaUnidad()" />
+            </div>
+        </div>
+
+        <div class="row {{padding}}">
+            <div>
+                <app-input label="Transportista" [wlabel]="wlabel" [(value)]="dataTransportista.destra"
+                    [allDisabled]="propiaUnidad()"
+                    [isRequired]="propiaUnidad() ? false : requiredPublic() || requiredPrivate()" />
+            </div>
+        </div>
+
+        <div class="row {{padding}}">
+            <div class="col-lg-8">
+                <app-input label="R.U.C" [wlabel]="wlabel" [(value)]="dataTransportista.ruc"
+                    [allDisabled]="propiaUnidad()" [isRequired]="propiaUnidad() ? false : requiredPublic()" />
+            </div>
+        </div>
+
+        <div class="row {{padding}}">
+            <div class="col-lg-8">
+                <app-input label="Teléfono" [wlabel]="wlabel" [(value)]="dataTransportista.telef1"
+                    [allDisabled]="propiaUnidad()" />
+            </div>
+            <div class="col-lg-4">
+                <app-check-box label="Cliente usa su propio transporte" [(binding)]="propiaUnidad"
+                    [id]="'check_transportista_usa_propio'" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Certificado" [wlabel]="wlabel" [(value)]="dataTransportista.certif"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Vehiculo" [wlabel]="wlabel" [(value)]="dataTransportista.desveh"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Tipo" [wlabel]="wlabel" [(value)]="dataTransportista.tipo"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Marca" [wlabel]="wlabel" [(value)]="dataTransportista.marca"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Placa" [wlabel]="wlabel" [(value)]="dataTransportista.placa"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+
+                <div class="row {{padding}}">
+                    <div>
+                        <app-input label="Placa Alt." [wlabel]="wlabel" [(value)]="dataTransportista.placaalt"
+                            [allDisabled]="propiaUnidad()" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <fieldset>
+                    <legend class="fs-8 fw-bold">Información de chofer</legend>
+                    <div class="row {{padding}}">
+                        <div>
+                            <app-input label="Chofer nombres" [wlabel]="wlabel" [(value)]="dataTransportista.chofer"
+                                [isRequired]="propiaUnidad() ? false : requiredPrivate()"
+                                [allDisabled]="propiaUnidad()" />
+                        </div>
+                    </div>
+
+                    <div class="row {{padding}}">
+                        <div>
+                            <app-input label="Chofer apellidos" [wlabel]="wlabel"
+                                [(value)]="dataTransportista.chofer_apell"
+                                [isRequired]="propiaUnidad() ? false : requiredPrivate()"
+                                [allDisabled]="propiaUnidad()" />
+                        </div>
+                    </div>
+
+                    <div class="row {{padding}}">
+                        <div>
+                            <app-input label="Tip. Identidad" [wlabel]="wlabel"
+                                [(value)]="dataTransportista.chofer_tident" type="select" [lista]="identidadesList"
+                                keyCodigo="tident" keyDescri="descri" [withTodos]="false"
+                                [isRequired]="propiaUnidad() ? false : requiredPrivate()"
+                                [allDisabled]="propiaUnidad()" />
+                        </div>
+                    </div>
+
+                    <div class="row {{padding}}">
+                        <div>
+                            <app-input label="Doc. Identidad" [wlabel]="wlabel"
+                                [(value)]="dataTransportista.chofer_dident"
+                                [isRequired]="propiaUnidad() ? false : requiredPrivate()"
+                                [allDisabled]="propiaUnidad()" />
+                        </div>
+                    </div>
+
+                    <div class="row {{padding}}">
+                        <div>
+                            <app-input label="Lic. Conducir" [wlabel]="wlabel" [(value)]="dataTransportista.licenc"
+                                [isRequired]="propiaUnidad() ? false : requiredPrivate()"
+                                [allDisabled]="propiaUnidad()" />
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

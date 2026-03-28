@@ -1,0 +1,62 @@
+<app-vertical-header (emitirToogle)="toggleSidebar()" [isScrolled]="isScrolled()" [isSidebarOpen]="isSidebarOpen()" />
+
+<div [ngClass]="{'layout': true, 'open': isSidebarOpen()}">
+  <div #sidebar class="sidebar" id="sidebar" [ngClass]="isSidebarOpen() ? 'open' : ''"
+    (mouseenter)="onSidebarHoverEnter()" (mouseleave)="onSidebarHoverLeave()">
+    <div class="sub-sidebar py-3">
+      <div class="user-profile" [class.collapsed]="!isSidebarActuallyOpen">
+        <!-- <div class="user-avatar">{{ userInitials }}</div> -->
+        <div class="user-info" [class.user-info--hidden]="!isSidebarActuallyOpen">
+          <span class="fw-6 fs-7 truncate-text user-name">{{ nombreUser }}</span>
+          <span class="truncate-text user-sucursal">{{ nombreSucursal }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-3 px-2 list-menu-sidebar">
+      <ul class="list-unstyled">
+        @for (item of menuItems; track $index) {
+        <app-menu-item [item]="item" [isSidebarOpen]="isSidebarOpen()" [isSidebarHovering]="isSidebarHovering()" />
+        }
+      </ul>
+    </div>
+
+    <div class="sidebar-footer text-center" [class.sidebar-footer--hidden]="!isSidebarActuallyOpen">
+      <p> © 2026 Grupo TSI S.A.C - {{ idCia }} </p>
+    </div>
+  </div>
+
+  <!--
+  <div class="tc-bubble-container">
+    <div class="tc-bubble" (click)="toggleTipoCambio()">
+      <i class="fas fa-coins"></i>
+      @if(isTcOpen()){
+      <span class="tc-label">Tipo de cambio</span>
+      }
+    </div>
+
+    @if(isTcOpen()){
+    <div class="tc-dropdown">
+      <ul class="list-unstyled mb-0">
+        @for (item of tipocambioList(); track $index) {
+        <li class="tc-item">
+          <i [class]="item.icon"></i>
+          <div class="item-content">
+            <span class="item-label">{{ item.label }}</span>
+            <span class="item-value">{{ item.value }}</span>
+          </div>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </div>-->
+
+  <div #contentContainer class="content" [ngStyle]="{'background-color': 'var(--background-color)'}">
+    <div class="container-fluid">
+      <router-outlet />
+    </div>
+  </div>
+</div>
+
+<app-bottom-navigation [menuItems]="bottomMenuItems()" [isVisible]="isMobileView() && !isSidebarOpen()" />

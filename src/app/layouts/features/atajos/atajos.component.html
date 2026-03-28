@@ -1,0 +1,35 @@
+<div class="atajos-wrapper">
+    <div class="hero-banner" [class.hero-banner--prod]="isProd" [class.hero-banner--dev]="!isProd">
+        <div class="hero-badge">
+            <i class="fa-solid fa-rocket me-1"></i> ERP WEB 2026 RELEASE
+        </div>
+        <p class="hero-title" [innerHTML]="title"></p>
+    </div>
+
+    @for (grupo of atajosAgrupados(); track grupo.key; let gi = $index) {
+    <div class="grupo-section" [style.animation-delay]="(gi * 80) + 'ms'">
+
+        <div class="grupo-header">
+            <div class="grupo-pill">
+                <i [class]="grupo.iconClass + ' grupo-icon'"></i>
+                <span>{{ capitalize(grupo.key) }}</span>
+            </div>
+            <div class="grupo-line"></div>
+        </div>
+
+        <div class="cards-grid">
+            @for (item of grupo.items; track $index; let ci = $index) {
+            <div class="atajo-card" [style.animation-delay]="(gi * 80 + ci * 40) + 'ms'">
+                <div class="atajo-circle" [innerHTML]="item.codigo"></div>
+                <div class="atajo-info">
+                    <span class="atajo-key">{{ item.atajo }}</span>
+                    <span class="atajo-desc">{{ item.descri }}</span>
+                </div>
+                <i class="fa-regular fa-circle-play atajo-arrow"></i>
+            </div>
+            }
+        </div>
+
+    </div>
+    }
+</div>

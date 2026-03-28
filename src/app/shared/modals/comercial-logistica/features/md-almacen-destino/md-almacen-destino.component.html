@@ -1,0 +1,13 @@
+<app-md-generico title="Almacen Destino" type="1" (continuar)="onContinuar()"> >
+
+    <ng-template #body>
+        <div class="row mb-1">
+            <app-doble-input label="T. Inventario" [tipoInput2]="2" [wlabel]="100" [lista]="tiposInventarios()"
+                [withTodos]="false" [(value)]="tipinv" keyCodigo="tipinv" keyDescri="dtipinv" />
+        </div>
+        <div class="row">
+            <app-doble-input label="Almacen" [tipoInput2]="2" [wlabel]="100" [lista]="almacenes()" [withTodos]="false"
+                [(value)]="codalm" keyCodigo="codalm" keyDescri="descri" />
+        </div>
+    </ng-template>
+</app-md-generico>

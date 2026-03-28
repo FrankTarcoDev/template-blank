@@ -1,0 +1,37 @@
+export class ComprobanteDetallePercepcionResponse {
+        series?: string;
+        numdoc?: string;
+        numint?: number;
+        numintfac?: number;
+        femisi?: string;
+        codcli?: string;
+        razonc?: string;
+        direc1?: string;
+        dtipdoc?: string;
+        dircli1?: string;
+        dircli2?: string;
+        porigv?: number;
+        preven?: number;
+        observ?: string;
+        situac?: string;
+        dessit?: string;
+        tipdoc?: number;
+        desmot?: string;
+        motdoc?: string;
+        tipcam?: number;
+        opnumdoc?: any;
+        id?: string;
+        codmot?: string;
+        tipmon?: string;
+        swtrans?: any;
+        simbolo?: string;
+        totalpercepcion?: number;
+        saldo?: number;
+        totalafectoapercepcion?: number;
+        porpercep?: number;
+        desdoc?: string;
+        numped?: any;
+        swper?: string;
+        serieper?: string;
+        numeroper?: string;
+}

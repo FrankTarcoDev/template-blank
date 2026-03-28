@@ -1,0 +1,51 @@
+<app-md-generico [title]="title()" type="2" (continuar)="save()">
+    <ng-template #body>
+        <div class="row ps-3">
+            @if(!isUpdate()){
+            @if(sender().moneda != 'EUR'){
+            <div class="col-auto pb-3 ps-0">
+                <app-button color="negro" [sunatButton]="true" (accion)="getTipoCambio()" />
+            </div>
+            }
+            <div class="row {{padding}}">
+                <div class="col-8 col-sm-7 col-lg-6">
+                    <app-input label="Seleccionar fecha" type="date" [wlabel]="wlabel" [(value)]="sender().fecha"
+                        position="center" />
+                </div>
+            </div>
+            }
+
+            <div class="row {{padding}}">
+                <div class="col-8 col-sm-7 col-lg-6">
+                    <app-input label="Moneda" type="select" [wlabel]="wlabel" [(value)]="sender().moneda"
+                        [lista]="monedasList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                        [disabled]="isUpdate()" position="center" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 col-lg-6">
+                    <div class="{{padding}}">
+                        <app-input label="Compra contable" type="number-format-decimal" formatNumber="1.4-4"
+                            [wlabel]="wlabel" [(value)]="sender().compra" position="end" />
+                    </div>
+                    <div class="{{padding}}">
+                        <app-input label="Factor compra" type="number-format-decimal" formatNumber="1.4-4"
+                            [wlabel]="wlabel" [(value)]="sender().fcompra" position="end" />
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="col-12 {{padding}}">
+                        <app-input label="Venta contable" type="number-format-decimal" formatNumber="1.4-4"
+                            [wlabel]="wlabel" [(value)]="sender().venta" position="end" />
+                    </div>
+                    <div class="col-12 {{padding}}">
+                        <app-input label="Factor venta" type="number-format-decimal" formatNumber="1.4-4"
+                            [wlabel]="wlabel" [(value)]="sender().fventa" position="end" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

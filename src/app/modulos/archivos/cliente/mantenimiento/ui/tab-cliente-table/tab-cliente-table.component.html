@@ -1,0 +1,32 @@
+@if(isUpdate()){
+<div class="pt-2 pb-3">
+    <app-button color="verde" texto="Nuevo" icon="agregar" (accion)="openRegister()" />
+    @if (key() == mapKey.CLASES) {
+    <app-button color="verde" texto="Ubigeo" icon="agregar" (accion)="openUbigeo()" [disabled]="ubigeoCompleto()" />
+    }
+    @if (key() == mapKey.CONTACTOS) {
+    <app-button color="plomo" texto="Vincular" icon="usuario" (accion)="openVincularContacto()" />
+    }
+</div>
+}
+
+@if (haveData()) {
+
+<div @fadeInOut [class.pt-2]="!isUpdate()">
+    <app-table-ultimate [rows]="data()" [columns]="tableHeader[key()]" [altoContainer]="420"
+        [rendered]="condicionesCeldas" (rowEvent)="rowEvent($event)" [rowClassFn]="rowClass" [activeMobileMode]="false">
+        @if (isUpdate()) {
+        <ng-template #customActions let-row>
+            @if(showUpdate(row)){
+            <i class="fa fa-pen fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="openUpdate(row)" [title]="`Modificar ${key()}`"></i>
+            }
+            <i class="fa fa-trash fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="opcional(row)" [title]="`Eliminar ${key()}`"></i>
+
+        </ng-template>
+        }
+    </app-table-ultimate>
+</div>
+
+}

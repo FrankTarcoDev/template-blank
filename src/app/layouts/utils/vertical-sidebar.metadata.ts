@@ -1,0 +1,14 @@
+export interface RouteInfo {
+  path: string;
+  title: string;
+  icon: string;
+  class?: string;
+  extralink: boolean;
+  label?: string;
+  labelClass?: string;
+  submenu?: RouteInfo[];
+  codacc?: number;
+  moduloID?: number;
+  accesoID?: number;
+  modal?: string
+}

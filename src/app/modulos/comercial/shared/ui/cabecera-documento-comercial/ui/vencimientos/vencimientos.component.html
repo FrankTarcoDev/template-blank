@@ -1,0 +1,10 @@
+<app-button icon="agregar" texto="Nuevo"  color="verde" (accion)="addLetra()" />
+<div class="py-2">
+    <app-table-detalle [columns]="tableHeader" [rows]="diasLetras()" [withCheckbox]="false">
+        <ng-template #customActions let-row let-index="indexSelected">
+                <button class="fas fa-trash fs-7 px-2 py-2 my-1 rounded-2 border-0 bg-transparent"  title="Eliminar" [disabled]="diasLetras().length == 1 || !row.dias"
+                    (click)="deleteLetra(index) ">
+                </button>
+        </ng-template>
+    </app-table-detalle>
+</div>

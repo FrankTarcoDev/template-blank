@@ -1,0 +1,207 @@
+<app-md-generico title="Seguimiento de documento" [showAlerta]="!hasEstructuraConfigurada()" textAlerta="No tiene estructura de seguimiento configurada." type="2" [scrollable]="true" (continuar)="onContinue()" >
+    <ng-template #body>
+        <div class="px-2">
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-md-6 mt-2 mt-sm-0">
+                    <app-doble-input label="Condición pago" [wlabel]="100" [isVertical]="true" [tipoInput2]="2"
+                        keyCodigo="tipdoc" keyDescri="descri" [lista]="tdocumentos()" [value]="documento().tipdoc"
+                        [disabled1]="true" [disabled2]="true" />
+                </div>
+                <div class="col-6 col-md-2 mt-2 mt-sm-0">
+                    <app-input label="Tipo de cambio" [wlabel]="100" [isVertical]="true" [value]="documento().tipcam"
+                        [disabled]="true" />
+                </div>
+            </div>
+            <hr>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-3 mt-2">
+                    <app-input label="Serie - Nro" [wlabel]="100" [value]="documento()?.series && documento()?.numdoc 
+                                 ? documento().series + ' - ' + documento().numdoc : ''" [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="Numint" [wlabel]="100" [value]="documento().numint" [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="F. emisión" [wlabel]="100" type="date" [value]="documento().femisi"
+                        [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="Hora" [wlabel]="100" [value]="documento().hcreac" [disabled]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-doble-input label="Cliente" [wlabel]="100" [tipoInput2]="1" [value]="documento().codcli"
+                        [value2]="documento().razonc" [disabled1]="true" [disabled2]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input-radio label="Inc. IGV" [wlabel]="100" [lista]="tipoIGVList" type="radio"
+                        keyCodigo="codigo" keyDescri="descri" [value]="documento().incigv" [allDisabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-1">
+                    <app-input label="Moneda" [wlabel]="100" [value]="documento().tipmon" [disabled]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-lg-3 mt-1">
+                    <app-input label="Ruc/DNI/CE" [wlabel]="100" [value]="documento().ruc" [disabled]="true" />
+                </div>
+                <div class="col-3"></div>
+                <div class="col-8 col-lg-3 mt-1">
+                    <app-input-radio label="Venta" [wlabel]="100" [lista]="tipoVentaList" type="radio"
+                        keyCodigo="codigo" keyDescri="descri" [value]="documento().destin" [allDisabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-1">
+                    <app-input-radio [wlabel]="20" [lista]="tipoVenta2List" type="radio" keyCodigo="codigo"
+                        keyDescri="descri" [value]="documento().id" [allDisabled]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-input label="Dirección" [wlabel]="100" [value]="documento().direc1" [disabled]="true" />
+                </div>
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-doble-input label="Cond. pago" [wlabel]="100" [tipoInput2]="1" [value]="documento().codcpag"
+                        [value2]="documento().descodcpag" [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-input label="Enviar a" [wlabel]="100" [value]="documento().direc1" [disabled]="true" />
+                </div>
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-doble-input label="Motivo" [wlabel]="100" [tipoInput2]="1" [value]="documento().codmot"
+                        [value2]="documento().desmot" [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-doble-input label="Vendedor" [wlabel]="100" [tipoInput2]="1" [value]="documento().codven"
+                        [value2]="documento().desven" [disabled1]="true" [disabled2]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="Situación" [wlabel]="100" [value]="documento().dessituac" [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="Estado" [wlabel]="100" [value]="documento().estadofe" [disabled]="true" />
+                </div>
+                <div class="col-3"></div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-doble-input label="Usuario" [wlabel]="100" [tipoInput2]="1" [value]="documento().usuari"
+                        [value2]="documento().descusuario" [disabled1]="true" [disabled2]="true" />
+                </div>
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-input label="Referencia" [wlabel]="100" [value]="documento().numped" [disabled]="true" />
+                </div>
+            </div>
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="F. entrega" [wlabel]="100" type="date" [value]="documento().fentreg"
+                        [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="F. Fact." [wlabel]="100" type="date" [value]="documento().ffacpro"
+                        [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-3 mt-2">
+                    <app-input label="F. proyectada" [wlabel]="100" type="date" [value]="documento().fproye"
+                        [disabled]="true" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-input label="Comentario" [wlabel]="100" [value]="documento().presen" [disabled]="true" />
+                </div>
+                <div class="col-12 col-lg-6 mt-2">
+                    <app-input label="Observación" [wlabel]="100" type="text-area" [maxLength]="500"
+                        position_row="start" [value]="documento().observ" [alto]="3" [disabled]="true" />
+                </div>
+            </div>
+        </div>
+        @if(cdsxml() && conceptos && conceptos.length > 0) {
+        <div class="pt-2 px-2">
+            <app-nav-tabs active="1" [isDestroy]="false">
+                @for (item of conceptos; track $index; let i = $index) { 
+                @let titulo = item.caption;
+                <app-tab-item [id]="item.id" [title]="titulo">
+                    <ng-template>
+                        <div class="row mt-2 px-2" style="min-height: 290px;">
+                            <div class="col-lg-6">
+                                @for (campo of obtenerCampos(i).slice(0, dividirCampos(obtenerCampos(i).length)); track
+                                $index) {
+                                <ng-container
+                                    *ngTemplateOutlet="campoInput; context: { $implicit: campo }"></ng-container>
+                                }
+                            </div>
+                            <div class="col-lg-6">
+                                @for (campo of obtenerCampos(i).slice(dividirCampos(obtenerCampos(i).length)); track
+                                $index) {
+                                <ng-container
+                                    *ngTemplateOutlet="campoInput; context: { $implicit: campo }"></ng-container>
+                                }
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-tab-item>
+                }
+            </app-nav-tabs>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>
+
+<ng-template #campoInput let-campo>
+    <div class="row mb-1">
+        <label [for]="campo.name" class="col-md-4">
+            {{campo.caption}}
+        </label>
+        <div class="col-md-5">
+            @switch(campo.datatype) {
+            @case(TIPO_DATO.TEXTO) {
+            @if(campo.helpcode) {
+                <app-doble-input-buscar  [type]="getHelpcodeType(campo.helpcode)"  [disabled]="campo.disabledHelpCode"
+                                [(valuecod)]="campo.value" [withBuscar]="true"
+                               [maxLength]="campo.datasize" [oneinput]="true" viewInput="cod" />
+            }@else{
+                <app-input [(value)]="campo.value" [maxLength]="campo.datasize" />
+            }
+            }
+            @case(TIPO_DATO.NUMERO) {
+            <app-input type="number" [(value)]="campo.value" />
+            }
+            @case(TIPO_DATO.NUMERO_DECIMAL) {
+            <app-input type="number-format-decimal" [(value)]="campo.value" />
+            }
+            @case(TIPO_DATO.FECHA) {
+            <app-input type="date" [(value)]="campo.value" />
+            }
+            @case(TIPO_DATO.OBSERVACION) {
+            <app-input [(value)]="campo.value" />
+            }
+            @case(TIPO_DATO.LISTA_VALORES) {
+            <app-autocomplete-v2
+                [lista]="toSimpleAutocompleteList(campo.stringlist)"
+                [(value)]="campo.value"
+                keyCodigo="value"
+                keyDescri="value" />
+            }
+            @case(TIPO_DATO.VERDADERO_FALSO) {
+            <app-check-box [id]="campo.name" [(binding)]="campo.value" />
+            }
+            @case(TIPO_DATO.CARACTER) {
+            <app-input  [(value)]="campo.value" />
+            }
+            @case(TIPO_DATO.HORA) {
+            <app-input type="time" [(value)]="campo.value" />
+            }
+            @default {
+            <span>
+                ND
+            </span>
+            }
+            }
+        </div>
+    </div>
+</ng-template>

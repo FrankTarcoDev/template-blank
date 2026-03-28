@@ -1,0 +1,109 @@
+<div class="row pb-3" [@dropdownAnimation]="withFiltro() ? 'abierto' : 'cerrado'">
+    @if (sender()) {
+
+    <div class="col-12 col-md-4 col-lg-3 ps-xl-4">
+        <app-list-situaciones [data]="situacionesArray()" [keyid]="'situac'" [keydesc]="'desc'"
+            [indexSelected]="indices()" [(dataselected)]="sender().situac" />
+    </div>
+
+    <div class="col-md-8 col-lg-9">
+        <div class="row" [ngClass]="padding">
+            <div class="col-12 col-md-12 col-lg-8">
+                <app-input label="Filtrar por libro" type="select" [isVertical]="true" [wlabel]="wlabel"
+                    [(value)]="libro" [withTodos]="false" [lista]="lstLibros()" [joinInfo]="true" keyCodigo="codlib"
+                    keyDescri="descri" [firstItemDefault]="isLibroDefault()" (changeInput)="changeLib.emit()"
+                    [allDisabled]="config().disabledLibro" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-3 pe-lg-0" [ngClass]="padding">
+                <app-input label="Periodo" type="number-integer" [blur]="blurPeriodo()" [wlabel]="wlabel"
+                    [(value)]="periodo" [maxLength]="4" />
+            </div>
+
+            @if (config().showFechas) {
+            <div class="col-12 col-md-6 col-lg-3 ps-lg-0" [ngClass]="padding">
+                <app-input label="Fecha desde" type="date" [(value)]="sender().fdesde" [wlabel]="wlabel"
+                    [disabled]="todosFechas" />
+            </div>
+
+            <div class="col-12 col-lg-6 ps-lg-0" [ngClass]="padding">
+                <app-check-box label="Todos" [id]="'Todos_fechas'" [(binding)]="todosFechas"
+                    (bindingChange)="cleanFechas()" />
+            </div>
+            }
+
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-3 pe-lg-0" [ngClass]="padding">
+                <app-input label="Mes" type="select" [(value)]="mes" [wlabel]="wlabel" [lista]="lstMeses()"
+                    [withTodos]="false" keyCodigo="codigo" keyDescri="descri" [allDisabled]="config().disabledMes || disabledMes()" />
+            </div>
+
+            @if (showMesTodos()) {
+            <div class="col-12 col-lg-6 ps-lg-0">
+                <app-check-box label="Todos" [id]="'Todos_los_meses'" [(binding)]="disabledMes" />
+            </div>
+            }
+
+            @if (config().showFechas) {
+            <div class="col-12 col-md-6 col-lg-3 ps-lg-0" [ngClass]="padding">
+                <app-input label="Fecha hasta" type="date" [(value)]="sender().fhasta" [wlabel]="wlabel"
+                    [disabled]="todosFechas" />
+            </div>
+            }
+
+        </div>
+
+        @if (config().showAsiento) {
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-3 pe-lg-0">
+                <app-input label="Asiento" type="number-integer" [wlabel]="wlabel" [(value)]="sender().asiento"
+                    [disabled]="todosAsientos" />
+            </div>
+
+            <div class="col-12 col-lg-6 ps-lg-0">
+                <app-check-box label="Todos" [id]="'Todos_asientos'" [(binding)]="todosAsientos"
+                    (bindingChange)="cleanAsiento()" />
+            </div>
+        </div>
+        }
+
+        @if (config().showSire) {
+        <div class="row" [ngClass]="padding">
+            <div class="col-12 col-md-6 col-lg-3 pe-lg-0">
+                <app-input label="Sire" [(value)]="sender().swsire" [wlabel]="wlabel" type="select" [lista]="sireList"
+                    keyCodigo="id" keyDescri="descri" typeKey="string" />
+            </div>
+        </div>
+        }
+
+        @if (config().showArea) {
+        <div class="row" [ngClass]="padding">
+            <div class="col-12 col-md-6 col-lg-3 pe-lg-0">
+                <app-input label="Area" [wlabel]="wlabel" type="select" [(value)]="sender().area" [lista]="lstAreas()"
+                    keyCodigo="codarea" keyDescri="desarea" [joinInfo]="true" typeKey="number" />
+            </div>
+        </div>
+        }
+
+        @if (config().showProveedor) {
+        <div class="row" [ngClass]="padding">
+            <div class="col-12 col-md-12 col-lg-8">
+                <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel" type="proveedor"
+                    [(valuecod)]="sender().codcli" [(disabled)]="disabledCliente" [withBuscar2]="true" />
+            </div>
+
+            <app-check-box label="Solo comprobantes caja chica" [id]="'only_caja_chica'" [name]="'only_caja_chica'"
+                [(binding)]="sender().swcaja" />
+        </div>
+        }
+
+
+    </div>
+
+    }
+
+</div>

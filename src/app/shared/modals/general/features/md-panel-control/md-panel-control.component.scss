@@ -1,0 +1,26 @@
+@media (max-width: 442px) {
+  .input-container {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+}
+.hidden-password {
+  -webkit-text-security: disc;
+}
+
+.visible-password {
+  -webkit-text-security: none;
+}
+.success-validation-border {
+    border-color: rgb(64, 255, 0) !important;
+}
+
+.error-validation-border {
+    border-color: red !important;
+}
+.eye-toggle {
+  width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

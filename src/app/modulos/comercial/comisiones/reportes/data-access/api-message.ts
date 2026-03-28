@@ -1,0 +1,5 @@
+export const API_MESSAGE = {
+
+    "PRINT_COMISION": 'COMISION - IMPRIMIR COMISIONES'
+
+}

@@ -1,0 +1,93 @@
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap;
+}
+
+.table-blank {
+  --bs-table-bg-state: white !important
+}
+
+.header-normal {
+  background: rgb(206, 206, 206) !important;
+}
+
+.normal-table thead tr th {
+  font-size: 11px;
+  text-align: start;
+  font-weight: bold;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.normal-table tbody tr {
+  height: 30px;
+}
+
+.normal-table tbody tr td {
+  font-size: 11px;
+  vertical-align: middle;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.normal-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (max-width:1600px) {
+  .normal-table tbody tr td {
+    font-size: 9px;
+  }
+
+  .normal-table thead tr th {
+    font-size: 10px;
+  }
+}
+
+.input-error {
+  border: 1px solid rgb(203, 0, 0);
+  color: rgb(203, 0, 0) !important;
+  //animation: aura-pulse 1.5s ease-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aura-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(203, 0, 0, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 5px rgba(203, 0, 0, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(203, 0, 0, 0);
+  }
+}
+
+.w-min {
+  max-width: 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+}
+
+.overflow-auto {
+  overflow: auto;
+}

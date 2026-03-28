@@ -1,0 +1,37 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="buscar()" />
+    @if (facade_permiss.enabledOperations()) {
+        <app-button @fadeInOut icon="marcar" texto="Nuevo Doc." atajo="n" outline="azul" class="mt-1 mt-sm-0" (accion)="goToNuevo()" />
+    }
+    
+
+</div>
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [showAlerta]="true" [(withFiltro)]="withFiltro" [hasData]="haveData()" />
+        </div>
+        <div class="w-100">
+            <app-header-consulta-contabilidad [(sender)]="sender"
+            [(libro)]="store_permiss.libro" [(periodo)]="store_permiss.periodo" [(mes)]="store_permiss.mes"
+            [lstLibros]="lstLibros()" [lstAreas]="lstAreas()" [withFiltro]="withFiltro()"
+            [blurPeriodo]="facade_permiss.reload"
+            [config]="config" />
+        </div>
+
+
+        @if (haveData()) {
+        <app-table-advance-optimizada [rows]="dataList()" [columns]="tableHeader" [withFiltro]="true"
+            [altoContainer]="altoContainer()" titleTabla="Caja chica" [withDetails]="true"
+            (rowEvent)="rowEvent($event)"
+            [(selectedRow)]="selectedRow"
+            [rendered]="condicionesCeldas" [identifier]="['numint']" >
+            <ng-template #customActions let-row>
+                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+            </ng-template>
+        </app-table-advance-optimizada>
+        }
+
+
+    </div>
+</div>

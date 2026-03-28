@@ -1,0 +1,28 @@
+<div class="col-md-12 pb-2">
+        <app-button color="gris" icon="imprimir" texto="Imprimir" (accion)="print()" />
+    </div>
+
+    <div class="row">
+      <div class="col-md-12 col-lg-8">
+
+          <fieldset class="mb-3">
+            <legend>Filtrar</legend>
+            <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel" type="proveedor" [withBuscar2]="true" [withCheckTodos]="true" [isVertical]="true"
+            [(valuecod)]="codprov" [(valuedes)]="razonc" [(disabled)]="disabledProveedor" [(allDisabled)]="checkTodos" />
+          </fieldset>
+
+          <div class="col-md-12 {{padding}} ">
+            <app-input label="Agrupar por" [wlabel]="wlabel" [(value)]="codgroup" type="select" typeKey="number" [lista]="lstGrupos" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true" />
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6 {{padding}}" >
+            <app-input label="Fecha desde" [wlabel]="wlabel" [(value)]="fdesde" type="date"  />
+          </div>
+
+          <div class="col-lg-6 {{padding}}" >
+            <app-input label="Fecha hasta" [wlabel]="wlabel" [(value)]="fhasta" type="date" />
+          </div>
+          </div>
+      </div>
+    </div>

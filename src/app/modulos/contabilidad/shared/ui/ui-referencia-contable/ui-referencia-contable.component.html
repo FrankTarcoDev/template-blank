@@ -1,0 +1,64 @@
+<fieldset class="px-3">
+    <legend class="fs-7">Referencia contable</legend>
+    <div class="row {{padding()}}">
+        <div class="col-md-12">
+            <app-doble-input-buscar label="Interlocutor" [wlabel]="wlabel()" type="interlocutor"
+                [(valuecod)]="sender().codclir" [(valuedes)]="sender().desclir"
+                [(disabled)]="sender().disabledClienteRef" [withDetails]="true"
+                (emitirAdicionalData)="onClienteRef()?.($event)" (disabledChange)="disabledClienteRef()?.($event)"
+                [withBuscar2]="true" [allDisabled]="readonly()" />
+        </div>
+    </div>
+
+    @if (config().showDescri) {
+    <div class="row {{padding()}}">
+        <div class="col-md-12 col-lg-6">
+            <app-input label="Descripción" [wlabel]="wlabel()" [(value)]="sender().refere" [allDisabled]="readonly()" />
+        </div>
+    </div>
+    }
+
+
+    <div class="row {{padding()}}">
+        <div class="col-md-12 col-lg-8">
+            <app-doble-input label="Sede" [wlabel]="wlabel()" [(value)]="sender().codenv" [(value2)]="sender().desenv" [tipoInput2]="2" [withAdicionalInfo]="true"
+                [lista]="direcciones()" keyCodigo="codenv" keyDescri="descri" [withTodos]="config().withTodosSede" typeKey="number" [disabled1]="true"
+                [disabled2]="readonly()" (changeInput)="changeSedeClienteRef()?.()" />
+        </div>
+    </div>
+
+    @if (config().showDirecc) {
+    <div class="row {{padding()}}">
+        <div class="col-md-12 col-lg-8">
+            <app-input label="Dirección" [wlabel]="wlabel()" [(value)]="sender().direcc"
+                [allDisabled]="true" />
+        </div>
+    </div>
+    }
+
+    @if (config().showTrans) {
+    <div class="row {{padding()}}">
+        <div class="col-md-12 col-lg-8">
+            <app-doble-input-buscar label="Transportista" [wlabel]="wlabel()" type="transportista"
+                [(valuecod)]="sender().codtra" [(valuedes)]="sender().destra"
+                [(disabled)]="sender().disabledTra"
+                [withBuscar2]="true"
+                [allDisabled]="readonly()" />
+        </div>
+    </div>
+    }
+
+    @if (config().showVeh) {
+    <div class="row {{padding()}}">
+        <div class="col-md-12 col-lg-8">
+            <app-doble-input-buscar label="Vehiculo" [wlabel]="wlabel()" type="vehiculo"
+                [(valuecod)]="sender().codveh" [(valuedes)]="sender().desveh"
+                [(disabled)]="sender().disabledVeh"
+                [withBuscar2]="true"
+                [allDisabled]="readonly()" />
+        </div>
+    </div>
+    }
+
+
+</fieldset>

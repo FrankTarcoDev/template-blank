@@ -1,0 +1,12 @@
+@if (!readonly()) {
+    <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="openModal()" />
+}
+
+<div class="col-md-12 pt-2">
+
+    <app-table-ultimate [rows]="detalle()" [columns]="header">
+
+    </app-table-ultimate>
+
+</div>
+

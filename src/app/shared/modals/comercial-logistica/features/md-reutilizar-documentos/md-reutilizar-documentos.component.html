@@ -1,0 +1,69 @@
+<app-md-generico [title]="title()" type="1" (continuar)="reuse()" [acceptDisabled]="disabledContinuar()">
+    <ng-template #body>
+        <fieldset>
+            <legend>Documento origen</legend>
+            <div class="row">
+                <div class="col-md-6 pe-lg-0">
+                    <app-input label="Serie" [(value)]="serie" [isVertical]="true" [maxLength]="5" />
+                </div>
+
+                <div class="col-md-6">
+                    <app-input label="Número" type="number-integer" [(value)]="numero" [isVertical]="true"
+                        [maxLength]="38" />
+                </div>
+            </div>
+            <div class="mt-2">
+                <app-button texto="Buscar documento" icon="buscar" color="azul" (accion)="getData()"
+                    [disabled]="disabledSearch()" />
+            </div>
+
+            <div class="row">
+                <div>
+                    <app-input label="Razón social" [disabled]="true" [(value)]="data().razonc" [isVertical]="true" />
+                </div>
+
+                <div class="col-md-6 pe-lg-0">
+                    <app-input label="Fecha de emisión" type="date" [disabled]="true" [(value)]="data().femisi"
+                        [isVertical]="true" />
+                </div>
+
+                <div class="col-md-6">
+                    <app-input label="Tipo de cambio" [disabled]="true" [(value)]="data().tipcam"
+                        type="number-format-decimal" formatNumber="1.3-3" position="end" [isVertical]="true" />
+                </div>
+
+                <div>
+                    <app-doble-input label="Moneda origen" [disabled1]="true" [disabled2]="true"
+                        [(value)]="data().tipmon" [tipoInput2]="2" [lista]="monedaList" keyCodigo="codmon"
+                        keyDescri="desmon" [withTodos]="false" [isVertical]="true" />
+                </div>
+
+                <div class="col-md-6">
+                    <app-input label="Importe total" [disabled]="true" position="end"
+                        [value]="data().preven | number:'1.2-2'" [isVertical]="true" />
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="mt-3">
+            <legend>Documento destino</legend>
+            <div class="row">
+                <div class="col-md-6 pe-lg-0">
+                    <app-input label="Fecha de emisión" [disabled]="true" [(value)]="femisiref" type="date"
+                        [isVertical]="true" />
+                </div>
+
+                <div class="col-md-6">
+                    <app-input label="Tipo de cambio" [disabled]="true" [(value)]="tipcamref"
+                        type="number-format-decimal" formatNumber="1.3-3" position="end" [isVertical]="true" />
+                </div>
+
+                <div>
+                    <app-doble-input label="Moneda origen" [disabled1]="true" [(value)]="monedaref" [tipoInput2]="2"
+                        [lista]="monedaList" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+                        [isVertical]="true" />
+                </div>
+            </div>
+        </fieldset>
+    </ng-template>
+</app-md-generico>

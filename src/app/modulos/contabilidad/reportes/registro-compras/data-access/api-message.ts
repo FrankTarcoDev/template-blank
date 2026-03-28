@@ -1,0 +1,17 @@
+export const API_MESSAGE = {
+    'PRINT_REGISTRO_COMPRAS_CONSISTENCIA_PDF': 'Reporte de Registro de Compras Consistencia en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_CONSISTENCIA_EXCEL': 'Descarga del reporte de Registro de Compras Consistencia en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_DOCUMENTO_PDF': 'Reporte de Registro de Compras por Documento en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_DOCUMENTO_EXCEL': 'Descarga del reporte de Registro de Compras por Documento en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_PROVEEDOR_PDF': 'Reporte de Registro de Compras por Proveedor en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_PROVEEDOR_EXCEL': 'Descarga del reporte de Registro de Compras por Proveedor en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_ASIENTO_PDF': 'Reporte de Registro de Compras por Asiento en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_ASIENTO_EXCEL': 'Descarga del reporte de Registro de Compras por Asiento en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_DETRACCIONES_PDF': 'Reporte de Registro de Compras Detracciones en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_DETRACCIONES_EXCEL': 'Descarga del reporte de Registro de Compras Detracciones en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_GUIA_INTERNA_PDF': 'Reporte de Registro de Compras Guia Interna en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_GUIA_INTERNA_EXCEL': 'Descarga del reporte de Registro de Compras Guia Interna en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_PROYECTO_PDF': 'Reporte de Registro de Compras Proyecto en formato PDF.',
+    'DOWNLOAD_REGISTRO_COMPRAS_PROYECTO_EXCEL': 'Descarga del reporte de Registro de Compras Proyecto en formato Excel.',
+    'PRINT_REGISTRO_COMPRAS_SIRE_PDF': 'Reporte de Registro de Compras Vs TXT Sire en formato PDF.',
+}

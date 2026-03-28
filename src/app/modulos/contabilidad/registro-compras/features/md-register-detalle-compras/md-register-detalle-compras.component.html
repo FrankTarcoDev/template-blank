@@ -1,0 +1,67 @@
+<app-md-generico [title]="title()" >
+
+    <ng-template #body>
+
+        <div class="pb-2">
+            <app-alerta [mensaje]="textAlerta" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input label="T.Inventario" [wlabel]="wlabel" [(value)]="sender.tipinv" [tipoInput2]="2" 
+            [lista]="lstInventarios" keyCodigo="tipinv" keyDescri="dtipinv" [withTodos]="false"
+            [joinInfo]="true" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar label="Articulo" [wlabel]="wlabel" [(valuecod)]="sender.codart"
+                [(valuedes)]="sender.desart" [withBuscar2]="true" />
+        </div>
+
+        @let contabilidad = store.sender();
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar label="Cuenta gasto" [wlabel]="wlabel" [(valuecod)]="contabilidad.cuenta"
+                [(valuedes)]="contabilidad.descuenta" [(disabled)]="contabilidad.disabledCuenta"
+                [lista]="resources()?.cuentas" type="cuenta" [withDetails]="true"
+                (emitirAdicionalData)="facade.onCuenta($event)"
+                (disabledChange)="facade.disabledCuenta($event)" [withBuscar]="true" [withBuscar2]="true"
+                [allDisabled]="true" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar label="Centro costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.ccosto"
+                [(valuedes)]="contabilidad.desccosto" [(disabled)]="contabilidad.disabledCCosto"
+                [lista]="resources()?.ccostos" type="centro-costo" [withDetails]="true"
+                (emitirAdicionalData)="facade.onCentroCosto($event)"
+                (disabledChange)="facade.disabledCcosto($event)"
+                [allDisabled]="readonly() ? true : !store.enableCcosto()" [withBuscar]="true"
+                [withBuscar2]="true" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar label="Sub centro costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.subcco"
+                [(valuedes)]="contabilidad.dessubcco" [(disabled)]="contabilidad.disabledSubcco" type="subccosto"
+                [allDisabled]="readonly() ? true : !store.enableSubccosto()" [withBuscar]="true"
+                [withBuscar2]="true" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel" [(valuecod)]="contabilidad.proyec"
+                [(valuedes)]="contabilidad.desproyec" [(disabled)]="contabilidad.disabledProyec"
+                [lista]="resources()?.proyectos" type="proyecto"
+                [allDisabled]="readonly() ? true : !store.enableProyecto()" [withBuscar]="true"
+                [withBuscar2]="true" />
+        </div>
+
+        <div class="col-lg-6 {{padding}}">
+            <app-input label="Cantidad" [wlabel]="wlabel" type="number-format-decimal" position="end" />
+        </div>
+
+        <div class="col-lg-6 {{padding}}">
+            <app-input label="Precio" [wlabel]="wlabel" type="number-format-decimal" position="end" />
+        </div>
+
+
+    </ng-template>
+
+
+</app-md-generico>

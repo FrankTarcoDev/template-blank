@@ -1,0 +1,115 @@
+<app-md-generico [title]="title + (dataRequest().descli ? ' - ' + dataRequest().descli : '')" type="5"
+    [isModal]="isModal()" [showAlerta]="true" [showFiltro]="true" sizeTitle="7" [dataFiltro]="haveData()"
+    [(withFiltro)]="withFiltro" [scrollable]="isModal()">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="buscar()" class="pb-1 pb-lg-0" />
+            @if(dataRequest().codcli){
+            <app-button texto="Exportar" icon="excel" color="verde" class="pb-1 pb-lg-0" (accion)="descargarExcel()" />
+            }
+            @if(!haveData() && dataRequest().codcli){
+            <app-dropdown-menu @fadeInOut [options]="opcionesDropdownEstadoCuentaPDF()"
+                [buttonProperties]="buttonPropertiesEstadoCuentaPDF" class="pb-1 pb-sm-0" />
+            <app-dropdown-menu @fadeInOut [options]=" opcionesDropdownDocumentosCanceladosPDF()"
+                [buttonProperties]="buttonPropertiesDocumentosCanceladosPDF" />
+            }
+        </div>
+
+        <div [@dropdownAnimation]="claseFiltro()">
+            <div class="row {{padding}}">
+                <div class="col-12 col-lg-6">
+                    <app-doble-input-buscar label="Cliente" type="cliente" [isVertical]="true"
+                        [(valuecod)]="dataRequest().codcli" [(valuedes)]="dataRequest().descli" [withBuscar2]="true"
+                        [(disabled)]="disabledCliente" [isRequired]="true" />
+                </div>
+            </div>
+            <div class="row {{padding}}">
+                <div class="col-12 col-lg-6">
+                    <app-doble-input label="Tipo de documento" listName="tipo de documento" [tipoInput2]="2"
+                        [isVertical]="true" [(value)]="dataRequest().tipdoc" [lista]="documentosList()"
+                        keyCodigo="tipdoc" keyDescri="descri" />
+                </div>
+            </div>
+            <div class="row {{padding}}">
+                <div class="row col-12 col-lg-6">
+                    <div class="col-12 {{padding}}">
+                        <label>Fecha de emisión</label>
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-md-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="dataRequest().fdesde"
+                                    position="center" [disabled]="dataRequest().femiTodos" />
+                            </div>
+                            <div class="col-8 col-sm-7 col-md-5">
+                                <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="dataRequest().fhasta"
+                                    position="center" [disabled]="dataRequest().femiTodos" />
+                            </div>
+                            <div class="col-2">
+                                <app-check-box [label]="'Todos'" [id]="'femiTodos-checkbox'"
+                                    [name]="'femiTodos-checkbox'" [value]="'femiTodos'"
+                                    [(binding)]="dataRequest().femiTodos"
+                                    (bindingChange)="onToggleFechaFiltro('femiTodos', $event)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label>Fecha de vencimiento</label>
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-md-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="dataRequest().vdesde"
+                                    position="center" [disabled]="dataRequest().fvenTodos" />
+                            </div>
+                            <div class="col-8 col-sm-7 col-md-5">
+                                <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="dataRequest().vhasta"
+                                    position="center" [disabled]="dataRequest().fvenTodos" />
+                            </div>
+                            <div class="col-2">
+                                <app-check-box [label]="'Todos'" [id]="'fvenTodos-checkbox'"
+                                    [name]="'fvenTodos-checkbox'" [value]="'fvenTodos'"
+                                    [(binding)]="dataRequest().fvenTodos"
+                                    (bindingChange)="onToggleFechaFiltro('fvenTodos', $event)" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-12 col-lg-6">
+                    <div class="col-12 {{padding}}">
+                        <div class="row">
+                            <div class="col-8 col-sm-7 col-md-5 pb-1 pb-sm-2 pb-lg-0">
+                                <app-input label="Serie" [isVertical]="true" [wlabel]="wlabel"
+                                    [(value)]="dataRequest().serie" />
+                            </div>
+                            <div class="col-8 col-sm-7 col-md-5">
+                                <app-input label="Número" type="number-integer" [isVertical]="true" [wlabel]="wlabel"
+                                    [(value)]="dataRequest().numero" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <app-list-option label="Filtrar por" type="radio" [isVertical]="true"
+                            [(value)]="dataRequest().chksaldoBoolean" [lista]="soloPendientesList" keyCodigo="codigo"
+                            keyDescri="descri" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (haveData()) {
+        <div class="col-12 pt-2">
+            <app-table-advance [rows]="dataList()" [columns]="tableHeader" [withFiltro]="true"
+                [altoContainer]="altoContainer()">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdownTable(row)" />
+                </ng-template>
+            </app-table-advance>
+
+            <div class="d-flex justify-content-end pt-3 gap-3">
+                <label>Saldos soles: S/.{{saldos().saldoSoles}}</label>
+                <label>Saldos dólares: ${{saldos().saldoDolares}}</label>
+            </div>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

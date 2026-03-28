@@ -1,0 +1,191 @@
+import { TotalesPlanilla } from "@cuentas-pagar/planilla/planilla-shared/models/cuenta-cobrar-pagar.request";
+
+export interface PlanillaLiquidacion {
+  cabecera?: Dcta102;
+  doc_cliente?: Dcta103[];
+  doc_proveedor?: Prov103[];
+  depositos?: Dcta104[];
+  doc_aplicacion?: any[];
+  totales?: TotalesPlanilla;
+}
+
+export interface Dcta102 {
+  id_cia?: number;
+  libro?: string;
+  deslibro?: string;
+  periodo?: number;
+  mes?: number;
+  secuencia?: number;
+  dia?: number;
+  codcob?: number;
+  femisi?: string;
+  tipcam?: number;
+  codsuc?: number;
+  fcreac?: string;
+  factua?: string;
+  codusercrea?: string;
+  codusercreaNombres?: string;
+  usuari?: string;
+  usuariNombres?: string;
+  situac?: string;
+  conpag?: number;
+  tipmon?: string;
+  extorno?: number;
+  deposito?: number;
+  tippla?: number;
+  numcaja?: number;
+  concep?: string;
+  swchkajuscen?: string;
+  girara?: string;
+  referencia?: string;
+  swacti?: string;
+  tipo?: number;
+  docume?: number;
+  codflu?: number;
+  coduni?: number;
+  desflu?: string;
+  desuni?: string;
+  codban?: string;
+  desban?: string;
+}
+
+export interface Dcta103 {
+  id_cia?: number;
+  libro?: string;
+  periodo?: number;
+  mes?: number;
+  secuencia?: number;
+  item?: number;
+  numint?: number;
+  tipcan?: number;
+  cuenta?: string;
+  dh?: string;
+  tipmon?: string;
+  doccan?: string;
+  docume?: string;
+  tipcam?: number;
+  amorti?: number;
+  tcamb01?: number;
+  tcamb02?: number;
+  impor01?: number;
+  impor02?: number;
+  pagomn?: number;
+  pagome?: number;
+  situac?: string;
+  numbco?: string;
+  deposito?: number;
+  swchksepaga?: string;
+  swdep?: string;
+  tipdoc?: number;
+  codban?: number;
+  refere01?: string;
+  refere02?: string;
+  abrevi?: string;
+  refdetalle?: Dcta103Rel;
+  doc_codcli?: string;
+  doc_razonc?: string;
+  doc_moneda?: string;
+  doc_importe?: number;
+  doc_saldo?: number;
+  doc_femisi?: string;
+  doc_fvenci?: string;
+  doc_serie?: string;
+  doc_numero?: string;
+  doc_docume?: string;
+  doc_signo?: number;
+}
+
+export interface Dcta103Rel {
+  r_libro?: string;
+  r_periodo?: number;
+  r_mes?: number;
+  r_secuencia?: number;
+  r_item?: number;
+}
+export interface Prov103 {
+  numintref?: number;
+  id_cia?: number;
+  libro?: string;
+  periodo?: number;
+  mes?: number;
+  secuencia?: number;
+  item?: number;
+  numint?: number;
+  tipo?: number;
+  docu?: number;
+  tipcan?: number;
+  cuenta?: string;
+  dh?: string;
+  tipmon?: string;
+  doccan?: string;
+  docume?: string;
+  tipcam?: number;
+  amorti?: number;
+  tcamb01?: number;
+  tcamb02?: number;
+  impor01?: number;
+  impor02?: number;
+  pagomn?: number;
+  pagome?: number;
+  situac?: string;
+  numbco?: string;
+  deposito?: number;
+  swchksepaga?: string;
+  swchkretiene?: string;
+  concep?: string;
+  retcodcli?: string;
+  retserie?: string;
+  retnumero?: number;
+  swchkajuscen?: string;
+  refere01?: string;
+  refere02?: string;
+  doc_codcli?: string;
+  doc_razonc?: string;
+  doc_moneda?: string;
+  doc_importe?: number;
+  doc_saldo?: number;
+  doc_femisi?: Date;
+  doc_fvenci?: Date;
+  doc_tipdoc_abrevi?: string;
+  doc_tipdoc?: string;
+  doc_serie?: string;
+  doc_numero?: string;
+  doc_docume?: string;
+  doc_signo?: number;
+}
+export interface Dcta104 {
+  fcance?: string;
+
+  id_cia?: number;
+  libro?: string;
+  periodo?: number;
+  mes?: number;
+  secuencia?: number;
+  item?: number;
+  tipdep?: number;
+  doccan?: string;
+  cuenta?: string;
+  dh?: string;
+  tipmon?: string;
+  codban?: string;
+  op?: string;
+  agencia?: string;
+  tipcam?: number;
+  deposito?: number;
+  tcamb01?: number;
+  tcamb02?: number;
+  impor01?: number;
+  impor02?: number;
+  pagomn?: number;
+  pagome?: number;
+  situac?: string;
+  concep?: string;
+
+  codigo?: string;
+  razon?: string;
+  tdocum?: string;
+  serie?: string;
+  numero?: string;
+  proyec?: string;
+  despag?: string;
+}

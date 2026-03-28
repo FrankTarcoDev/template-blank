@@ -1,0 +1,86 @@
+<div class="table-container table-responsive"
+    [style.height]="withHeight() && altoContainer() ? 'calc(100vh - ' + altoContainer() + 'px)' : ''"
+    [style.max-height]="altoContainer()? 'calc(100vh - ' + altoContainer() + 'px)' : ''">
+    <table #table class="table table-striped normal-table">
+        <thead>
+            <tr class="shadow-sm">
+                
+                @if (withCheckbox()) {
+                <th scope="col" class="text-center b-table w-min"
+                    [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'">
+                    <label>
+                        <input type="checkbox" name="check_box_select_table_main" id="check_box_select_table_main" animatedCheckbox
+                        [checked]="validaAllCheck()" (change)="allCheck($event)">
+                    </label>
+                </th>
+                }
+
+                @if (options()) {
+                <th class="cw-40 b-table" [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'"></th>
+                }
+
+                @for (column of columns(); track $index) {
+                @if (column.visible) {
+                <th scope="col" class="b-table" #thElement [title]="column.caption" [style.width.px]="column.width"
+                    [style.min-width.px]="column.width" [ngClass]="colorHeader()== 'normal' ? '' : 'header-normal'">
+                    {{ column.caption }}
+                </th>
+                }
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (row of rows(); track row.idListTsi; let iRow = $index) {
+            @let rowClass = getRowClass(row);
+            @let idList = row.idListTsi;
+            <tr [ngClass]="{'table-active': selectedRow() == idList}" (click)="selectRow(idList)"
+                [id]="'row_table_' + idList">
+
+                @if (withCheckbox()) {
+                <td scope="col" class="text-center b-table w-min" [class]="rowClass">
+
+                    <label>
+                        <input type="checkbox" [name]="'check_box_select_table_' + idList" [id]="'check_box_select_table_' + idList" animatedCheckbox
+                        [checked]="isItemSelected(idList)" (change)="toogleItem(idList , $event)"
+                        [disabled]="isCheckboxDisabled(row)" >
+                    </label>
+                </td>
+                }
+
+                @if (options()) {
+                <td class="text-center mwp-90 b-table w-min">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <ng-container *ngTemplateOutlet="options(); context: { $implicit: row }"></ng-container>
+                    </div>
+                </td>
+                }
+
+                @for (column of columns(); track $index) {
+                @if (column.visible) {
+
+                @if (column.template) {
+                <td class="b-table">
+                    <ng-container *ngTemplateOutlet="column.template; context: { $implicit: row, column: column }">
+                    </ng-container>
+                </td>
+                }@else {
+                @switch (column.tipo) {
+                @default {
+                <td [style.width.px]="column?.width" [style.max-width.px]="column?.width"
+                    [title]="row._format?.[column.fieldname] ?? row[column.fieldname]"
+                    [ngClass]="rowClassFn() ? rowClassFn()(row) : getRowClass(row)"
+                    class="b-table {{getPosition(column)}}">
+                    {{ row._format?.[column.fieldname] ?? row[column.fieldname] }}
+                </td>
+
+                }
+                }
+                }
+                }
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

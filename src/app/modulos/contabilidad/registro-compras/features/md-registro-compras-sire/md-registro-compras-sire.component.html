@@ -1,0 +1,92 @@
+<app-md-generico [title]="title" type="2">
+
+    <ng-template #body>
+        <div class="row">
+
+            <div class="transition-col" [ngClass]="haveSelected() ? 'col-md-9' : 'col-md-12'">
+                <app-table-ultimate [rows]="dataList()" [columns]="tableHeader" [altoContainer]="altoContainer"
+                    [withFiltro]="true" [activeMobileMode]="false" [withCheckbox]="true" [(selectItems)]="selectedRows">
+                </app-table-ultimate>
+                <div class="d-flex justify-content-center mt-3">
+                    <app-paginador [total]="dataLen()" [limit]="500" />
+                </div>
+            </div>
+
+            @if(haveSelected()){
+            <div class="col-md-3 py-4 panel-transition" [@slidePanel]="haveSelected() ? 'open' : 'closed' ">
+                <fieldset class="py-3 shadow-sm">
+                    <legend class="fs-7">Datos editables</legend>
+                    <div class="{{padding}}">
+                        <app-input label="Bien y servicio" [wlabel]="wlabel" type="select" [lista]="rs.lstBys()" 
+                        keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false" [joinInfo]="true"  />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-input label="Cod. Motivo" [wlabel]="wlabel" type="select" [lista]="rs.lstMotivos()"
+                        keyCodigo="codigo" keyDescri="descri" [withTodos]="false" [joinInfo]="true" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-input label="Regimen" [wlabel]="wlabel" type="select" [lista]="rs.lstRegimen" 
+                        keyCodigo="codigo" keyDescri="descri" [withTodos]="false" [joinInfo]="true" />
+                    </div>
+
+                    <div class="py-2 text-end">
+                        <app-button [sunatButton]="true" texto="Detracción" color="azul" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-input label="Concepto" [wlabel]="wlabel" />
+                    </div>
+
+                    @let contabilidad = ct.sender();
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar label="Cta. Gasto" [wlabel]="wlabel" [withBuscar2]="true"
+                            [oneinput]="true" viewInput="descri"
+                            [(valuecod)]="contabilidad.cuenta" [(valuedes)]="contabilidad.descuenta"
+                            [(disabled)]="contabilidad.disabledCuenta" 
+                            (emitirAdicionalData)="facade.onCuenta($event)"
+                            (disabledChange)="facade.disabledCuenta($event)"
+                            [lista]="rs.lstCuentasGasto()" type="cuenta" [withDetails]="true"/>
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar label="C. Costo" [wlabel]="wlabel" [withBuscar2]="true"
+                            [oneinput]="true" viewInput="descri"
+                            [(valuecod)]="contabilidad.ccosto" [(valuedes)]="contabilidad.desccosto"
+                            [(disabled)]="contabilidad.disabledCCosto"
+                            (emitirAdicionalData)="facade.onCentroCosto($event)"
+                            (disabledChange)="facade.disabledCcosto($event)" 
+                            [lista]="rs.lstCentroCosto()"
+                            [allDisabled]="!ct.enableCcosto()"
+                            type="centro-costo" [withDetails]="true"/>
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar label="Sub C.Costo" [wlabel]="wlabel" [withBuscar2]="true"
+                            [oneinput]="true" viewInput="descri" type="subccosto"
+                            [(valuecod)]="contabilidad.subcco" [(valuedes)]="contabilidad.dessubcco"
+                            [(disabled)]="contabilidad.disabledSubcco"
+                            [allDisabled]="!ct.enableSubccosto()" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel" [withBuscar2]="true"
+                            [oneinput]="true" viewInput="descri" [lista]="rs.lstProyectos()"
+                            type="proyecto"
+                            [(valuecod)]="contabilidad.proyec" [(valuedes)]="contabilidad.desproyec"
+                            [(disabled)]="contabilidad.disabledProyec"
+                            [allDisabled]="!ct.enableProyecto()" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-input label="Rendición" [wlabel]="wlabel" [withBuscar]="true" />
+                    </div>
+
+                </fieldset>
+            </div>
+            }
+        </div>
+    </ng-template>
+
+</app-md-generico>

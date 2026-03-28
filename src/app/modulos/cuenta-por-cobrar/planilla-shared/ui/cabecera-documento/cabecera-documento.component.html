@@ -1,0 +1,122 @@
+<div class="row">
+    <div class="d-flex flex-wrap pt-3 pb-3 border-bottom border-1 mb-3 border-secondary gap-2 align-items-center">
+        <span class="fw-bold fs-7">{{nombreTipoDocumento()}}</span>
+    </div>
+    @let templates = {
+    'libro': libro,
+    'periodo': periodo,
+    'mes': mes,
+    'dia': dia,
+    'moneda': moneda,
+    'concepto': concepto,
+    'asiento': asiento,
+    'situac': situac,
+    'tipcam': tipcam,
+    'unidad_negocio': unidad_negocio,
+    'flujo_caja': flujo_caja,
+    'operacion': operacion,
+    'tipo_envio': tipo_envio
+    };
+
+    <div class="row py-2 px-1">
+        <div class="col-12 col-md-6 pe-md-0 me-md-0">
+            @for(field of fieldConfigCabecera().firstColumn; track $index; let isLast = $last){
+            <div class="row" [class.mb-2]="!isLast">
+                <ng-container [ngTemplateOutlet]="templates[field.key]"></ng-container>
+            </div>
+            }
+        </div>
+        <div class="col-12 col-md-6 mt-2 mt-md-0">
+        
+            @for(field of fieldConfigCabecera().lastColumn; track $index; let isLast = $last){
+            <div class="row" [class.mb-2]="!isLast">
+                <ng-container [ngTemplateOutlet]="templates[field.key]" [ngTemplateOutletContext]="{ $implicit: field }"></ng-container>
+            </div>
+            }
+
+        </div>
+    </div>
+</div>
+<ng-template #libro>
+    <div class="col-12 col-md-10">
+        <app-input label="Libro" type="select" [wlabel]="100" [withTodos]="false" [lista]="libros()"
+            [(value)]="dataSender().libro" [joinInfo]="true" keyCodigo="codlib" keyDescri="descri" [disabled]="true" />
+    </div>
+
+</ng-template>
+<ng-template #periodo>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Periodo" [wlabel]="100" type="number-integer" [maxLength]="4" [(value)]="dataSender().periodo"
+            [disabled]="true" />
+    </div>
+</ng-template>
+<ng-template #mes>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Mes" type="select" [wlabel]="100" [withTodos]="false" [lista]="meses()"
+            [(value)]="dataSender().mes" keyCodigo="codigo" keyDescri="descri" [disabled]="true" />
+    </div>
+</ng-template>
+<ng-template #dia>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Día" [wlabel]="100" type="day" [(value)]="dataSender().dia" [blur]="getTipoCambio.bind(this)"
+            [disabled]="dataDisabled().dia" />
+    </div>
+</ng-template>
+<ng-template #moneda>
+    <div class="col-sm-7 col-lg-6">
+        <app-input label="Moneda" type="select" [wlabel]="100" [withTodos]="false" [lista]="monedas()"
+            [(value)]="dataSender().moneda" [joinInfo]="true" keyCodigo="codmon" keyDescri="desmon"
+            [disabled]="dataDisabled().moneda" />
+    </div>
+</ng-template>
+<ng-template #concepto>
+    <div class="col-12 col-md-10">
+        <app-input label="Concepto" [wlabel]="100" [(value)]="dataSender().concep"
+            [(invalidInput)]="erroresInput().concep" />
+    </div>
+</ng-template>
+<ng-template #asiento>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Asiento" [wlabel]="100" [(value)]="dataSender().asiento" [disabled]="true" />
+    </div>
+</ng-template>
+<ng-template #situac>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Situación" [wlabel]="100" [value]="asignarSituacion()" [disabled]="true" />
+    </div>
+</ng-template>
+<ng-template #tipcam>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="T.C." [wlabel]="100" [(value)]="dataSender().tipcam" [disabled]="true" />
+    </div>
+</ng-template>
+<ng-template #unidad_negocio>
+    @if(hasFlujoCaja()){
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-doble-input-buscar [wlabel]="100" label="Unidad de negocio" [(valuecod)]="dataSender().coduni"
+            [oneinput]="true" [(valuedes)]="dataSender().desuni" [(disabled)]="dataSender().disabledUnidad"
+            [withBuscar2]="true" type="unidad_negocio" [lista]="lstUnidades()" />
+    </div>
+    }
+</ng-template>
+<ng-template #flujo_caja>
+    @if(hasFlujoCaja()){
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-doble-input-buscar [wlabel]="100" label="Flujo de caja" [(valuecod)]="dataSender().codflu"
+            [oneinput]="true" [(valuedes)]="dataSender().desflu" [(disabled)]="dataSender().disabledFlujo"
+            [withBuscar2]="true" type="flujo_caja" [lista]="lstFlujos()" />
+    </div>
+    }
+</ng-template>
+<ng-template #operacion let-field>
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-input [label]="field.label" [(value)]="dataSender().codcob" [wlabel]="100" keyCodigo="codban" keyDescri="descri" (valueChange)="onChangeOperacion()"
+            [lista]="lstOperacionesDocumentos()" [withTodos]="false" type="select" [joinInfo]="true" [disabled]="dataDisabled().dia"  />
+    </div>
+</ng-template>
+<ng-template #tipo_envio>
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-input label="Tipo de envío" [(value)]="dataSender().conpag" [wlabel]="100" keyCodigo="codigo" keyDescri="descri"
+            [lista]="tipoEnvioList" [withTodos]="false" type="select" [joinInfo]="true" [disabled]="dataDisabled().dia" />
+    </div>
+</ng-template>

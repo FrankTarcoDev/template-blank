@@ -1,0 +1,141 @@
+<div class="py-2">
+    <app-button texto="Atras" color="negro" icon="atras" (accion)="onBack()" atajo="b" />
+</div>
+@let dt = store.data()?.documento;
+
+@if (dt) {
+<div @fadeInOut class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-3 px-3">
+        <app-header [title]="title" [showFiltro]="false" />
+
+        <div class="pb-2">
+            <app-ui-info-reg-compras [wlabel]="wlabel" [asiento]="dt.asiento" [periodo]="dt.periodo" [mes]="dt.mes"
+            [situac]="dt.situac" />
+        </div>
+
+        <div class="col-md-6">
+            <div class="row">
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Libro" [wlabel]="wlabel" [disabled1]="true" [disabled2]="true" [value]="dt.libro" [tipoInput2]="2" [lista]="store.libroList" keyCodigo="codlib" keyDescri="descri" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Comprobante" [wlabel]="wlabel" [tipoInput2]="2" [disabled1]="true" [disabled2]="true" [value]="dt.tdocum" [value2]="dt.destdocum"
+                    [lista]="documesList" keyCodigo="codigo" keyDescri="descri" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Razon social" [wlabel]="wlabel" [disabled1]="true" [disabled2]="true" [value]="dt.codpro" [value2]="dt.razon" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Moneda" [wlabel]="wlabel" [disabled1]="true" [disabled2]="true" [value]="dt.moneda"
+                    [lista]="store.monedaList" keyCodigo="codmon" keyDescri="desmon" [tipoInput2]="2" [withTodos]="false" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Motivo" [wlabel]="wlabel" [disabled1]="true" [disabled2]="true" [value]="dt.motivo" [value2]="dt.desmot" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="Concepto" [wlabel]="wlabel" [allDisabled]="true" [value]="dt.concep" />
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="Asiento" [wlabel]="wlabel" [allDisabled]="true" [value]="dt.asiento ?? 0" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="Numint" [wlabel]="wlabel" [value]="numint()" [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="Fecha emisión" [wlabel]="wlabel" [value]="dt.femisi" type="date"
+                        [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="T. Cambio" [wlabel]="wlabel" [allDisabled]="true" [value]="dt.tipcam | number: '1.5-5'" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="T. Cambio MN" [wlabel]="wlabel" [allDisabled]="true" [value]="dt.tcamb01 | number: '1.5-5'" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-input label="T. Cambio ME" [wlabel]="wlabel" [allDisabled]="true" [value]="dt.tcamb02 | number: '1.5-5'" />
+                </div>
+            </div>
+        </div>
+
+        @if (store.haveData()) {
+        <div @fadeInOut class="col-md-12">
+            <app-table-ultimate [rows]="store.detalle()" [columns]="tableHeader" [withCheckbox]="true" [activeMobileMode]="false" [(selectItems)]="store.selected" >
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdownDetalle(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+
+
+        @if (store.countSelected() > 0) {
+        <div class="py-1" @fadeInOut>
+            <app-button icon="eliminar" texto="Eliminar" atajo="d" color="gris" (accion)="facade.removeItems()" />
+            <span class="fs-7 fw-6"> {{store.countSelected()}} registro(s) seleccionados</span>
+        </div>
+        }
+
+        <div class="d-flex justify-content-end flex-column flex-md-row">
+            <div>
+                <app-montos-calcular-cxc [data]="store.totales()" />
+            </div>
+        </div>
+
+        <div class="d-sm-flex flex-column flex-sm-row flex-wrap align-items-center py-2">
+            @if (!store.haveData()) {
+                <app-button @fadeInOut icon="trazabilidad" texto="Cuentas predeterminadas" outline="azul"
+                (accion)="predeterminada()" />
+            }
+            
+            <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="facade.openItem()" />
+            <app-button icon="calcular" texto="Calcular" color="gris" (accion)="calculate()" />
+            @if (store.haveData()) {
+            <app-button @fadeInOut icon="marcar" texto="Contabilizar" outline="azul" (accion)="contabilizar()" />
+
+            <div @fadeInOut class="fs-6 fw-bold text-center py-1 py-lg-0 px-3">
+                Items: {{store.count()}}
+            </div>
+
+            }
+            <!-- <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="openItem()" />
+            <app-button icon="calcular" texto="Calcular" color="gris" (accion)="calcularApi()" />
+            @if (store.count() > 0) {
+            <app-button icon="guardar" texto="Guardar" outline="azul" (accion)="saveApi()" />
+            <app-button @fadeInOut icon="marcar" texto="Contabilizar" outline="azul" (accion)="contabilizarApi()" />
+            @if (store.haveFlujocaja) {
+            <app-button @fadeInOut icon="marcar" texto="Flujo de caja" outline="azul" (accion)="contabilizarApi()" />
+            }
+            
+
+            <div @fadeInOut class="fs-6 fw-bold text-center py-1 py-lg-0 px-3">
+                Items: {{store.count()}}
+            </div>
+            }
+        </div> -->
+
+
+        </div>
+    </div>
+
+</div>
+}@else {
+    <div class="text-center fw-bold fs-7">Ocurrio un error al cargar la información del registro de compras</div>
+}
+

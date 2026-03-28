@@ -1,0 +1,99 @@
+<app-md-generico [title]="`Documentos pendientes para ${mapMeses[+search.mes] ?? ''} del ${search.periodo ?? ''}`"
+    type="5">
+
+    <ng-template #body>
+        <div class="row">
+
+            <div class="col-md-12 col-lg-4 py-0 my-0">
+                <app-input label="En compras" [wlabel]="100" [(value)]="search.swsire" type="select"
+                    [lista]="lstEstados" keyCodigo="codigo" keyDescri="descri" typeKey="string"
+                    (changeInput)="searchList()" />
+            </div>
+
+            <div class="col-md-12">
+                <app-table-ultimate [rows]="dataList()" [columns]="header()" [withFiltro]="true" [withCheckbox]="true"
+                    [altoContainer]="450" [rendered]="render" [rowClassFn]="rowClassFn" [(selectItems)]="selectedItems">
+                    <ng-template #customActions let-row>
+                        @if (hasMenu(row)) {
+                        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                        }
+                    </ng-template>
+                </app-table-ultimate>
+
+                <div class="position-relative mt-3">
+                    @if (countSelected() > 0) {
+                    <div @fadeInOut class="position-absolute start-0 top-25 translate-middle-y d-none d-md-block">
+                        <ng-container *ngTemplateOutlet="deleteButton"></ng-container>
+                    </div>
+                    }
+
+                    <div class="d-flex flex-column flex-md-row align-items-center">
+                        <!-- Botón en mobile -->
+                        @if (countSelected() > 0) {
+                        <div @fadeInOut class="w-100 d-md-none mb-2">
+                            <ng-container *ngTemplateOutlet="deleteButton"></ng-container>
+                        </div>
+                        }
+
+                        <!-- Paginador -->
+                        <div class="w-100 d-flex justify-content-center">
+                            <app-paginador [total]="size()" [limit]="500" [(page)]="page" [loaddata]="loadPaginado" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #deleteButton>
+    <app-button color="gris" icon="eliminar" texto="Eliminar" (accion)="deleteMasivo()" />
+    <span class="fs-7 fw-6"> {{countSelected()}} registro(s) seleccionados</span>
+</ng-template>
+
+
+<ng-template #templateTable let-row let-column="column">
+
+    @if (column.fieldname == 'excluir') {
+        @if (search.swsire == estados.EXCLUIDO) {
+            <span class="text-error">EXCLUIDO</span>
+        }@else {
+            <div class="d-flex justify-content-center">
+        <button (click)="excluir(row)"
+            class="btn btn-sm btn-outline-danger rounded-circle d-flex justify-content-center align-items-center btn-wh">
+            <i class="fa-solid fa-file-circle-minus"></i> </button>
+    </div>
+        }
+    }
+
+    @if (column.fieldname == 'femisicom') {
+    @let hasError = row.femisicom != row.femisi;
+    <div class="text-center" [ngClass]="hasError || hasInconsistencias(row) ? 'text-error fw-bold' : ''">
+        {{ row.femisicom | date:'dd/MM/yyyy' }}
+        @if(hasError) {
+        <i class="fas fa-exclamation-triangle text-error"></i>
+        }
+    </div>
+    }
+
+    @if (column.fieldname == 'importecom') {
+    @let hasError = row.importecom != row.importe;
+    <div class="text-end" [ngClass]="hasError || hasInconsistencias(row) ? 'text-error fw-bold' : ''">
+        {{ row.importecom | number:'1.2-2' }}
+        @if(hasError) {
+        <i class="fas fa-exclamation-triangle text-error"></i>
+        }
+    </div>
+    }
+
+    @if (column.fieldname == 'situac') {
+    @let classSituac = situacionesClass[row.situac];
+    <div [ngClass]="hasInconsistencias(row) 
+            ? 'text-error fw-bold' 
+            : classSituac + (classSituac ? ' fw-bold' : '')">
+        {{ row.estado == estados.NO_ENCONTRADO ? 'NO ENCONTRADO' : situaciones[row.situac] }}
+    </div>
+    }
+</ng-template>

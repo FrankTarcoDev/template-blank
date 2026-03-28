@@ -1,0 +1,281 @@
+<app-md-generico [title]="titleComputed()" type="5" [showAlerta]="isRegister() || isUpdate()"
+    [textAlerta]="isRegister() ? recursosStore.textAlerta : recursosStore.textAlertaUpdate" [isModal]="isModal()"
+    [scrollable]="isModal()" [validaCierre]="isUpdate()" (cerrar)="onCancelar()">
+    <ng-template #body>
+        @let templates = {
+        'general':Cgeneral,
+        'clases':Cclases,
+        'creditos':Ccreditos,
+        'condipag':Ccondipag,
+        'contactos':Ccontacto,
+        'direcciones':Cdirecciones,
+        'bancos':Cbancos,
+        'cotizaciones':Ccotizaciones,
+        'ventas':Cventas,
+        'pedidos':Cpedidos,
+        'factura':Cfactura,
+        'boleta':Cboleta,
+        'guia':Cguia,
+        'adjuntos':Cadjuntos
+        };
+
+        @if (isRegister() || isUpdate()) {
+        <div class="pb-3 d-flex flex-column flex-sm-row justify-content-between">
+            <div>
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    @if(isUpdate()){
+                    <app-button icon="guardar" texto="Guardar y cerrar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="guardar" texto="Guardar" color="azul" (accion)="save(isUpdate() ? false : true)"
+                        class="pb-1 pb-lg-0" />
+                    @if (isUpdate()) {
+                    <app-button icon="eliminar" texto="Eliminar" color="rojo" (accion)="delete()"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="cancelar" texto="Cancelar" color="amarillo" (accion)="onCancelar()" />
+                </div>
+            </div>
+        </div>
+        }
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="true">
+            @for (item of visibleTabs(); track $index) {
+            <app-tab-item [id]="item.active" [title]="item.title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        <ng-template #Cclases>
+            <app-tab-cliente-table [(data)]="sender().clases" [key]="keysDetalleCliente.CLASES" [isUpdate]="isUpdate()"
+                [codigo]="sender().codcli" />
+        </ng-template>
+
+        <ng-template #Ccreditos>
+            <app-tab-cliente-creditos [(data)]="sender" [isUpdate]="isUpdate()"></app-tab-cliente-creditos>
+        </ng-template>
+
+        <ng-template #Ccondipag>
+            <app-tab-cliente-table [(data)]="sender().condicionespago" [key]="keysDetalleCliente.CONDICION_PAGO"
+                [codigo]="sender().codcli" [isUpdate]="isUpdate()" />
+        </ng-template>
+
+        <ng-template #Ccontacto>
+            <app-tab-cliente-table [(data)]="sender().contactos" [key]="keysDetalleCliente.CONTACTOS"
+                [codigo]="sender().codcli" [isUpdate]="isUpdate()" (reload)="rxCliente.reload()"
+                (save)="save(isUpdate() ? false : true)" />
+        </ng-template>
+
+        <ng-template #Cdirecciones>
+            <app-tab-cliente-table [(data)]="sender().direccionesenvio" [key]="keysDetalleCliente.DIRECCIONES"
+                [codigo]="sender().codcli" [isUpdate]="isUpdate()" (reload)="rxCliente.reload()" />
+        </ng-template>
+
+        <ng-template #Cbancos>
+            <app-tab-cliente-table [(data)]="sender().bancos" [key]="keysDetalleCliente.BANCOS" [isUpdate]="isUpdate()"
+                [codigo]="sender().codcli" />
+        </ng-template>
+
+        <ng-template #Ccotizaciones>
+            <app-tab-cliente-buscar-comercial [codcli]="sender().codcli" [tipdoc]="100" />
+        </ng-template>
+
+        <ng-template #Cventas>
+            <app-tab-cliente-ventas [codcli]="sender().codcli" />
+        </ng-template>
+
+        <ng-template #Cpedidos>
+            <app-tab-cliente-buscar-comercial [codcli]="sender().codcli" [tipdoc]="101" />
+        </ng-template>
+
+        <ng-template #Cfactura>
+            <app-tab-cliente-buscar-comercial [codcli]="sender().codcli" [tipdoc]="1" [tipdocaux]="1" />
+        </ng-template>
+
+        <ng-template #Cboleta>
+            <app-tab-cliente-buscar-comercial [codcli]="sender().codcli" [tipdoc]="1" [tipdocaux]="3" />
+        </ng-template>
+
+        <ng-template #Cguia>
+            <app-tab-cliente-guias-remision [codcli]="sender().codcli" />
+        </ng-template>
+
+        <ng-template #Cadjuntos>
+            <app-md-documentos-adjuntos typeAdjunto="cliente" [codcli]="sender().codcli" tipcli="A" [isModal]="false" />
+        </ng-template>
+
+        <ng-template #Cgeneral>
+            <div class="row pt-2 px-3">
+                @if (isRegister()) {
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pb-3 px-0">
+                    <app-button [sunatButton]="true" color="negro" texto="Importar de SUNAT"
+                        (accion)="openImportar('sunat')" class="pb-1 pb-sm-0" />
+                    <app-button color="negro" texto="Importar DNI" icon="bajar" (accion)="openImportar('dni')" />
+                </div>
+                }
+
+                @if (!isRegister()) {
+                <div class="{{recursosStore.padding}}">
+                    <app-doble-input-buscar label="Cliente" type="cliente" [(valuecod)]="sender().codcli"
+                        [(valuedes)]="sender().razonc" [wlabel]="wLabel1" [withBuscar2]="true" [withDetails]="true"
+                        [(disabled)]="disabledCliente" [allDisabled]="isUpdate() ? true : allDisabled"
+                        (emitirAdicionalData)="processData($event)" [auxiliarData]="{soloActivos:null}"
+                        (disabledChange)="cleanData($event)" />
+                </div>
+                }
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.TIPO_PERSONA.title" type="select" [wlabel]="wLabel1"
+                        [(value)]="sender().codtpe" [lista]="recursosStore.lstTPersona()" [withTodos]="false"
+                        keyCodigo="codtpe" keyDescri="destpe" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.TIPO_PERSONA.required" />
+                </div>
+
+                <div class="col-md-6">
+                    <div class="row pe-0">
+                        <div class="col-lg-8">
+                            <app-input [label]="inputs.FECHA_INGRESO.title" type="date" [wlabel]="wLabel2()"
+                                [(value)]="sender().fecing" [allDisabled]="true"
+                                [isRequired]="inputs.FECHA_INGRESO.required" />
+                        </div>
+
+                        <div class="col-lg-4 pt-2 pt-lg-0">
+                            <app-check-box [label]="inputs.VALIDA_IDENTIDAD.title" [(binding)]="sender().valident" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.TIPO_IDENTIDAD.title" type="select" [wlabel]="wLabel1"
+                        [(value)]="sender().tident" [lista]="recursosStore.identidadesList" [withTodos]="false"
+                        keyCodigo="tident" keyDescri="descri" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.TIPO_IDENTIDAD.required" />
+                </div>
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.DOC_IDENTIDAD.title" type="number-integer" [wlabel]="wLabel2()"
+                        [(value)]="sender().dident" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.DOC_IDENTIDAD.required" [maxLength]="inputs.DOC_IDENTIDAD.len" />
+                </div>
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.CODIGO.title" type="number-integer" [wlabel]="wLabel1"
+                        [(value)]="sender().codcli" [allDisabled]="isUpdate() ? true : manageDisabled()"
+                        [isRequired]="inputs.CODIGO.required" [maxLength]="inputs.CODIGO.len" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="{{recursosStore.padding}}">
+                    <app-input [label]="getNameTpersona(sender().codtpe)" [wlabel]="wLabel1" [(value)]="sender().razonc"
+                        [keyup]="inputRazon" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.RAZON_SOCIAL.required" [maxLength]="inputs.RAZON_SOCIAL.len" />
+                </div>
+
+                <div class="{{recursosStore.padding}}">
+                    <app-input [label]="inputs.DIRECCION1.title" [wlabel]="wLabel1" [(value)]="sender().direc1"
+                        [allDisabled]="manageDisabled()" [isRequired]="inputs.DIRECCION1.required"
+                        [maxLength]="inputs.DIRECCION1.len" />
+                </div>
+
+                <div class="{{recursosStore.padding}}">
+                    <app-input [label]="inputs.DIRECCION2.title" [wlabel]="wLabel1" [(value)]="sender().direc2"
+                        [allDisabled]="manageDisabled()" [isRequired]="inputs.DIRECCION2.required"
+                        [maxLength]="inputs.DIRECCION2.len" />
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.APELLIDO_PATERNO.title" [wlabel]="wLabel1"
+                            [(value)]="sender().apellidopaterno" [allDisabled]="manageDisabled()"
+                            [isRequired]="inputs.APELLIDO_PATERNO.required" [maxLength]="inputs.APELLIDO_PATERNO.len" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.APELLIDO_MATERNO.title" [wlabel]="wLabel1"
+                            [(value)]="sender().apeliidomaterno" [allDisabled]="manageDisabled()"
+                            [isRequired]="inputs.APELLIDO_MATERNO.required" [maxLength]="inputs.APELLIDO_MATERNO.len" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.NOMBRES.title" [wlabel]="wLabel1" [(value)]="sender().nombres"
+                            [allDisabled]="manageDisabled()" [isRequired]="inputs.NOMBRES.required"
+                            [maxLength]="inputs.NOMBRES.len" />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.EMAIL.title" [wlabel]="wLabel2()" [(value)]="sender().email"
+                            [allDisabled]="manageDisabled()" [isRequired]="inputs.EMAIL.required"
+                            [maxLength]="inputs.EMAIL.len" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.TELEFONO.title" [wlabel]="wLabel2()" [(value)]="sender().telefono"
+                            [allDisabled]="manageDisabled()" [isRequired]="inputs.TELEFONO.required"
+                            [maxLength]="inputs.TELEFONO.len" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.CELULAR.title" [wlabel]="wLabel2()" [(value)]="sender().fax"
+                            [allDisabled]="manageDisabled()" [isRequired]="inputs.CELULAR.required"
+                            [maxLength]="inputs.CELULAR.len" />
+                    </div>
+                </div>
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.DNI.title" [wlabel]="wLabel1" [(value)]="sender().nrodni"
+                        type="number-integer" [allDisabled]="manageDisabled()" [isRequired]="inputs.DNI.required"
+                        [maxLength]="inputs.DNI.len" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-md-6 {{recursosStore.padding}}">
+                    <app-input [label]="inputs.SEXO.title" type="select" [wlabel]="wLabel1" [(value)]="sender().sexo"
+                        [lista]="recursosStore.sexoList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                        [allDisabled]="manageDisabled()" [isRequired]="inputs.SEXO.required"
+                        [firstItemDefault]="isRegister()" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-md-8">
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.VENDEDOR.title" type="select" [wlabel]="wLabel1"
+                            [(value)]="sender().codven" [lista]="recursosStore.lstVendedores()" [withTodos]="false"
+                            keyCodigo="codven" keyDescri="descven"
+                            [allDisabled]="(isUpdate() && propiedades.editaVendedor) ? true : manageDisabled()"
+                            [isRequired]="inputs.VENDEDOR.required" [firstItemDefault]="isRegister()" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.TITULO_LISTA.title" type="select" [wlabel]="wLabel1"
+                            [(value)]="sender().codtit" [lista]="recursosStore.lstTituloListas()" [withTodos]="false"
+                            keyCodigo="codtit" keyDescri="titulo" [allDisabled]="manageDisabled()"
+                            [isRequired]="inputs.TITULO_LISTA.required" [firstItemDefault]="isRegister()" />
+                    </div>
+
+                    <div class="{{recursosStore.padding}}">
+                        <app-input [label]="inputs.CONCEPTO_IMPOSITIVO.title" type="select" [wlabel]="wLabel1"
+                            [(value)]="sender().regret" [lista]="recursosStore.lstImpositivos()" [withTodos]="false"
+                            keyCodigo="codigo" keyDescri="descri" [allDisabled]="manageDisabled()"
+                            [isRequired]="inputs.CONCEPTO_IMPOSITIVO.required" [firstItemDefault]="isRegister()" />
+                    </div>
+                </div>
+
+                <div class="{{recursosStore.padding}}">
+                    <app-input [label]="inputs.OBSERVACION.title" type="text-area" [wlabel]="wLabel1"
+                        [(value)]="sender().observ" [alto]="6" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.OBSERVACION.required" [maxLength]="inputs.OBSERVACION.len"
+                        position_row="start" />
+                </div>
+            </div>
+        </ng-template>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,246 @@
+<div class="px-4 py-2">
+    <app-header [title]="generarTitle()" tamanio="8" [isModal]="true" [showFiltro]="false"
+        (cerrarModal)="emitirCerrar.emit()" />
+</div>
+
+<div class="modal-body pt-0 mt-0">
+    <div class="row">
+        @if(!isKanban){
+        <div class="col-12">
+            <div class="d-flex flex-column flex-sm-row justify-content-end">
+                <app-button texto="Artículos con stock" color="amarillo" icon="buscar"
+                    (accion)="openConsultaStockAlmacen()" class="my-1 my-sm-0" [class.pb-3]="isMaterial" />
+
+                @if(!isMaterial){
+                <app-button texto="Info artículo" color="gris" icon="buscar" class="my-1 my-sm-0"
+                    (accion)="openConsultaArticulo()" />
+                <app-button texto="Stock almacenes" color="azul" icon="buscar" (accion)="openDataStockAlmacen()"
+                    class="my-1 my-sm-0" />
+                }
+            </div>
+        </div>
+        }
+
+        @if(!isMaterial && !isKanban){
+        <div class="col-12 pb-3">
+            <app-input label="Código de barra" [isVertical]="true" />
+        </div>
+        }
+        <hr>
+
+        @if (showHerencia()) {
+        <div class="row">
+            <div class="col-md-4 col-lg-2 pe-md-0 pe-sm-0">
+                <app-input label="Ítem" [disabled]="true" [(value)]="sender.refnumite" [isVertical]="true" />
+            </div>
+            <div class="col-md-4 col-lg-2 px-lg-0 pe-md-0 pe-sm-0">
+                <app-input label="Número interno" [disabled]="true" [(value)]="sender.refnumint"
+                    [isVertical]="true" />
+            </div>
+        </div>
+        }
+
+        @if (viewInputs['tipinv']) {
+        <div class="col-md-6 pe-md-1">
+            <app-doble-input label="Tipo de inventario" [(disabled1)]="sender.disabledArt"
+                [(disabled2)]="sender.disabledArt" [isVertical]="true" [tipoInput2]="2" [withTodos]="false"
+                [lista]="inventarioList" [(value)]="sender.tipinv" keyCodigo="tipinv" keyDescri="dtipinv"
+                [validaLista]="true" />
+        </div>
+        }
+
+        @if (viewInputs['codalm'] && !isMaterial && !isKanban) {
+        <div class="col-md-6">
+            <app-doble-input label="Almacenes" [isVertical]="true" [tipoInput2]="2" [withTodos]="false"
+                [(invalidInput)]="erroresInput.almacen" [lista]="almacenesList()" [(value)]="sender.codalm"
+                keyCodigo="codalm" keyDescri="descri" [validaLista]="true" />
+        </div>
+        }
+
+        @if (viewInputs['codart']) {
+        <div class="col-md-12">
+            <app-doble-input-buscar label="Artículo" [(invalidInput)]="erroresInput.articulo"
+                [(valuecod)]="sender.codart" [(disabled)]="sender.disabledArt" [(valuedes)]="sender.desart"
+                [isVertical]="true" [withBuscar2]="true" type="articulo" (disabledChange)="limpiar($event)"
+                [auxiliarData]="sender" [withDetails]="true" (emitirAdicionalData)="manejarDataArticulo($event)" />
+        </div>
+        }
+
+        <div class="row">
+            @if (viewInputs['etiqueta'] && !isMaterial && !isKanban) {
+            <div class="col-lg-6 col-md-12 pe-lg-0 pe-0">
+                <app-doble-input-buscar [oneinput]="true" [(disabled)]="sender.disabledEtiqueta" type="etiqueta"
+                    label="Etiqueta" [isVertical]="true"
+                    [auxiliarData]="{tipinv:sender.tipinv,codart:sender.codart,codtit:sender.codtit,codalm:sender.codalm,detalle,keyDocumento}"
+                    [withBuscar2]="true" [withDetails]="true" (emitirAdicionalData)="manejarDataEtiqueta($event)"
+                    [(valuedes)]="sender.etiqueta" (disabledChange)="limpiarEtiqueta($event)" />
+            </div>
+            }
+
+            @if (viewInputs['chasis'] && !isMaterial && !isKanban) {
+            <div class="col-md-6 col-lg-3 px-lg-0 pe-0">
+                <app-input label="Chasis" [isVertical]="true" type="text" [(value)]="sender.chasis" />
+            </div>
+            }
+
+            @if (viewInputs['motor'] && !isMaterial && !isKanban) {
+            <div class="col-md-6 col-lg-3 px-lg-0 pe-0">
+                <app-input label="Motor" [isVertical]="true" type="text" [(value)]="sender.motor" />
+            </div>
+            }
+
+        </div>
+
+        @if ((factores.calidadColor || enableCalidadColorForce) && !isKanban) {
+        <div class="row">
+            <div class="col-md-6 col-lg-6 pe-lg-0 pe-0">
+                <app-doble-input label="Calidad" [isVertical]="true" [tipoInput2]="2" [withTodos]="false"
+                    [(disabled1)]="disabledCalidad" [(disabled2)]="disabledCalidad" [lista]="calidadList()"
+                    [(value)]="sender.codcalidad" keyCodigo="codigo" keyDescri="descri" [validaLista]="true" />
+            </div>
+
+            <div class="col-md-6 col-lg-6 px-lg-0 pe-0">
+                <app-doble-input label="Color" [isVertical]="true" [tipoInput2]="2" [withTodos]="false"
+                    [lista]="colorList()" [(disabled1)]="disabledColor" [(disabled2)]="disabledColor"
+                    [(value)]="sender.codcolor" keyCodigo="codigo" keyDescri="descri" [validaLista]="true" />
+            </div>
+        </div>
+        }
+
+        <div class="row">
+            @if (viewInputs['stock'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 pe-md-0 pe-sm-0">
+                <app-input label="Stock" [isVertical]="true" type="number-format-decimal" [disabled]="true"
+                    [(value)]="sender.stock" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['largo'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 px-md-0 pe-sm-0">
+                <app-input label="Largo" [isVertical]="true" [(value)]="sender.largo" [blur]="changeLargo"
+                    type="number-format-decimal" [(allDisabled)]="disabledLargoPrecio" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['piezas'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 px-md-0 pe-sm-0">
+                <app-input label="Piezas" [isVertical]="true" [(value)]="sender.piezas" [blur]="changePieza"
+                    type="number-format-decimal" [(allDisabled)]="disabledLargoPrecio" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['cantid'] && !isKanban) {
+            <div class="col-md-4 col-lg-2 px-lg-0 pe-md-0 pe-sm-0" [class.mlp-12]="isMaterial">
+                <app-input label="Cantidad" [isVertical]="true" [(invalidInput)]="erroresInput.cantidad"
+                    [(value)]="sender.canti" [formatNumber]="factores.pipeCantidad" type="number-format-decimal"
+                    [(allDisabled)]="disabledCantidad" position="end" />
+            </div>
+            }
+
+            @if(!isKanban){
+            <div class="col-md-8 col-lg-4 pe-md-0 pe-sm-0 px-lg-0">
+                <app-doble-input label="Unidad de medida" [isVertical]="true" [wlabel]="200" [tipoInput2]="2"
+                    [(value)]="sender.coduni" [withTodos]="false" [lista]="unidadesList" keyCodigo="coduni"
+                    keyDescri="desuni" [validaLista]="true" />
+            </div>
+            }
+        </div>
+
+        <div class="row">
+            @if (viewInputs['preuni'] && !isMaterial && !isKanban) {
+            @let precioLabel = 'Precio' + (sender.codmon ? ' (' + sender.codmon + ')' : '');
+            <div class="col-md-6 col-lg-4 pe-md-0 pe-sm-0">
+                <app-input label="{{precioLabel}}" [isVertical]="true" [(invalidInput)]="erroresInput.precio"
+                    type="number-format-decimal" [formatNumber]="factores.pipePrecio" [(allDisabled)]="disabledPrecio"
+                    [(value)]="sender.preven" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['pordes1'] && !isMaterial && !isKanban) {
+            <div class="col-md-6 col-lg-2 ps-md-0 pe-sm-0">
+                <app-input label="Descuento 1" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.descu1" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['pordes2'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 ps-lg-0 pe-md-0 pe-sm-0">
+                <app-input label="Descuento 2" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.descu2" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['pordes3'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 px-md-0 pe-sm-0">
+                <app-input label="Descuento 3" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.descu3" position="end" />
+            </div>
+            }
+
+            @if (viewInputs['pordes4'] && !isMaterial && !isKanban) {
+            <div class="col-md-4 col-lg-2 px-md-0 pe-sm-0">
+                <app-input label="Descuento 4" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.descu4" position="end" />
+            </div>
+            }
+        </div>
+
+        <div class="row">
+            @if (viewInputs['mondescue'] && !isMaterial && !isKanban) {
+            <div class="col-md-12 col-lg-4 pe-md-0 pe-sm-0">
+                <app-input label="Descuento fijo" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.mondescue" position="end" />
+            </div>
+            }
+            @if (viewInputs['mondescueitem'] && !isMaterial && !isKanban) {
+            <div class="col-md-12 col-lg-4 pe-md-0 pe-sm-0">
+                <app-input label="Descuento ítem" [isVertical]="true" type="number-format-decimal"
+                    [(value)]="sender.mondescueitem" position="end" />
+            </div>
+            }
+        </div>
+
+        @if(muestraCostoTipoCambio() && !isMaterial && !isKanban){
+        <div class="row">
+            @if (muestraIndividual('costo')) {
+            <div class="col-md-6 col-lg-4 pe-md-0">
+                <app-input label="Costo" [isVertical]="true" type="number-format-decimal" [(value)]="sender.costo"
+                    position="end" />
+            </div>
+            }
+
+            @if (muestraIndividual('tipcam')) {
+            <div class="col-md-4 col-lg-3 ps-md-0">
+                <app-input label="Tipo de cambio" [isVertical]="true" [wlabel]="200" type="number-format-decimal"
+                    formatNumber="1.3-3" [(value)]="sender.tipcamart" position="end" />
+            </div>
+            }
+        </div>
+        }
+
+        @if(!isMaterial && !isKanban){
+        <div class="col-md-12">
+            @if (validaGlosaExtendida()) {
+            <app-input label="Glosa extendida" [maxLength]="lenGlosa" type="text-area" [isVertical]="true" [alto]="6"
+                [(value)]="sender.glossext" />
+            }@else {
+            <app-input label="Glosa" type="text-area" [maxLength]="lenGlosa" [textoAyuda]="glosaAyuda"
+                [isVertical]="true" [alto]="6" [(value)]="sender.glosa" />
+            }
+        </div>
+        }
+    </div>
+</div>
+
+@if(!isMaterial && !isKanban){
+<div class="d-flex flex-column flex-sm-row px-3 pb-2">
+    <app-button icon="trazabilidad" texto="Cargar glosa" color="azul" (accion)="getGlosa()" />
+    <app-button icon="borrar" texto="Borrar glosa" color="gris" class="mt-1 mt-sm-0" (accion)="deleteGlosa()" />
+</div>
+}
+
+<div class="modal-footer">
+    <app-button icon="agregar" [texto]="dataEdit ? 'Actualizar' : 'Adicionar'" color="verde"
+        (accion)="emitirArticulo()" />
+    <app-button icon="cancelar" texto="Cancelar" color="amarillo" (accion)="emitirCerrar.emit()" />
+</div>

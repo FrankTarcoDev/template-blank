@@ -1,0 +1,82 @@
+<app-md-generico [title]="title()" [showAlerta]="true" (continuar)="heredateData()"
+    [acceptDisabled]="!acceptDisabled()">
+    <ng-template #body>
+        <fieldset [class.mb-3]="haveData()">
+            <legend>Filtrar por</legend>
+
+            <div class="row">
+                <app-doble-input-buscar [label]="typeLabel()" [(valuecod)]="sender.codcli" [(valuedes)]="sender.descli"
+                    [(disabled)]="sender.disabledCliente" [wlabel]="100" [type]="type()"
+                    [withCheckTodos]="sender.showTodosCliente" [withBuscar2]="true" [(allDisabled)]="sender.nocodcli" />
+            </div>
+
+            <div class="row pt-2">
+                @if(isDocOrigen()) {
+                <div class="col-lg-5 pb-2">
+                    <app-doble-input label="T. Documento" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender.tipdoc"
+                        [lista]="tiposDocumentosList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                        [validaLista]="true" />
+                </div>
+                }
+                <div class="w-100"></div>
+                <div class="col-lg-5 pb-2">
+                    <app-doble-input label="Sucursal" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender.codsuc"
+                        [lista]="sucursalList" keyCodigo="codsuc" keyDescri="sucursal" [validaLista]="true" />
+                </div>
+                <div class="col-lg-5 pb-2">
+                    <app-doble-input label="Moneda" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender.moneda"
+                        [lista]="monedasList" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon"
+                        [validaLista]="true" />
+                </div>
+
+                @if(!dontIncludePeriodoMes()) {
+                <div class="col-lg-5 pb-2 pb-lg-0">
+                    <app-input label="Periodo" type="number-integer" [wlabel]="wlabel" [(value)]="sender.periodo"
+                        [maxLength]="4" position="center" />
+                </div>
+                <div class="col-lg-5 pb-2 pb-lg-0">
+                    <app-input label="Mes" type="select" [wlabel]="wlabel" [(value)]="sender.mes" [lista]="mesesList"
+                        keyCodigo="codigo" keyDescri="descri" />
+                </div>
+                }
+
+                @if (updateAlmacenDestino() && (selectedItems().length > 0 || selectedRow())) {
+                <div class="col-lg-5 pt-0 pt-lg-2">
+                    <app-doble-input-buscar label="Alm. Destino" type="almacenDestino" [oneinput]="true"
+                        [wlabel]="wlabel" [(valuecod)]="codalmDestino" [withBuscar2]="true" />
+                </div>
+                }
+
+                @if (updateAlmacenDefecto()) {
+                <div class="col-lg-5 pt-0 pt-lg-2">
+                    <app-input label="Alm. Defecto" [wlabel]="wlabel" [(value)]="desalmDefecto" [disabled]="true" />
+                </div>
+                }
+
+
+                <div class="w-100 d-flex justify-content-end pt-3 pt-lg-0">
+                    <app-button color="azul" texto="Buscar" icon="buscar" (accion)="getData()" />
+                </div>
+
+                @if (showCheckCompras()) {
+                <div class="pt-2">
+                    <app-check-box [label]="labelCheckCompras" [(binding)]="sender.swcompr" />
+                </div>
+                }
+            </div>
+        </fieldset>
+
+        @if (haveData()) {
+        <div @fadeInOut>
+            <app-table-advance [columns]="header()" [rows]="dataList()" [rendered]="condicionesCeldas"
+                [altoContainer]="altoContainer()" [withCheckbox]="!isRadio()" (emitirRadio)="selectRow($event)"
+                [(selectItems)]="selectedItems">
+                <ng-template #customActions let-row>
+                    <i class="fas fa-plus fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Ver detalle documento" (click)="openDetalleDocumento(row)"></i>
+                </ng-template>
+            </app-table-advance>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

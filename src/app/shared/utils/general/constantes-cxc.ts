@@ -1,0 +1,24 @@
+export const SITUACIONES_PLANILLA = {
+  "EMITIDA": "A",
+  "CONTABILIZADA":"B",
+  "ANULADA":"J"
+}
+
+export const ESTADOS_PLANILLA = {
+  "EN_ESPERA": 'A',
+  "APROBADO":'S',
+  "DESAPROBADO":'N',
+  "CONTABILIZADO":'F',
+  "EN_SOLICITUD":'B'
+}
+
+export const ESTADOS_PLANILLA_PROVISION = {
+  "EN_ESPERA": 'A',
+  "APROBADO":'B',
+  "DESAPROBADO":'J'
+}
+
+export const CLASE_LIBRO_CXC = {
+    "COBRANZA": 16,
+    "DOCUMENTOS_VARIOS": 24
+}

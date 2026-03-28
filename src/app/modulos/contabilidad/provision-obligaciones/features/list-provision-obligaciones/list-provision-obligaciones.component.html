@@ -1,0 +1,37 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="buscar()" />
+    @if (facade_permiss.enabledOperations()) {
+    <app-button icon="marcar" texto="Nuevo Doc." atajo="n" outline="azul" class="mt-1 mt-sm-0" [autoFocus]="true" (accion)="goToNuevo()" />
+    }
+</div>
+
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [(withFiltro)]="withFiltro" [hasData]="haveData()" [showAlerta]="true" />
+        </div>
+
+        <div class="w-100">
+            <app-header-consulta-contabilidad [(sender)]="sender" [(libro)]="store_permiss.libro" [(periodo)]="store_permiss.periodo" [(mes)]="store_permiss.mes" 
+            [withFiltro]="withFiltro()" [lstLibros]="rxLibros.data()"
+            [blurPeriodo]="facade_permiss.reload"
+            [situacionesArray]="situaciones"
+            [indices]="indices"
+            [isLibroDefault]="false"
+            [config]="config" (changeLib)="this.dataList.set([])" />
+        </div>
+
+
+        @if (haveData()) {
+        <app-table-ultimate [rows]="dataList()" [columns]="tableHeader" [withFiltro]="true"
+            [altoContainer]="altoContainer()" titleTabla="Provision obligaciones" [withDetails]="true"
+            [rendered]="condicionesCeldas" (rowEvent)="rowEvent($event)" >
+            <ng-template #customActions let-row>
+                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+            </ng-template>
+        </app-table-ultimate>
+        }
+
+
+    </div>
+</div>

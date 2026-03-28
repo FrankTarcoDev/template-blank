@@ -1,0 +1,82 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="search()" [disabled]="!store.search().disabledCuenta" />
+
+    <app-dropdown-menu [options]="opcionesDropdown()"
+        [buttonProperties]="{color:'gris', icon:'imprimir', texto:'Imprimir'}" [disabled]="!store.search().disabledCuenta" />
+
+    <app-button icon="excel" texto="Exportar excel" color="verde" (accion)="exportConciliacion()" [disabled]="!store.search().disabledCuenta" />
+    <app-button icon="calcular" texto="Saldo inicial segun banco" color="azul" (accion)="facade.openModal()" [disabled]="!store.search().disabledCuenta" />
+</div>
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+        @let hd = store.search();
+        <div class="row px-4">
+            <div class="col-md-12 col-lg-8 {{padding}}">
+                <app-doble-input-buscar [wlabel]="wlabel" label="Cuenta" [(valuecod)]="hd.cuenta"
+                    [(valuedes)]="hd.descuenta" [(disabled)]="hd.disabledCuenta" (disabledChange)="facade.cleanTables()"  [withBuscar]="true"
+                    [withBuscar2]="true" [lista]="store.lstcuentas()" type="cuenta" />
+            </div>
+            <div class="w-100"></div>
+
+            <div class="col-md-12 col-lg-8 {{padding}}">
+                <app-doble-input-buscar [wlabel]="wlabel" label="Cliente" [(valuecod)]="hd.codcli"
+                    [(valuedes)]="hd.razonc" [allDisabled]="true" [withBuscar2]="true" type="cliente"
+                    [withCheckTodos]="true" />
+            </div>
+            <div class="w-100"></div>
+
+            <div class="col-md-12 col-lg-3 {{padding}}">
+                <app-input [wlabel]="wlabel" label="Periodo" [(value)]="hd.periodo" [maxLength]="4"
+                    type="number-integer" />
+            </div>
+            <div class="w-100"></div>
+
+            <div class="col-md-6 col-lg-3 {{padding}}">
+                <app-input [wlabel]="wlabel" label="Mes" [(value)]="hd.mes" type="select" [lista]="store.lstMeses"
+                    keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+            </div>
+        </div>
+
+        @if (hd.disabledCuenta) {
+
+        <div @fadeInOut >
+            <app-nav-tabs [(active)]="store.activeTab" [isDestroy]="true" class="pt-3" (activeChange)="search()">
+                <app-tab-item [id]="store.dataTab.movimientos.active" [title]="store.dataTab.movimientos.title">
+                    <ng-template>
+                        <app-tab-movimientos [(search)]="store.search" [dataList]="store.movements()"
+                            (reload)="search()" />
+                    </ng-template>
+                </app-tab-item>
+
+                <app-tab-item [id]="store.dataTab.operaciones.active" [title]="store.dataTab.operaciones.title">
+                    <ng-template>
+                        <app-tab-operaciones-bancarias [(search)]="store.search" [dataList]="store.operations()"
+                            (reload)="search()" />
+                    </ng-template>
+                </app-tab-item>
+
+                <app-tab-item [id]="store.dataTab.movimientos_no_registrados.active"
+                    [title]="store.dataTab.movimientos_no_registrados.title">
+                    <ng-template>
+                        <app-tab-movimientos-no-registrados [(search)]="store.search" [dataList]="store.no_movements()"
+                            (reload)="search()" />
+                    </ng-template>
+                </app-tab-item>
+
+                <app-tab-item [id]="store.dataTab.operaciones_no_conciliadas.active"
+                    [title]="store.dataTab.operaciones_no_conciliadas.title">
+                    <ng-template>
+                        <app-tab-operaciones-no-conciliadas [(search)]="store.search" [dataList]="store.no_operations()" 
+                        (reload)="search()" />
+                    </ng-template>
+                </app-tab-item>
+            </app-nav-tabs>
+        </div>
+
+        }
+
+    </div>
+</div>

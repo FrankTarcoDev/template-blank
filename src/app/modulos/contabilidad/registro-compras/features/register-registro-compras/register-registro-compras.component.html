@@ -1,0 +1,463 @@
+<ng-template #heredar>
+    <app-button @fadeInOut icon="trazabilidad" texto="Vincular orden de compra" color="azul"
+        (accion)="facade.openVincularOrdenCompra()" />
+    <app-button @fadeInOut icon="trazabilidad" texto="Vincular guias internas" color="azul"
+        (accion)="facade.openVincularGuia()" />
+    <app-button @fadeInOut icon="trazabilidad" texto="Vincular guias internas por servicios" color="azul"
+        (accion)="facade.openVincularGuiaServicios()" />
+</ng-template>
+
+
+
+@if (!readonly()) {
+<div class="row bg-login" style="position: sticky; top: 0; z-index: 1000;">
+    <div class="d-flex flex-column flex-sm-row flex-wrap gap-sm-1 py-2 ">
+        <app-button icon="atras" color="negro" texto="Atras" (accion)="back()" atajo="b" />
+        <app-button icon="guardar" texto="Guardar" color="azul" (accion)="save()" atajo="s" />
+        @if(store.showHereda()){
+        <app-button @fadeInOut icon="trazabilidad" texto="Heredar orden de compra" color="azul"
+            (accion)="openCompra()" />
+        }
+
+        @if (store.update() || readonly()) {
+        <ng-container [ngTemplateOutlet]="heredar"></ng-container>
+        }
+
+        @if (!store.update()) {
+        <app-dropdown-menu [options]="opcionesGuiaInterna()"
+            [buttonProperties]="{color:'azul', icon:'trazabilidad', texto:'Heredar guia interna'}" />
+
+        <button class="btn-ai-elegant" (click)="inputFile.triggerFileInput()">
+            <span class="icon">
+                <i class="fa-solid fa-wand-sparkles"></i>
+            </span>
+            <span class="text">Completar con IA</span>
+        </button>
+        <div class="d-none">
+            <app-button #inputFile [uploadButton]="true" (fileSelected)="loadFile($event)" />
+        </div>
+        }
+    </div>
+</div>
+}@else {
+
+<div class="px-3 pb-2">
+    <ng-container [ngTemplateOutlet]="heredar"></ng-container>
+</div>
+
+}
+
+@let recursos = facade.recursosStore;
+
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-3 px-3" [class.py-3]="!readonly()">
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="tabs['general'].active" [title]="tabs['general'].title">
+
+                <ng-template>
+
+                    <app-console-file [currentFile]="store.file()" />
+
+                    <fieldset class="px-3">
+                        <legend class="fs-7">{{title}}</legend>
+                        <app-ui-info-reg-compras [wlabel]="wlabel" [asiento]="store.sender().asiento"
+                            [situac]="store.sender().situac" [periodo]="store.sender().periodo"
+                            [mes]="store.sender().mes" [showButton]="readonly() ? false : store.showUpdateMes()"
+                            (outButton)="confirmUpdateMes()" />
+
+                        <div class="row pt-2 {{padding}}">
+                            <div class="col-md-12 col-lg-6">
+                                <app-input label="Libro" [wlabel]="wlabel" [(value)]="store.sender().libro"
+                                    type="select" [lista]="recursos.lstLibros()" keyCodigo="codlib" keyDescri="descri"
+                                    [withTodos]="false" [joinInfo]="true" [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                        <div class="row {{padding}}">
+                            <div class="col-md-12 col-lg-6">
+                                <app-input label="N° de documento" [wlabel]="wlabel" [value]="store.numint()"
+                                    [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+
+                    <div class="px-3 mt-3">
+
+                        <div class="row {{padding}}">
+                            <div class="col-md-12 col-lg-3 pe-lg-0">
+                                <app-input label="Sucursal" [wlabel]="wlabel" [(value)]="store.sender().codsuc"
+                                    type="select" [lista]="recursos.lstSucursales()" keyCodigo="codsuc"
+                                    keyDescri="sucursal" [withTodos]="false" [firstItemDefault]="usecase() == 1"
+                                    [allDisabled]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row ">
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel"
+                                    [(valuecod)]="store.sender().codpro" [(valuedes)]="store.sender().razon"
+                                    [(disabled)]="store.sender().disabledProveedor" [withDetails]="true"
+                                    [allDisabled]="readonly()" (emitirAdicionalData)="loadCliente($event)"
+                                    type="proveedor" [withBuscar2]="true" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-input label="Razon social" [wlabel]="wlabel" [(value)]="store.sender().razon"
+                                    [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                        <div class="row {{padding}}">
+                            <div class="col-md-12 col-lg-6">
+                                <app-doble-input label="Tipo identidad" [wlabel]="wlabel"
+                                    [(value)]="store.sender().tident" [tipoInput2]="2"
+                                    [lista]="recursos.lstIdentidades()" keyCodigo="tident" keyDescri="descri"
+                                    [withTodos]="false" [disabled1]="true" [disabled2]="true" />
+                            </div>
+                        </div>
+
+                        <div class="row {{padding}}">
+                            <div class="col-md-12 col-lg-3 pe-lg-0">
+                                <app-input label="Identidad" [wlabel]="wlabel" [(value)]="store.sender().dident"
+                                    [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-5 {{padding}} pe-lg-0">
+                                <app-doble-input label="Comprobante" [wlabel]="wlabel" [(value)]="store.sender().tdocum"
+                                    [tipoInput2]="2" [lista]="recursos.lstDocumentos()" keyCodigo="codigo"
+                                    keyDescri="descri" [blur1]="blurChangeDocumento" [disabled1]="readonly()"
+                                    [disabled2]="readonly()" (changeInput)="blurChangeDocumento()" [joinInfo]="true"
+                                    [withTodos]="false" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-5 {{padding}} px-lg-0">
+                                <app-doble-input-buscar label="Cuenta" [wlabel]="wlabel2()"
+                                    [(valuecod)]="store.sender().cuenta" [(valuedes)]="store.sender().descuenta"
+                                    [(disabled)]="store.sender().disabledCuenta" type="cuenta" [withBuscar2]="true"
+                                    [allDisabled]="readonly()" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-2 {{padding}} ps-lg-0">
+                                <app-input label="DH" [wlabel]="wlabel2()" [(value)]="store.sender().dh" type="select"
+                                    [lista]="recursos.lstDH" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                                    [withTodos]="false" [allDisabled]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-3 {{padding}} pe-lg-0">
+                                <app-input label="Serie" [wlabel]="wlabel" [(value)]="store.sender().nserie"
+                                    [blur]="blurSerie" [allDisabled]="readonly()" />
+                            </div>
+                            <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                                <app-input label="Numero" [withBuscar]="true" [classButton]="store.valida()?.class"
+                                    [iconButton]="store.valida()?.icon" (accion)="validaExiste(true)"
+                                    [wlabel]="wlabel2()" type="number-integer" [(value)]="store.sender().numero"
+                                    [blur]="blurNumero" [allDisabled]="readonly()" [maxLength]="20" () />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-3 {{padding}} pe-lg-0">
+                                <app-input label="Fecha emisión" [wlabel]="wlabel" [(value)]="store.sender().femisi"
+                                    type="date" [blur]="blurFechaEmision" [allDisabled]="readonly()" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                                <app-input label="T.Cambio" [wlabel]="wlabel2()"
+                                    [value]="store.sender().tipcam | number:'1.3-3'" position="end"
+                                    [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-3 {{padding}} pe-lg-0">
+                                <app-input label="Dias vencimiento" [wlabel]="wlabel" [(value)]="store.sender().dias"
+                                    position="end" type="number-integer" [blur]="blurDias" [allDisabled]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-3 {{padding}} pe-lg-0">
+                                <app-input label="Vencimiento" [wlabel]="wlabel" [(value)]="store.sender().fvenci"
+                                    type="date" [blur]="blurFechaVenci" [allDisabled]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-6 {{padding}}">
+                                <app-doble-input label="Moneda" [wlabel]="wlabel" [(value)]="store.sender().moneda"
+                                    [tipoInput2]="2" [lista]="recursos.lstMonedas()" keyCodigo="codmon"
+                                    keyDescri="desmon" [withTodos]="false" [blur1]="changeMoneda"
+                                    (changeInput)="changeMoneda()" [disabled1]="readonly()" [disabled2]="readonly()" />
+                            </div>
+                        </div>
+
+                        @let isRetencion = facade.documentoStore.enabledRetencion();
+                        <div class="row">
+                            <div class="col-md-12 col-lg-6 {{padding}}">
+                                <app-doble-input [label]="isRetencion ? 'Retención' :'I.G.V.'" [wlabel]="wlabel"
+                                    [(value)]="store.sender().factor" [tipoInput2]="2"
+                                    [lista]="facade.documentoStore.lstIgv()" keyCodigo="codfac" keyDescri="nomfac"
+                                    (changeInput)="facade.addImporte()" [blur1]="blurIgv" [withTodos]="false"
+                                    [disabled1]="readonly()" [disabled2]="readonly()" />
+                            </div>
+                        </div>
+
+                        @if (!isRetencion) {
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-10 {{padding}}">
+                                <app-doble-input label="Bien y servicio" [wlabel]="wlabel"
+                                    [(value)]="store.sender().bienser" [tipoInput2]="2" [lista]="recursos.lstBys()"
+                                    keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false" [disabled1]="readonly()"
+                                    [disabled2]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 col-lg-10 {{padding}}">
+                                <app-doble-input label="Motivo" [wlabel]="wlabel" [(value)]="store.sender().motivo"
+                                    [tipoInput2]="2" [lista]="recursos.lstMotivos()" keyCodigo="codigo"
+                                    keyDescri="descri" [withTodos]="false" [disabled1]="readonly()"
+                                    [disabled2]="readonly()" />
+                            </div>
+                        </div>
+
+                        }
+
+
+                        <div class="row">
+
+                            <div class="col-md-12 col-lg-8">
+                                <div class="d-flex">
+                                    <div [style.min-width.px]="wlabel"></div>
+                                    <div class="flex-grow-1 w-100"> </div>
+                                    <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Cambio
+                                            M.N</span></div>
+                                    <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Cambio
+                                            M.E</span></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input [label]="isRetencion ? '' : 'Regimen'" [wlabel]="wlabel"
+                                    [firstItemDefault]="true" [joinInfo]="true" [(value)]="store.sender().swafeccion"
+                                    [value2]="store.sender().tipcam01 | number:'1.5-5'"
+                                    [value3]="store.sender().tipcam02 | number:'1.5-5'" type="select"
+                                    [disabled1]="readonly()" [disabled2]="true" [disabled3]="true"
+                                    [lista]="recursos.lstRegimen" keyCodigo="codigo" keyDescri="descri"
+                                    [withTodos]="false" formatNumber="1.5-5" position="end" [show]="!isRetencion" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input [label]="facade.documentoStore.labelImporte()" [wlabel]="wlabel"
+                                    [(value)]="store.sender().importe" [(value2)]="store.sender().importe01"
+                                    [(value3)]="store.sender().importe02" [blur1]="facade.addImporte"
+                                    [disabled1]="readonly()" [disabled2]="true" [disabled3]="true" position="end" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input [label]="isRetencion ? 'Retención' :'I.G.V.'" [wlabel]="wlabel"
+                                    [(value)]="store.sender().igv" [(value2)]="store.sender().igv01"
+                                    [(value3)]="store.sender().igv02" [blur1]="facade.addIgv" [disabled1]="readonly()"
+                                    [disabled2]="true" [disabled3]="true" position="end" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input [label]="isRetencion ? 'Total a pagar' : 'Base imponible'"
+                                    [wlabel]="wlabel" [(value)]="store.sender().base" [(value2)]="store.sender().base01"
+                                    [(value3)]="store.sender().base02" [blur1]="facade.addBase" [disabled1]="readonly()"
+                                    [disabled2]="true" [disabled3]="true" position="end" />
+                            </div>
+
+                            @if (!isRetencion) {
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input label="No gravado" [wlabel]="wlabel"
+                                    [(value)]="store.sender().nogravado" [(value2)]="store.sender().nogravado01"
+                                    [(value3)]="store.sender().nogravado02" [blur1]="facade.addNoGravado"
+                                    [disabled1]="readonly()" [disabled2]="true" [disabled3]="true" position="end" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input label="I.S.C." [wlabel]="wlabel" [(value)]="store.sender().isc"
+                                    [(value2)]="store.sender().isc01" [(value3)]="store.sender().isc02"
+                                    [blur1]="facade.addIsc" [disabled1]="readonly()" [disabled2]="true"
+                                    [disabled3]="true" position="end" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input label="Otros tributos" [wlabel]="wlabel"
+                                    [(value)]="store.sender().otrtri" [(value2)]="store.sender().otrtri01"
+                                    [(value3)]="store.sender().otrtri02" [blur1]="facade.addOtrosTributos"
+                                    [disabled1]="readonly()" [disabled2]="true" [disabled3]="true" position="end" />
+                            </div>
+
+                            <div class="col-md-12 col-lg-8 {{padding}}">
+                                <app-triple-input label="ICBPER" [wlabel]="wlabel" [(value)]="store.sender().icbper"
+                                    [(value2)]="store.sender().icbper01" [(value3)]="store.sender().icbper02"
+                                    [blur1]="facade.addIcbper" [disabled1]="readonly()" [disabled2]="true"
+                                    [disabled3]="true" position="end" />
+                            </div>
+
+                            }
+
+                        </div>
+
+
+                        <div class="mt-2">
+                            @if (showDetraccion() && !isRetencion) {
+                            <app-button @fadeInOut [sunatButton]="true" color="azul" texto="Detracción"
+                                (accion)="facade.openDetraccion()" />
+                            }
+                            @if (store.sender()?.tdocum == tdocumes.FACTURA && store.sender()?.tident ==
+                            identidades.RUC) {
+                            <app-button color="azul" [sunatButton]="true" texto="Validar SUNAT"
+                                (accion)="validaExisteSire()" />
+                            }
+                        </div>
+
+                        <div class="row my-4">
+                            <div class="col-md-12 {{padding}}">
+                                <app-input label="Concepto" [wlabel]="wlabel" [(value)]="store.sender().concep"
+                                    [allDisabled]="readonly()" />
+                            </div>
+
+                            @let contabilidad = facade.contabilidadStore.sender();
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Cuenta gasto" [wlabel]="wlabel"
+                                    [(valuecod)]="contabilidad.cuenta" [(valuedes)]="contabilidad.descuenta"
+                                    [(disabled)]="contabilidad.disabledCuenta" [lista]="recursos.lstCuentasGasto()"
+                                    type="cuenta" [withDetails]="true" (emitirAdicionalData)="facade.onCuenta($event)"
+                                    (disabledChange)="facade.disabledCuenta($event)" [withBuscar]="true"
+                                    [withBuscar2]="true" [allDisabled]="readonly()" [(trigger)]="store.cuentaTrigger" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Centro costo" [wlabel]="wlabel"
+                                    [(valuecod)]="contabilidad.ccosto" [(valuedes)]="contabilidad.desccosto"
+                                    [(disabled)]="contabilidad.disabledCCosto" [lista]="recursos.lstCentroCosto()"
+                                    type="centro-costo" [withDetails]="true"
+                                    (emitirAdicionalData)="facade.onCentroCosto($event)"
+                                    (disabledChange)="facade.disabledCcosto($event)"
+                                    [allDisabled]="readonly() ? true : !facade.contabilidadStore.enableCcosto()"
+                                    [withBuscar]="true" [withBuscar2]="true" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Sub centro costo" [wlabel]="wlabel"
+                                    [(valuecod)]="contabilidad.subcco" [(valuedes)]="contabilidad.dessubcco"
+                                    [(disabled)]="contabilidad.disabledSubcco" type="subccosto"
+                                    [allDisabled]="readonly() ? true : !facade.contabilidadStore.enableSubccosto()"
+                                    [withBuscar]="true" [withBuscar2]="true" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel"
+                                    [(valuecod)]="contabilidad.proyec" [(valuedes)]="contabilidad.desproyec"
+                                    [(disabled)]="contabilidad.disabledProyec" [lista]="recursos.lstProyectos()"
+                                    type="proyecto"
+                                    [allDisabled]="readonly() ? true : !facade.contabilidadStore.enableProyecto()"
+                                    [withBuscar]="true" [withBuscar2]="true" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Vehiculo" [wlabel]="wlabel"
+                                    [(valuecod)]="store.sender().codveh" [(valuedes)]="store.sender().desveh"
+                                    [(disabled)]="store.sender().disabledVeh" type="vehiculo"
+                                    [lista]="recursos.lstVehiculos()" [withBuscar]="true" [withBuscar2]="true"
+                                    [allDisabled]="readonly()" />
+                            </div>
+
+                            <div class="col-md-12 {{padding}}">
+                                <app-doble-input-buscar label="Cta. Alternativa" [wlabel]="wlabel"
+                                    [(valuecod)]="contabilidad.ctaalternativa" [(valuedes)]="contabilidad.desctaalt"
+                                    [lista]="facade.contabilidadStore.lstCuentasAlternativas()"
+                                    [(disabled)]="contabilidad.disabledCtaAlt" type="cta-alternativa"
+                                    [withBuscar]="true"
+                                    [allDisabled]="readonly() ? true : facade.contabilidadStore.enableCuentaAlternativa()"
+                                    [withBuscar2]="true" />
+                            </div>
+                        </div>
+                    </div>
+
+                    @let referencia = facade.referenciaContableStore;
+
+                    <app-ui-referencia-contable [padding]="padding" [wlabel]="wlabel" [(sender)]="referencia.sender"
+                        [readonly]="readonly()" [onClienteRef]="facadeRefContable.onClienteRef"
+                        [disabledClienteRef]="facadeRefContable.disabledClienteRef"
+                        [changeSedeClienteRef]="facadeRefContable.changeSedeClienteRef"
+                        [direcciones]="referencia.direcciones()" />
+                </ng-template>
+
+            </app-tab-item>
+
+            @if (facade.documentoStore.enabledDocori()) {
+            <app-tab-item [id]="tabs['origen'].active" [title]="tabs['origen'].title">
+                <ng-template>
+                    @let docori = facade.documentoOrigenStore.data();
+                    @if (!readonly()) {
+                    <div class="pb-2">
+                        <app-button texto="Buscar documento" color="azul" icon="buscar" />
+                    </div>
+                    }
+
+                    <fieldset>
+                        <legend class="fs-7">Datos del documento</legend>
+                        <div class="row {{padding}}">
+                            <div class="col-md-8 ">
+                                <app-doble-input label="Tipo" [wlabel]="wlabel" [(value)]="docori.tdocum"
+                                    [tipoInput2]="2" [lista]="recursos.lstDocumentos()" keyCodigo="codigo"
+                                    keyDescri="descri" [joinInfo]="true" [withTodos]="false" [isRequired]="true"
+                                    [disabled1]="readonly()" [disabled2]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 {{padding}}">
+                                <app-input label="Serie" [wlabel]="wlabel" [(value)]="docori.serie" [isRequired]="true"
+                                    [allDisabled]="readonly()" />
+                            </div>
+
+                            <div class="col-md-4 {{padding}}">
+                                <app-input label="Numero" [wlabel]="wlabel" [(value)]="docori.numero"
+                                    type="number-integer" [isRequired]="true" [allDisabled]="readonly()" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 {{padding}}">
+                                <app-input label="F.Emisión" [wlabel]="wlabel" [(value)]="docori.femisi" type="date"
+                                    [blur]="blurFechaEmisionOri" [isRequired]="true" [allDisabled]="readonly()" />
+                            </div>
+
+                            <div class="col-md-4 {{padding}}">
+                                <app-input label="T.Cambio" [wlabel]="wlabel" [value]="docori.tipcam | number: '1.3-3' "
+                                    [isRequired]="true" position="end" [allDisabled]="true" />
+                            </div>
+                        </div>
+
+                    </fieldset>
+                </ng-template>
+            </app-tab-item>
+            }
+
+            <app-tab-item [id]="tabs['detalle'].active" [title]="tabs['detalle'].title">
+
+                <ng-template>
+
+                    <app-tab-detalle-registro-compras [detalle]="store.detalle()" [readonly]="readonly()" />
+
+                </ng-template>
+
+            </app-tab-item>
+        </app-nav-tabs>
+    </div>
+
+</div>

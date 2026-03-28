@@ -1,0 +1,99 @@
+@let templates = {
+'interlocutor': inputinterlocutor,
+'tdocumento': inputdocumento,
+'mediopago': inputmediopago,
+'fvencimiento': inputvencimiento,
+'moneda': inputmoneda,
+'nacionalidad': inputnacionalidad,
+'periodo': inputperiodo,
+'mes': inputmes,
+'serie': inputserie,
+'numero': inputnumero
+};
+
+<div class="row py-2 px-1">
+    <div class="pe-md-0 me-md-0 pb-1">
+        <div class="row gap-1">
+            @for (item of (configuraciones() ?? []); track $index) {
+            <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+            }
+        </div>
+    </div>
+</div>
+
+<ng-template #inputinterlocutor>
+    <div class="row pe-0 {{padding}}">
+        <div [ngClass]="key() === 'cxp' ? 'col-md-11 pe-0' : 'col-md-12'">
+            <app-doble-input-buscar [label]="tituloInterlocutor()" [wlabel]="wlabel" [(valuecod)]="sender().codigo"
+                [(valuedes)]="sender().razon" [isRequired]="key() !== 'pago'" [type]="typeInterlocutor()"
+                [withBuscar2]="true" [(disabled)]="disabledCliente" [withCheckTodos]="key() === 'pago'"
+                [allDisabled]="key() === 'pago'" />
+        </div>
+
+        @if(key() === 'cxp') {
+        <div class="pe-0 w-24">
+            <button class="btn btn-dark boton-buscar fs-7" (click)="cambiar()">
+                <i class="fa fa-random"></i>
+            </button>
+
+        </div>
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputdocumento>
+    <div class="col-md-12 {{padding}}">
+        <app-autocomplete-v2 label="T. Documento" [wlabel]="wlabel" [(value)]="sender().tdocum" type="doble"
+            [withCheckTodos]="config().showTodos" [lista]="lstDocumentos()" keyCodigo="codigo" keyDescri="descri"
+            [joinInfo]="true" [allDisabled]="true" />
+    </div>
+</ng-template>
+
+<ng-template #inputmediopago>
+    <div class="col-md-12 {{padding}}">
+        <app-doble-input label="Medio de pago" [wlabel]="wlabel" [(value)]="sender().tippago" [tipoInput2]="2"
+            [lista]="lstMPagos()" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" [firstItemDefault]="true" />
+    </div>
+</ng-template>
+
+<ng-template #inputvencimiento>
+    <div class="row col-md-12 {{padding}}">
+        <app-input label="Fecha de vencimiento" type="date" [wlabel]="wlabel" [(value)]="sender().fvenci" />
+    </div>
+</ng-template>
+
+<ng-template #inputmoneda>
+    <div class="row col-md-12 {{padding}}">
+        <app-input label="Moneda" type="select" [wlabel]="wlabel" [(value)]="sender().moneda" [lista]="monedaList"
+            [withTodos]="false" keyCodigo="codmon" keyDescri="desmon" />
+    </div>
+</ng-template>
+
+<ng-template #inputnacionalidad>
+    <div class="row col-md-12 {{padding}}">
+        <app-list-option type="radio" position="row" [(value)]="sender().nacionalidad" [lista]="indices"
+            keyCodigo="codigo" keyDescri="descri" />
+    </div>
+</ng-template>
+
+<ng-template #inputperiodo>
+    <app-input label="Periodo" type="select" [wlabel]="wlabel" [(value)]="sender().periodo" [lista]="periodoList()"
+        [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+</ng-template>
+
+<ng-template #inputmes>
+    <app-input label="Mes" type="select" [wlabel]="wlabel" [(value)]="sender().mes" [lista]="mesesList"
+        [withTodos]="true" keyCodigo="codigo" keyDescri="descri" />
+</ng-template>
+
+<ng-template #inputserie>
+    <div class="col-md-12 {{padding}} {{config().serieClass}} pe-lg-0">
+        <app-input label="Serie" [wlabel]="wlabel" [(value)]="sender().serie"/>
+    </div>
+</ng-template>
+
+<ng-template #inputnumero>
+    <div class="col-md-12 {{padding}} {{config().numeroClass}} ps-lg-0">
+        <app-input label="Numero" [wlabel]="70" [(value)]="sender().numero" />
+    </div>
+</ng-template>

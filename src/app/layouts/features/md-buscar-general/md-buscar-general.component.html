@@ -1,0 +1,45 @@
+<app-md-generico title="Búsqueda general" type="5">
+    <ng-template #body>
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['numint'].active" [title]="dataTab['numint'].title">
+                <ng-template>
+                    <div class="pt-2">
+                        <app-input label="Número interno" type="number-integer" [wlabel]="wlabel" [(value)]="numint"
+                            [isRequired]="true" [maxLength]="6" [enter]="openDetalleDocumento" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            <app-tab-item [id]="dataTab['serienumero'].active" [title]="dataTab['serienumero'].title">
+                <ng-template>
+                    <div class="pt-2">
+                        <app-input label="Serie" [wlabel]="wlabel" [(value)]="serie" [isRequired]="true"
+                            [maxLength]="6" />
+                    </div>
+                    <div class="pt-2">
+                        <app-input label="Número" [wlabel]="wlabel" [(value)]="numero" [isRequired]="true"
+                            [maxLength]="10" [enter]="openDetalleDocumento" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+        </app-nav-tabs>
+
+        <div class="row justify-content-center pt-3">
+            <div class="col-auto">
+                <app-button icon="buscar" texto="Buscar documento" color="azul" (accion)="openDetalleDocumento()"
+                    [disabled]="disabledBuscar()" />
+            </div>
+        </div>
+
+        <div class="row justify-content-center pt-2">
+            <div class="col-auto">
+                <span class="text-muted small fs-6">
+                    Presiona
+                    <kbd class="px-1 py-0 rounded border border-secondary">
+                        Enter
+                    </kbd>
+                    para buscar rápidamente
+                </span>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

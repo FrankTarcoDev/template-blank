@@ -1,0 +1,1 @@
+export const TIPOS_CLASE_DETALLE = ["swcodigo", "vchar", "vdate", "ventero", "vreal", "vstrg", "vtime"]

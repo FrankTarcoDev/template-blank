@@ -1,0 +1,68 @@
+<app-md-generico [title]="title" (continuar)="enviarData()">
+    <ng-template #body>
+        <fieldset class="border px-3 pb-3 rounded">
+            <legend class="float-none w-auto px-2 fs-6 fw-bold">Filtrar por</legend>
+            <div class="row">
+                <div class="col-md-12 col-lg-6 mb-1">
+                    <app-doble-input label="Tipo de inventario" [wlabel]="100" [isVertical]="true" [tipoInput2]="2"
+                        [(value)]="sender.tipinv" [lista]="inventarioList" keyCodigo="tipinv" keyDescri="dtipinv"
+                        [withTodos]="false" />
+                </div>
+
+                <div class="col-md-12 col-lg-6 mb-1">
+                    <app-doble-input label="Almacenes" [wlabel]="100" [isVertical]="true" [tipoInput2]="2"
+                        [(value)]="sender.codalm" [lista]="almacenesList()" keyCodigo="codalm" keyDescri="descri"
+                        [withTodos]="false" />
+                </div>
+            </div>
+
+            <div class="row align-items-end">
+                <div class="col-md-8 col-lg-8">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <app-doble-input-buscar type="articulo" label="Artículo" [(valuecod)]="sender.codart"
+                                [isVertical]="true" [withBuscar2]="true" [auxiliarData]="sender" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <app-input label="Dioptria" [isVertical]="true" [(value)]="sender.ancho" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <app-input label="Lote" [isVertical]="true" [(value)]="sender.lote" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <app-input label="Serie" [isVertical]="true" [(value)]="sender.nrocarrete" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4">
+                    @for (item of tipoStock; track $index) {
+                    <app-radio label="{{item.label}}" id="{{item.id}}" name="groupStock" [(binding)]="sender.tipStock"
+                        [value]="item.value" />
+                    }
+                </div>
+            </div>
+
+            <div class="mt-2">
+                <app-button texto="Buscar" color="azul" icon="buscar" (accion)="getData()" />
+            </div>
+        </fieldset>
+
+        <div class="col-lg-2 col-md-8 col-12">
+            <app-input label="Precio" [isVertical]="true" type="number-format-decimal" position="end"
+                [(value)]="sender.preuni" />
+        </div>
+
+
+        @if (size() > 0) {
+        <span @fadeInOut class="fs-6">Seleccionados <b>({{size()}} registros)</b></span>
+        }
+
+        <div class="row py-2">
+            <app-table-advance [columns]="tableHeader" [altoContainer]="580" [rows]="lista()" colorHeader="light"
+                [withCheckbox]="true" [(selectItems)]="selectedItems" />
+        </div>
+    </ng-template>
+</app-md-generico>

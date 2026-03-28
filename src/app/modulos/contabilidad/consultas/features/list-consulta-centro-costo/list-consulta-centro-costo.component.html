@@ -1,0 +1,98 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="search()" />
+</div>
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 {{padding}} ">
+                <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" type="number-integer"
+                    [maxLength]="4" />
+            </div>
+
+            <div class="col-lg-5 {{padding}} ">
+                <app-doble-input label="Centro de costo" [wlabel]="wlabel" [(value)]="ccosto" [(value2)]="desccosto"
+                    [tipoInput2]="2" [lista]="lstCcosto()" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                    [withTodos]="false" [firstItemDefault]="true" [withAdicionalInfo]="true" (changeInput)="change()" />
+            </div>
+        </div>
+
+        @if (haveSelected()) {
+        <div @fadeInOut>
+            <div class="border-bottom pt-2 mb-3"></div>
+            <div class="alert alert-secondary" role="alert">
+                <span class="fw-bold fs-7">{{selected().tipgas}} - {{selected().descri}} / {{selectedCuenta()?.cuenta}} / {{selectedAsiento()?.libro}} </span>
+            </div>
+        </div>
+        }
+
+        @if (haveData()) {
+
+        <div class="border-bottom pt-2 mb-3"></div>
+
+        <app-nav-tabs @fadeInOut [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab.general.active" [title]="dataTab.general.title">
+                <ng-template>
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="dataList()" [columns]="header" [activeMobileMode]="false"
+                            [withTotal]="true" (rowEvent)="rowEvent($event)" [altoContainer]="350" />
+                    </div>
+
+                </ng-template>
+            </app-tab-item>
+
+            @if (haveSelected()) {
+            <app-tab-item @fadeInOut [id]="dataTab.venta.active" [title]="dataTab.venta.title">
+                <ng-template>
+
+                    @if (haveDetalle()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstDetalle()" [columns]="headerDet()" [activeMobileMode]="false"
+                            [withTotal]="true" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (haveSelectedCuenta()) {
+            <app-tab-item @fadeInOut [id]="dataTab.cuenta.active" [title]="dataTab.cuenta.title">
+                <ng-template>
+                    @if (haveCuentaDetalle()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstCuentaDetalle()" [columns]="headerCuentaDetalle" [activeMobileMode]="false"
+                            (rowEvent)="rowEventCuenta($event)"
+                            [withTotal]="true" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (haveSelectedAsiento()) {
+            <app-tab-item @fadeInOut [id]="dataTab.asiento.active" [title]="dataTab.asiento.title">
+                <ng-template>
+                    @if (haveAsientoDetalle()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstAsientoDetalle()" [columns]="headerAsientoDetalle" [activeMobileMode]="false"
+                            [withTotal]="true" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+        </app-nav-tabs>
+        }
+
+    </div>
+</div>
+
+<ng-template #link let-row let-column="column">
+    <div class="text-end">
+        <button class="btn-sm bg-none border-0 btn-link fw-6 fs-7" (click)="openDetalle(row, column.fieldname)">{{row[column.fieldname] | number: '1.2-2'}}</button>
+    </div>
+</ng-template>

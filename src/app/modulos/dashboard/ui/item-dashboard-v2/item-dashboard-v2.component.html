@@ -1,0 +1,119 @@
+<div class="iv2-card mb-2" [ngClass]="colorClass() ? colorClass() : 'bg-danger'">
+
+  <!-- ── HEADER ── -->
+  <div class="iv2-header">
+
+    <div class="iv2-icon-dot"></div>
+
+    <div class="iv2-title-wrap">
+      <h5 class="iv2-title" [ngClass]="textClass()">{{ titulo() }}</h5>
+
+      @if (!isLoading() && totalItems() > 0) {
+        <span class="iv2-total-badge">{{ totalItems() }}</span>
+      }
+    </div>
+
+    @if (isDesplegable()) {
+      <button class="iv2-toggle-btn" [ngClass]="textClass()" (click)="toggleMostrar()"
+              [attr.aria-expanded]="showContent()">
+        <svg class="iv2-chevron" [class.iv2-chevron--open]="showContent()"
+             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    }
+  </div>
+
+  <!-- ── CONTENIDO (expandible) ── -->
+  <div class="iv2-content" [class.iv2-content--expanded]="showContent() || !isDesplegable()">
+    <div class="iv2-inner">
+
+      <!-- SKELETON -->
+      @if (isLoading()) {
+        <div class="iv2-skeleton">
+          <div class="iv2-sk-row">
+            <div class="iv2-sk-line iv2-sk-line--long" [ngClass]="colorClass() + '-line'"></div>
+            <div class="iv2-sk-line iv2-sk-line--short" [ngClass]="colorClass() + '-line'"></div>
+          </div>
+          <div class="iv2-sk-row mt-2">
+            <div class="iv2-sk-line iv2-sk-line--long" [ngClass]="colorClass() + '-line'"></div>
+            <div class="iv2-sk-line iv2-sk-line--short" [ngClass]="colorClass() + '-line'"></div>
+          </div>
+        </div>
+
+      } @else {
+
+        <!-- ══ CARDS ══ -->
+        @if (viewMode() === 'cards') {
+          @if (filteredData().length > 0) {
+            <ul class="iv2-list">
+              @for (item of filteredData(); track $index) {
+                <li class="iv2-item" [class.iv2-item--clickable]="item[keyValue()] > 0"
+                    (click)="mover(item)">
+                  <div class="iv2-item-info">
+                    <span class="iv2-item-label" [ngClass]="textClass()">{{ item[keyDescri()] }}</span>
+                    <div class="iv2-bar-track">
+                      <div class="iv2-bar-fill" [style.width.%]="getPercent(item)"></div>
+                    </div>
+                  </div>
+                  <div class="iv2-item-right">
+                    <span class="iv2-value-badge">{{ complemento() }}{{ item[keyValue()] }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else {
+            <div class="iv2-empty">
+              <div class="iv2-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <p class="iv2-empty-title" [ngClass]="textClass()">Todo al día</p>
+              <p class="iv2-empty-sub"   [ngClass]="textClass()">Sin pendientes por el momento</p>
+            </div>
+          }
+        }
+
+        <!-- ══ BARRAS ══ -->
+        @if (viewMode() === 'bars') {
+          @if (filteredData().length > 0) {
+            <app-dashboard-chart-bars-v
+              [data]="filteredData()"
+              [complemento]="complemento()"
+              [keyValue]="keyValue()"
+              [keyDescri]="keyDescri()"
+              [palette]="palette"
+              [maxValue]="maxValue()"
+              (clicked)="mover($event)" />
+          } @else {
+            <div class="iv2-empty">
+              <div class="iv2-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <p class="iv2-empty-title" [ngClass]="textClass()">Todo al día</p>
+              <p class="iv2-empty-sub"   [ngClass]="textClass()">Sin pendientes por el momento</p>
+            </div>
+          }
+        }
+
+        <!-- ══ DONA ══ -->
+        @if (viewMode() === 'donut') {
+          @if (filteredData().length > 0) {
+            <app-dashboard-chart-donut
+              [data]="filteredData()"
+              [textClass]="textClass()"
+              [complemento]="complemento()"
+              [keyValue]="keyValue()"
+              [keyDescri]="keyDescri()"
+              [palette]="palette"
+              (clicked)="mover($event)" />
+          } @else {
+            <div class="iv2-empty">
+              <div class="iv2-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <p class="iv2-empty-title" [ngClass]="textClass()">Todo al día</p>
+              <p class="iv2-empty-sub"   [ngClass]="textClass()">Sin pendientes por el momento</p>
+            </div>
+          }
+        }
+
+      }
+
+    </div>
+  </div>
+</div>

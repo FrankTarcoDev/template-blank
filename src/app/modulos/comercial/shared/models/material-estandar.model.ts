@@ -1,0 +1,60 @@
+export interface FiltroMaterialesEstandar {
+    tipinvpro?: number;
+    codartpro?: string;
+    codclase?: string;
+    codadd01pro?: string;
+    codadd02pro?: string;
+    item?: number;
+    tipinvstd?: number;
+    codartstd?: string;
+    etapa?: number;
+    swacti?: string;
+    cantidori?: number | string;
+    piezasori?: number | string;
+    largoori?: number | string;
+    clases?: string;
+    anchoori?: number | string;
+    alturaori?: number | string;
+    codunipro?: string;
+}
+
+export interface MaterialEstandar{
+  id_cia?: number;
+  tipinvpro?: number;
+  codartpro?: string;
+  codclase?: string;
+  codadd01pro?: string;
+  codadd02pro?: string;
+  item?: number;
+  tipinvstd?: number;
+  codartstd?: string;
+  etapa?: number;
+  etapauso?: number;
+  acabado?: number;
+  largo?: number;
+  ancho?: number;
+  factor?: number;
+  cantid?: number;
+  glosa?: string;
+  codaux?: string;
+  swacti?: string;
+  fcreac?: string;
+  factua?: string;
+  usuari?: string;
+  cant_ojo?: number;
+  cant_ojo_gcable?: number;
+  codadd01std?: string;
+  codadd02std?: string;
+  dtipinvpro?: string;
+  desartpro?: string;
+  dtipinvstd?: string;
+  desartstd?: string;
+  stock?: number;
+  fstock?: string;
+  codund?: string;
+  codprv?: string;
+  piezas?: number;
+  consto?: number;
+  codunipro?: string;
+  codunistd?: string;
+}

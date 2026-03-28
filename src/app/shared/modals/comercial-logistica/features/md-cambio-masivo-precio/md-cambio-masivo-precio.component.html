@@ -1,0 +1,28 @@
+<app-md-generico [title]="title" type="2" (continuar)="continuar()">
+    <ng-template #body>
+        <app-alerta [mensaje]="textAlerta" />
+        <div class="row my-2">
+            <div class="col-12 d-flex flex-md-row flex-column">
+                <span class="fw-bold fs-7 col-2">Inventario:</span>
+                <span class="fs-7">{{ inventario() }}</span>
+            </div>
+            <div class="col-12 d-flex flex-md-row flex-column">
+                <span class="fw-bold fs-7 col-2">Artículo:</span>
+                <span class="fs-7">{{ articulo() }}</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <app-input label="Precio" [isVertical]="true" type="number-format-decimal" position="end" [(value)]="data().preuni" />
+            </div>
+            @for (descuento of descuentosConfig; track $index) {
+            @if (descuento.visible) {
+            <div class="col-md-3">
+                <app-input [label]="descuento.label" [isVertical]="true" type="number-format-decimal" position="end"
+                    [(value)]="data()[descuento.key]" />
+            </div>
+            }
+            }
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,84 @@
+<app-md-generico [title]="title()" type="2" (continuar)="onContinuar()">
+
+    <ng-template #body>
+        <div class="row mb-1">
+            <div class="col-12 col-sm-8 col-lg-4 mt-1 mt-lg-0">
+                <app-input label="Tipo" [wlabel]="wlabel()" [(value)]="sender.tipo" [disabled]="true" />
+            </div>
+        </div>
+
+        <div class="row mb-1">
+            <div class="col-6 col-md-6 col-lg-5">
+                <app-input label="Num. Interno" [wlabel]="wlabel()" [(value)]="sender.docu" [isRequired]="true" />
+            </div>
+            <div class="col-3 col-md-3">
+                <app-input label="D/H" [wlabel]="55" [(value)]="sender.dh" [disabled]="true" />
+            </div>
+            @if(isEdit()){
+            <div class="col-12 col-sm-8 col-lg-4 mt-1 mt-lg-0">
+                <app-doble-input-buscar label="Cuenta" [wlabel]="wlabelCuenta()" [(valuecod)]="sender.cuenta"
+                    [oneinput]="true" type="cuenta" [withBuscar]="true" viewInput="cod"
+                    [disabled]="sender.disabledcuenta" />
+            </div>
+            }
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel()" [(valuecod)]="sender.codcli"
+                    [(valuedes)]="sender.razonc" [disabled]="sender.disabledcodcli" type="proveedor"
+                    [withBuscar2]="true" [isRequired]="true" [allDisabled]="isEdit()" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="T. Documento" [(value)]="sender.tipdoc" [wlabel]="wlabel()"
+                    [lista]="documentosList()" [tipoInput2]="2" [isRequired]="true" [withTodos]="false"
+                    keyCodigo="codigo" keyDescri="descri" [joinInfo]="true" typeKey="string" (valueChange)="onChangeTipdoc()"/>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-6 mb-1 mb-lg-0">
+                <app-input label="Serie" [(value)]="sender.serie" [wlabel]="wlabel()" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <app-input label="Numero" [(value)]="sender.numero" [wlabel]="wlabel()" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-6 mb-1 mb-lg-0">
+                <app-input label="Emisión" type="date" [(value)]="sender.femisi" [wlabel]="wlabel()"
+                    [isRequired]="true" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <app-input label="Vencimiento" type="date" [(value)]="sender.fvenci" [wlabel]="wlabel()"
+                    [isRequired]="true" [blur]="onChangeVencimiento.bind(this)"/>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-input label="Referencia" [(value)]="sender.refere01" [wlabel]="wlabel()" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-6 mb-1 mb-lg-0">
+                <app-input label="Moneda" [(value)]="sender.tipmon" [wlabel]="wlabel()" keyCodigo="codmon"
+                    [disabled]="isEdit()" [isRequired]="true" keyDescri="desmon" [lista]="monedaList"
+                    [withTodos]="false" type="select" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <app-input label="T.C." [wlabel]="wlabel()" [(value)]="sender.tipcam" [isRequired]="true"
+                    type="number-format-decimal" position="end" formatNumber="1.3-3" [disabled]="isEdit()" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-6 mb-1 mb-lg-0">
+                <app-input label="Importe" type="number-format-decimal" [(value)]="sender.importe" [wlabel]="wlabel()"
+                    [isRequired]="true" position="end" [blur]="onBlurSaldo.bind(this)" [disabled]="isEdit()" />
+            </div>
+            <div class="col-12 col-lg-6">
+                <app-input label="Saldo" type="number-format-decimal" [(value)]="sender.saldo" [wlabel]="wlabel()"
+                    [isRequired]="false" position="end" [disabled]="isEdit()" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

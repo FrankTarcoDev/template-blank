@@ -1,0 +1,30 @@
+.border-radios {
+    border: 1px solid rgb(180, 180, 180);
+    border-radius: 10px;
+    transition: border 0.2s ease-in-out;
+    padding: 0 10px 10px 10px;
+    max-height: fit-content;
+}
+
+.border-radios:hover {
+    border: 1px solid rgb(121, 121, 121);
+}
+
+.border-radios:hover .margin-label {
+    border-bottom: 1px solid rgb(121, 121, 121);
+}
+
+@media (max-width: 767px) {
+    .border-radios {
+        margin-left: 10px !important;
+    }
+}
+
+.margin-label {
+    padding: 10px 15px;
+    margin: 0 -10px 0 -10px;
+    border-bottom: 1px solid rgb(180, 180, 180);
+    width: calc(100% + 20px);
+    display: block;
+    box-sizing: border-box;
+}

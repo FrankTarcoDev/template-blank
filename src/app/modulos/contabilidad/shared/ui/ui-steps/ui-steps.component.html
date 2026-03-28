@@ -1,0 +1,29 @@
+<div class="step-container" [class.horizontal]="orientation() === 'horizontal'"
+[class.vertical]="orientation() === 'vertical'">
+    <div class="step-line-container"
+    [style.width.px]="orientation() == 'horizontal' ? (len() - 1) * 100 : null"
+    [style.height.px]="orientation() == 'vertical' ? (len() - 1) * 55 : null"
+    [style.left.px]="50"></div>
+    @for (step of visibleList(); let i = $index; track step) {
+    <div class="step-item" [attr.data-index]="i">
+        @let check = i < index() + 1; 
+        @let first=isFirstOfGroup(step); 
+        <div class="step-icon"
+            [ngClass]="{'completed': check && first, 'incompleted': check && !first, 'pending': !check}">
+            @if (check && first) {
+            <span>✔</span>
+            }
+            @else if (check && !first) {
+            <span>✖</span>
+            }
+            @else {
+            <span>●</span>
+            }
+    </div>
+    <div class="step-content">
+        <p class="item-label my-0 py-0" [ngClass]="{'text-error': check && !first}">{{step[keyDescri()]}}</p>
+    </div>
+</div>
+}
+</div>
+

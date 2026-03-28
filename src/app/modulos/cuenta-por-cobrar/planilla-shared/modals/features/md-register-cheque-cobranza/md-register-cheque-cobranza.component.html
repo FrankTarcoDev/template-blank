@@ -1,0 +1,59 @@
+<app-md-generico [title]="isEdit ? 'Modificar cheque cobranza' :'Nuevo cheque cobranza'" [type]="isEdit ? '6' : '4'"
+    (continuar)="onContinuar()">
+
+    <ng-template #body>
+        <div class="row py-2 px-2">
+            <div class="col-12 col-lg-7">
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-doble-input-buscar [label]="labelInterlocutor()" [wlabel]="wlabel" [type]="typeInterlocutor()"
+                            [(valuecod)]="sender.codcli" [(valuedes)]="sender.doc_razonc"
+                            [(disabled)]="sender.disabledcodcli" [withBuscar2]="true" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input label="T. Documento" [disabled1]="true" [disabled2]="true"
+                            [(value)]="sender.tipdoc" [wlabel]="wlabel" [tipoInput2]="2" [withTodos]="false"
+                            [lista]="documentosList()" keyCodigo="tipdoc" keyDescri="descri" [joinInfo]="true" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="N° Generado" type="number" [wlabel]="wlabel" [(value)]="sender.numdoc"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="Importe" [wlabel]="wlabel" type="number-format-decimal" position="end"
+                            [(value)]="sender.importe" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="N° Cheque" [wlabel]="wlabel" [(value)]="sender.refere" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="Referencia" [wlabel]="wlabel" [(value)]="sender.refere02" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5 pt-2 pt-lg-0">
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-input label="F. Emisión" type="date" [wlabel]="wlabel" [disabled]="true"
+                            [(value)]="sender.femisi" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="F. Vencimiento" type="date" [wlabel]="wlabel" [(value)]="sender.fvenci"
+                            [blur]="onChangeVencimiento.bind(this)" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input-buscar label="E. Financiera" [wlabel]="wlabel" type="entidades_financieras"
+                            [oneinput]="true" [tipoInput2]="2" [withTodos]="false" [joinInfo]="true"
+                            [(valuecod)]="sender.codban" [lista]="entidadesList()" keyCodigo="codigo"
+                            keyDescri="descri" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="sender.concep" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>

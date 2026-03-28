@@ -1,0 +1,70 @@
+<div class="p-2">
+
+    <div class="row">
+        <div class="col-lg-6 {{padding}}">
+            <app-input label="Tipo de planilla" [wlabel]="wlabel" [disabled]="true"
+                [value]="sender().libro + ' - ' + sender().deslibro" />
+        </div>
+
+        <div class="col-lg-4 {{padding}}">
+            <app-input label="Fecha de emisión" type="date" [wlabel]="wlabel" [disabled]="true"
+                [value]="sender().femisi" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 {{padding}}">
+            <app-input label="Periodo" [wlabel]="wlabel" [disabled]="true" [value]="sender().periodo" />
+        </div>
+
+        <div class="col-lg-4 {{padding}}">
+            <app-input label="Mes" [wlabel]="wlabel" [disabled]="true" [value]="allMeses[sender().mes]" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 {{padding}}">
+            <app-input label="Asiento" [wlabel]="wlabel" [disabled]="true" [value]="sender().secuencia" />
+        </div>
+
+        <div class="col-lg-4 {{padding}}">
+            <app-input label="Moneda" [wlabel]="wlabel" [disabled]="true" [value]="sender().tipmon" />
+        </div>
+    </div>
+
+    <div class="col-lg-10 {{padding}}">
+        <app-input label="Concepto" [wlabel]="wlabel" [disabled]="true" [value]="sender().concep" />
+    </div>
+
+    <div class="col-lg-10 {{padding}}">
+        <app-input label="Comentario" type="text-area" [wlabel]="wlabel" [(value)]="comentario" position_row="start"
+            [alto]="3" [maxLength]="200" />
+    </div>
+
+</div>
+
+<ng-content></ng-content>
+
+<div class="p-2">
+    <div class="input-group">
+        <div class="col-6">
+            <label class="col-4">Creado por </label>
+            <label>{{sender().nomucreac}}</label>
+        </div>
+        <div class="col-6">
+            <label class="col-4">Hora </label>
+            <label>{{sender().fcreac | date:'dd/MM/yyyy'}} {{sender().hcreac ?? ''}}</label>
+        </div>
+    </div>
+    <br>
+    <div class="input-group col-6">
+        <div class="col-6">
+            <label class="col-4">Actualizado por </label>
+            <label>{{sender().nomuactua}}</label>
+        </div>
+        <div class="col-6">
+            <label class="col-4">Hora </label>
+            <label>{{sender().factua | date:'dd/MM/yyyy'}} {{sender().hactua ?? ''}}</label>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+<app-md-generico [title]="isEdit ? 'Modificar documento' :'Nuevo documento'" [type]="isEdit ? '6' : '4'"
+    (continuar)="onContinuar()">
+
+    <ng-template #body>
+        <div class="row py-2 px-2">
+            <div class="col-12 col-lg-8">
+
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-doble-input label="Tipo de documento" [(value)]="sender.tipdoc" [wlabel]="wlabel"
+                            [tipoInput2]="2" [withTodos]="false" [lista]="documentosVariosList()" keyCodigo="tipdoc"
+                            keyDescri="descri" [joinInfo]="true" (valueChange)="onChangeTipdoc()" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input-buscar label="Cliente" [wlabel]="wlabel" type="cliente"
+                            [(valuecod)]="sender.codcli" [(valuedes)]="sender.doc_razonc" [(disabled)]="sender.disabledcodcli" [withBuscar2]="true" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input label="Operación" [(value)]="sender.codban" [wlabel]="wlabel" [tipoInput2]="2"
+                            [joinInfo]="false" [lista]="operacionesList()" keyCodigo="codban" keyDescri="descri"
+                            [withTodos]="false" (valueChange)="onChangeOperacion()" />
+                    </div>
+                    @if(canViewFlujoCaja()){
+                    <div class="col-md-12">
+                        <app-doble-input-buscar label="Unidad de negocio" [wlabel]="wlabel" type="unidad_negocio"
+                            [(valuecod)]="sender.coduni" [(valuedes)]="sender.desuni" [(disabled)]="sender.disabledcoduni" [oneinput]="true" [withBuscar2]="true" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-doble-input-buscar label="Flujo de caja" [wlabel]="wlabel" type="flujo_caja" [(valuecod)]="sender.codflu" [(valuedes)]="sender.desflu"
+                            [(disabled)]="sender.disabledcodflu" [oneinput]="true" [withBuscar2]="true" />
+                    </div>
+                    }
+                    <div class="col-md-12">
+                        <app-doble-input label="Medio de pago" [(value)]="sender.tipcan" [wlabel]="wlabel"
+                            [tipoInput2]="2" [joinInfo]="false" [lista]="mediosPagoList()" keyCodigo="codigo"
+                            keyDescri="descri" [withTodos]="false" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="N° Generado" type="number" [wlabel]="wlabel" [maxLength]="15" [(value)]="sender.numdoc"
+                            [disabled]="true" />
+                    </div>
+                    <div class="col-md-12 col-lg-7">
+                        <app-input label="Importe" [wlabel]="wlabel" type="number-format-decimal" position="end"
+                            [(value)]="sender.importe" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4 pt-2 pt-lg-0">
+                <div class="row gap-1">
+                    <div class="col-md-12">
+                        <app-input label="F. Emisión" type="date" [wlabel]="wlabel" [disabled]="true"
+                            [(value)]="sender.femisi" />
+                    </div>
+                    <div class="col-md-12">
+                        <app-input label="F. Vencimiento" type="date" [wlabel]="wlabel" [(value)]="sender.fvenci" [blur]="onChangeVencimiento.bind(this)" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <app-input label="D/H" [wlabel]="wlabel" type="select" [withTodos]="false" [lista]="dhList"
+                            [joinInfo]="true" keyCodigo="codigo" keyDescri="descri" [(value)]="sender.dh"
+                            [disabled]="true" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <app-input label="O.P" [wlabel]="wlabel" [(value)]="sender.refere" [maxLength]="20" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <app-input label="Referencia" [wlabel]="wlabel" [(value)]="sender.refere02" [maxLength]="20" />
+                    </div>
+
+                    <div class="col-md-12">
+                        <app-input label="Observación" type="text-area" [wlabel]="wlabel" [(value)]="sender.concep" [alto]="5" [maxLength]="500" position_row="start" />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </ng-template>
+
+</app-md-generico>

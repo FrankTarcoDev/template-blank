@@ -1,0 +1,85 @@
+<app-md-generico [title]="title" type="5">
+  <ng-template #body>
+    @if (error()) {
+      <div class="doc-empty">
+        <div class="doc-empty__visual">
+          <div class="doc-empty__ring"></div>
+          <div class="doc-empty__ring doc-empty__ring--2"></div>
+          <div class="doc-empty__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" class="doc-empty__svg">
+              <defs>
+                <linearGradient id="docG1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#006eff"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="docG2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#eff6ff"/>
+                  <stop offset="100%" stop-color="#f5f3ff"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="40" cy="70" rx="22" ry="3.5" fill="#e8edf5" opacity="0.8"/>
+              <path d="M10 20 Q10 15 15 15 L39 15 L39 60 Q25 58 10 60 Z"
+                    fill="url(#docG2)" stroke="#c7d9f8" stroke-width="1.2"/>
+              <path d="M70 20 Q70 15 65 15 L41 15 L41 60 Q55 58 70 60 Z"
+                    fill="url(#docG2)" stroke="#ddd6fe" stroke-width="1.2"/>
+              <rect x="37.5" y="14" width="5" height="47" rx="2.5" fill="url(#docG1)"/>
+              <line x1="18" y1="26" x2="35" y2="26" stroke="#006eff" stroke-width="2"
+                    stroke-linecap="round" opacity="0.5"/>
+              <line x1="18" y1="33" x2="35" y2="33" stroke="#006eff" stroke-width="2"
+                    stroke-linecap="round" opacity="0.35"/>
+              <line x1="18" y1="40" x2="35" y2="40" stroke="#006eff" stroke-width="2"
+                    stroke-linecap="round" opacity="0.22"/>
+              <line x1="18" y1="47" x2="29" y2="47" stroke="#006eff" stroke-width="2"
+                    stroke-linecap="round" opacity="0.15"/>
+              <line x1="45" y1="26" x2="62" y2="26" stroke="#7c3aed" stroke-width="2"
+                    stroke-linecap="round" opacity="0.5"/>
+              <line x1="45" y1="33" x2="62" y2="33" stroke="#7c3aed" stroke-width="2"
+                    stroke-linecap="round" opacity="0.35"/>
+              <line x1="45" y1="40" x2="62" y2="40" stroke="#7c3aed" stroke-width="2"
+                    stroke-linecap="round" opacity="0.22"/>
+              <line x1="45" y1="47" x2="56" y2="47" stroke="#7c3aed" stroke-width="2"
+                    stroke-linecap="round" opacity="0.15"/>
+              <circle cx="68" cy="14" r="3" fill="#006eff" opacity="0.45"/>
+              <line x1="68" y1="9"  x2="68" y2="11" stroke="#006eff" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              <line x1="68" y1="17" x2="68" y2="19" stroke="#006eff" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              <line x1="63" y1="14" x2="65" y2="14" stroke="#006eff" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              <line x1="71" y1="14" x2="73" y2="14" stroke="#006eff" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="12" cy="64" r="2" fill="#7c3aed" opacity="0.4"/>
+              <circle cx="40" cy="7" r="2.5" fill="url(#docG1)" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <span class="doc-empty__badge">Sistema de documentación</span>
+        <h4 class="doc-empty__title">Sin documentación disponible</h4>
+        <p class="doc-empty__desc">{{ error() }}</p>
+        <div class="doc-empty__hint">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+               stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m9 10 2 2 4-4"/>
+          </svg>
+          Presiona <kbd>F6</kbd> sobre cualquier pantalla con documentación
+        </div>
+      </div>
+    }
+
+    @if (selectedMarkdown()) {
+      <article class="doc-reader">
+        <div class="doc-reader__header">
+          <div class="doc-reader__header-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="doc-reader__header-meta">
+            <span class="doc-reader__header-badge">Documentación del sistema</span>
+          </div>
+          <div class="doc-reader__header-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="doc-reader__body markdown-body" [innerHTML]="selectedMarkdown()"></div>
+      </article>
+    }
+  </ng-template>
+</app-md-generico>

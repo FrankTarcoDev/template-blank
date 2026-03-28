@@ -1,0 +1,115 @@
+<div class="d-flex flex-column flex-sm-row mt-3 mb-2">
+  <app-button icon="imprimir" atajo="i" texto="Imprimir" color="gris" (accion)="onImprimir()" />
+  @if(reporteType() == REPORTE.DOCUMENTOS_PENDIENTES) {
+  <app-button icon="imprimir" texto="Estado de cuenta" color="gris" (accion)="onImprimirEstadoCuenta()"
+    class="pb-1 pb-sm-0" />
+  }
+  <app-button icon="excel" atajo="e" texto="Excel" color="verde" (accion)="onDownloadExcel()" class="pb-1 pb-sm-0" />
+</div>
+@let templates = {
+'cliente': clienteInput,
+'vendedor': vendedorInput,
+'grupo': grupoEcoInput,
+'sucursal': sucursalInput,
+'checkboxes': checkboxes,
+'fechas': fechas,
+'fechaHasta': fechaHasta,
+'orderBy': orderBy,
+'documentos': listaDocumentosTemplate,
+'ubicaciones': listaUbicacionesTemplate,
+'libros': listaLibrosTemplate
+};
+<div class="row pt-2 pb-3 ps-lg-1">
+  <div class="col-12">
+    @for (input of reportConfig[reporteType()]?.inputs ?? []; track input.key) {
+    <ng-container [ngTemplateOutlet]="templates[input.key]"></ng-container>
+    }
+  </div>
+</div>
+<div class="row mt-2">
+  @for (lista of reportConfig[reporteType()]?.listas ?? []; track lista.key) {
+  <ng-container [ngTemplateOutlet]="templates[lista.key]"></ng-container>
+  }
+</div>
+
+<ng-template #clienteInput>
+  <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+    <app-doble-input-buscar label="Cliente" [wlabel]="wlabel" type="cliente" [withBuscar2]="true"
+      [(valuecod)]="sender.codcli" />
+  </div>
+</ng-template>
+
+<ng-template #vendedorInput>
+  <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+    <app-doble-input label="Vendedor" listName="vendedores" [wlabel]="wlabel" [tipoInput2]="2" [lista]="vendedorList"
+      [(value)]="sender.codven" keyCodigo="codven" keyDescri="descven" />
+  </div>
+</ng-template>
+
+<ng-template #grupoEcoInput>
+  <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+    <app-doble-input-buscar label="Grupo económico" [wlabel]="wlabel" type="grupo_economico" [withBuscar2]="true"
+      [(valuecod)]="sender.grupoeco" />
+  </div>
+</ng-template>
+
+<ng-template #sucursalInput>
+  <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+    <app-doble-input label="Sucursal" listName="sucursal" [wlabel]="wlabel" [tipoInput2]="2" [lista]="sucursales"
+      [(value)]="sender.codsuc" keyCodigo="codsuc" keyDescri="sucursal" />
+  </div>
+</ng-template>
+
+<ng-template #checkboxes>
+  <div class="col-sm-12 col-md-9 col-lg-8 mt-2 d-flex flex-column flex-lg-row gap-1 gap-lg-3">
+    <app-check-box [id]="'factanti'" name="factanti" label="Incluye facturas de anticipo" value="factanti"
+      [(binding)]="sender.factanti" />
+    <app-check-box [id]="'swincletdes'" name="swincletdes" label="Incluye documentos descontados" value="swincletdes"
+      [(binding)]="sender.swincletdes" />
+  </div>
+</ng-template>
+<ng-template #fechas>
+  <div class="col-md-12 col-lg-8">
+    <div class="row">
+      <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+        <app-input label="Desde" type="date" [wlabel]="wlabel" position="center" [(value)]="sender.fdesde" />
+      </div>
+      <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+        <app-input label="Hasta" type="date" [wlabel]="wlabel" position="center" [(value)]="sender.fhasta" />
+      </div>
+    </div>
+  </div>
+</ng-template>
+<ng-template #fechaHasta>
+  <div class="col-md-12 col-lg-8">
+    <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+      <app-input label="Hasta" type="date" [wlabel]="wlabel" position="center" [(value)]="sender.fhasta" />
+    </div>
+  </div>
+</ng-template>
+<ng-template #orderBy>
+  <div class="col-md-12 col-lg-8">
+    <app-list-option label="Ordenar por" type="radio" [wlabel]="wlabel" name="orderby" [(value)]="sender.orderby"
+      [lista]="orderByList" keyCodigo="codigo" keyDescri="descri" position="row" />
+  </div>
+</ng-template>
+
+<ng-template #listaDocumentosTemplate>
+  <div class="col-10 col-md-6 col-lg-6 col-xl-5 border border-secondary rounded-2 ms-3 px-3 mb-2 mb-lg-0">
+    <app-list-situaciones [data]="documentosList()" [(dataselected)]="sender.tipDocs" keyid="tipdoc" keydesc="descri"
+      label="Documentos a listar" />
+  </div>
+</ng-template>
+
+<ng-template #listaUbicacionesTemplate>
+  <div class="col-10 col-md-5 col-lg-5 col-xl-5 border border-secondary rounded-2 ms-3 px-3">
+    <app-list-situaciones [data]="ubicacionesList()" [indexSelected]="ubicacionesSelected()"
+      [(dataselected)]="sender.codUbis" keyid="codubi" keydesc="desubi" label="Ubicaciones" />
+  </div>
+</ng-template>
+<ng-template #listaLibrosTemplate>
+  <div class="col-10 col-md-5 col-lg-5 col-xl-5 border border-secondary rounded-2 ms-3 px-3">
+    <app-list-situaciones [data]="librosList()" [(dataselected)]="sender.libros" keyid="codlib" keydesc="descri"
+      label="Libros a listar" />
+  </div>
+</ng-template>

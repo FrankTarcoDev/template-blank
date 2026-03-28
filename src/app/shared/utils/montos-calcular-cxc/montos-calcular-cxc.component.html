@@ -1,0 +1,22 @@
+<div class="container mt-2">
+    <div class="table-responsive-custom">
+        <table class="table total-table">
+            <tbody>
+                @for (item of data(); track $index) {
+                <tr [style.font-size.px]="sizeFont() ?? null">
+                    <td>{{item.title}}</td>
+                    @if(item.value != null) {
+                    <td>{{cleanNumber(item.value) | number:'1.2-2'}}</td>
+                    }@else{
+                    <td></td>
+                    }
+                    @if (item.title2) {
+                    <td>{{ item.title2 }}</td>
+                    <td>{{ cleanNumber(item.value2) | number:'1.2-2' }}</td>
+                    }
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

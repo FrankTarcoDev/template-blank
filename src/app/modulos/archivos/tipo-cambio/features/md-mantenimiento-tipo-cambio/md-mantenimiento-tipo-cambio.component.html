@@ -1,0 +1,35 @@
+<app-md-generico [title]="title" type="5" [showAlerta]="true" [isModal]="isModal()" [scrollable]="isModal()">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row pt-1 pt-sm-0 pb-3">
+            <app-button icon="buscar" texto="Buscar" color="azul" (accion)="findAll()" class="pb-1 pb-sm-0" />
+            <app-button icon="agregar" texto="Nuevo" color="verde" (accion)="openRegister()" class="pb-1 pb-sm-0" />
+            <app-button icon="imprimir" texto="Imprimir" color="gris" (accion)="openImprimir()" />
+        </div>
+
+        <div class="col-12">
+            <div class="row pt-2">
+                <div class="col-8 col-lg-10 col-xl-6">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-5 col-xl-4 pb-1 pb-sm-2 pb-lg-0">
+                            <app-input label="Desde" type="date" [wlabel]="wlabel" [(value)]="fechadesde"
+                                position="center" />
+                        </div>
+                        <div class="col-md-6 col-lg-5 col-xl-4">
+                            <app-input label="Hasta" type="date" [wlabel]="wlabel" [(value)]="fechahasta"
+                                position="center" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-4">
+            <app-table-ultimate [columns]="tableHeader" [rows]="dataList()" [titleTabla]="titleTabla"
+                [withDetails]="true" [altoContainer]="altoContainer()" (rowEvent)="rowEvent($event)">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+    </ng-template>
+</app-md-generico>

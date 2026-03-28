@@ -1,0 +1,55 @@
+<app-md-generico [title]="title()" (continuar)="close()" [acceptDisabled]="!enabledExport()">
+
+    <ng-template #body>
+
+        <div class="row">
+
+            <app-alerta [mensaje]="textAlerta" />
+
+            @if (!showOptions()) {
+            <div class="pt-2">
+                <app-button texto="Buscar" icon="buscar" color="azul" (accion)="buscar()" />
+            </div>
+            }
+
+            <div class="col-md-12 pt-2 {{padding}} ">
+                <app-input label="Libro" [wlabel]="wlabel" type="select" [(value)]="libro" [withTodos]="false"
+                    [lista]="lstLibros()" [joinInfo]="true" keyCodigo="codlib" keyDescri="descri" />
+            </div>
+
+            @if (rrhhMode()) {
+            <div class="col-md-12 {{padding}} ">
+                <app-input label="Personal" [wlabel]="wlabel" type="select" [(value)]="tiptra" [withTodos]="false"
+                    [lista]="lstPersonal()" [joinInfo]="true" keyCodigo="tiptra" keyDescri="nombre"
+                    [firstItemDefault]="true" />
+            </div>
+            }
+
+            <div class="col-md-5 {{padding}}">
+                <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" [maxLength]="4" />
+            </div>
+
+            <div class="col-md-7 {{padding}}">
+                <app-input label="Mes" [wlabel]="wlabel" [(value)]="mes" type="select" [lista]="lstMeses"
+                    [withTodos]="false" keyCodigo="codigo" keyDescri="descri" />
+            </div>
+
+            @if (!showOptions()) {
+            <div class="text-end">
+                <app-badge label="Solo asientos contabilizados" color="bg-secondary" [size]="11" />
+            </div>
+            }
+
+
+            @if(haveData()){
+            <div @fadeInOut class="col-md-12">
+                <app-table-advance [rows]="dataList()" [columns]="tableHeader" [withFiltro]="true"
+                    (emitirRadio)="checkAsiento($event)" />
+            </div>
+            }
+        </div>
+
+    </ng-template>
+
+
+</app-md-generico>

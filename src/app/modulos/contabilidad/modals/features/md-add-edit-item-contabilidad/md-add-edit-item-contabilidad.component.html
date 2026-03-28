@@ -1,0 +1,280 @@
+<app-md-generico [title]="title()" (continuar)="close()" [type]="typeModal()">
+    <ng-template #body>
+        @if (enableReferencia()) {
+        <div @fadeInOut class="d-flex flex-column flex-sm-row flex-wrap pb-2">
+            <app-button texto="Referencia simple" icon="trazabilidad" outline="azul" [inputButton]="true"
+                (accion)="openReferencia()" />
+            <app-button texto="Referencia masiva" icon="agregar" outline="azul" [inputButton]="true"
+                (accion)="openReferencia(false)" />
+        </div>
+        }
+
+        @if (enabledReferenciaContable) {
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab()['general'].active" [title]="dataTab()['general'].title">
+                <ng-template>
+                    <ng-container *ngTemplateOutlet="general"></ng-container>
+                </ng-template>
+            </app-tab-item>
+
+            <app-tab-item [id]="dataTab()['referencia'].active" [title]="dataTab()['referencia'].title">
+                <ng-template>
+                    <app-ui-referencia-contable [config]="configReferencia"
+                    [padding]="padding" [wlabel]="wlabel" 
+                    [(sender)]="referencia.sender"
+                    [onClienteRef]="onClienteRef"
+                    [disabledClienteRef]="disabledClienteRef"
+                    [changeSedeClienteRef]="changeSedeClienteRef"
+                    [direcciones]="referencia.direcciones()" />
+                </ng-template>
+            </app-tab-item>
+        </app-nav-tabs>
+        }@else {
+
+            <ng-container *ngTemplateOutlet="general"></ng-container>
+
+        }
+
+
+
+        <ng-template #general >
+            <div class="row pb-3">
+                @let contabilidad = store_contabilidad.sender();
+                <div class="col-md-6">
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Cuenta" [wlabel]="wlabel" [(valuecod)]="contabilidad.cuenta"
+                            [(valuedes)]="contabilidad.descuenta" [(disabled)]="contabilidad.disabledCuenta"
+                            (disabledChange)="disabledCuenta($event)" [lista]="lstCuentas()" [withDetails]="true"
+                            (emitirAdicionalData)="onCuenta($event)" type="cuenta" [withBuscar]="true"
+                            [withBuscar2]="true" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 pe-lg-0 {{padding}}">
+                            <app-input label="Moneda" [wlabel]="wlabel" [(value)]="sender.moneda" type="select"
+                                [lista]="monedaList" keyCodigo="codmon" keyDescri="desmon" [joinInfo]="true"
+                                [withTodos]="false" (changeInput)="handleMoneda()" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-6 ps-lg-0 {{padding}}">
+                            <app-input label="Deb/Hab" [wlabel]="70" [(value)]="sender.dh" type="select"
+                                [lista]="dhList" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                                [withTodos]="false" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 {{padding}} pe-lg-0">
+                            <app-input label="Importe" [wlabel]="wlabel" [(value)]="sender.importe"
+                                type="number-format-decimal" position="end" [blur]="blurImporte" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="Imp. MN" [wlabel]="70" [(value)]="sender.impor01"
+                                type="number-format-decimal" position="end" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="Imp ME" [wlabel]="70" [(value)]="sender.impor02"
+                                type="number-format-decimal" position="end" />
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="sender.concep" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-12 {{padding}}">
+                        <app-doble-input label="T. Operación" [wlabel]="wlabel" [(value)]="sender.topera"
+                            [tipoInput2]="2" [lista]="lstMedioPago()" keyCodigo="codigo" keyDescri="descri"
+                            [withTodos]="false" [joinInfo]="true" [disabled1]="true" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 {{padding}} pe-lg-0">
+                            <app-input label="F. Emisión Doc." [wlabel]="wlabel" [(value)]="sender.fecha" type="date"
+                                [blur]="blurFecha" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="T.Cambio" [wlabel]="70" [(value)]="sender.tcambio"
+                                type="number-format-decimal" formatNumber="1.3-3" position="end" [allDisabled]="true" />
+                        </div>
+                    </div>
+
+                    @if (enableReferencia()) {
+                    <fieldset @fadeInOut class="mt-2">
+                        <legend>Información adicional</legend>
+                        <app-ui-filtro-add-item-contabilidad [(sender)]="sender" />
+                    </fieldset>
+                    }
+
+
+                </div>
+
+                <div class="col-md-6">
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="T. Gasto Vincula" [wlabel]="wlabel" [(value)]="sender.swgasoper" type="select"
+                            [lista]="gastosList" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [joinInfo]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Centro de costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.ccosto"
+                            [(valuedes)]="contabilidad.desccosto" [(disabled)]="contabilidad.disabledCCosto" type="centro-costo"
+                            (emitirAdicionalData)="onCentroCosto($event)" (disabledChange)="disabledCcosto($event)"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="lstCcosto()" [withDetails]="true"
+                            [allDisabled]="!store_contabilidad.enableCcosto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Sub centro costo" [wlabel]="wlabel" [(valuecod)]="contabilidad.subcco"
+                            [(valuedes)]="contabilidad.dessubcco" [(disabled)]="contabilidad.disabledSubcco" type="subccosto"
+                            [withBuscar]="true" [withBuscar2]="true" [allDisabled]="!store_contabilidad.enableSubccosto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel" [(valuecod)]="contabilidad.proyec"
+                            [(valuedes)]="contabilidad.desproyec" [(disabled)]="contabilidad.disabledProyec" type="proyecto"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="lstProyectos()"
+                            [allDisabled]="!store_contabilidad.enableProyecto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Cta Alternativa" [wlabel]="wlabel" [(valuecod)]="contabilidad.ctaalternativa"
+                            [(valuedes)]="contabilidad.desctaalt" [(disabled)]="contabilidad.disabledCtaAlt" type="cta-alternativa"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="store_contabilidad.lstCuentasAlternativas()"
+                            [allDisabled]="store_contabilidad.enableCuentaAlternativa()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Col. Reg.Compras" [wlabel]="wlabel" [(value)]="sender.regcomcol" type="select"
+                            [lista]="lstColumnaCompras()" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                            [withTodos]="false" />
+                    </div>
+                </div>
+
+                <!-- <div class="col-md-6">
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Cuenta" [wlabel]="wlabel" [(valuecod)]="sender.cuenta"
+                            [(valuedes)]="sender.descuenta" [(disabled)]="sender.disabledCuenta"
+                            (disabledChange)="disableCuenta($event)" [lista]="lstCuentas()" [withDetails]="true"
+                            (emitirAdicionalData)="onCuenta($event)" type="cuenta" [withBuscar]="true"
+                            [withBuscar2]="true" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 pe-lg-0 {{padding}}">
+                            <app-input label="Moneda" [wlabel]="wlabel" [(value)]="sender.moneda" type="select"
+                                [lista]="monedaList" keyCodigo="codmon" keyDescri="desmon" [joinInfo]="true"
+                                [withTodos]="false" (changeInput)="handleMoneda()" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-6 ps-lg-0 {{padding}}">
+                            <app-input label="Deb/Hab" [wlabel]="70" [(value)]="sender.dh" type="select"
+                                [lista]="dhList" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                                [withTodos]="false" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 {{padding}} pe-lg-0">
+                            <app-input label="Importe" [wlabel]="wlabel" [(value)]="sender.importe"
+                                type="number-format-decimal" position="end" [blur]="blurImporte" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="Imp. MN" [wlabel]="70" [(value)]="sender.impor01"
+                                type="number-format-decimal" position="end" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="Imp ME" [wlabel]="70" [(value)]="sender.impor02"
+                                type="number-format-decimal" position="end" />
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Concepto" [wlabel]="wlabel" [(value)]="sender.concep" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-12 {{padding}}">
+                        <app-doble-input label="T. Operación" [wlabel]="wlabel" [(value)]="sender.topera"
+                            [tipoInput2]="2" [lista]="lstMedioPago()" keyCodigo="codigo" keyDescri="descri"
+                            [withTodos]="false" [joinInfo]="true" [disabled1]="true" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 {{padding}} pe-lg-0">
+                            <app-input label="F. Emisión Doc." [wlabel]="wlabel" [(value)]="sender.fecha" type="date"
+                                [blur]="blurFecha" />
+                        </div>
+
+                        <div class="col-md-12 col-lg-3 {{padding}} ps-lg-0">
+                            <app-input label="T.Cambio" [wlabel]="70" [(value)]="sender.tcambio"
+                                type="number-format-decimal" formatNumber="1.3-3" position="end" [allDisabled]="true" />
+                        </div>
+                    </div>
+
+                    @if (enableReferencia()) {
+                    <fieldset @fadeInOut class="mt-2">
+                        <legend>Información adicional</legend>
+                        <app-ui-filtro-add-item-contabilidad [(sender)]="sender" />
+                    </fieldset>
+                    }
+
+
+                </div>
+
+                <div class="col-md-6">
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="T. Gasto Vincula" [wlabel]="wlabel" [(value)]="sender.swgasoper" type="select"
+                            [lista]="gastosList" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                            [joinInfo]="true" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Centro de costo" [wlabel]="wlabel" [(valuecod)]="sender.ccosto"
+                            [(valuedes)]="sender.desccosto" [(disabled)]="sender.disabledCCosto" type="centro-costo"
+                            (emitirAdicionalData)="onCcosto($event)" (disabledChange)="disabledCcosto($event)"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="lstCcosto()" [withDetails]="true"
+                            [allDisabled]="!enableCcosto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Sub centro costo" [wlabel]="wlabel" [(valuecod)]="sender.subcco"
+                            [(valuedes)]="sender.dessubcco" [(disabled)]="sender.disabledSubcco" type="subccosto"
+                            [withBuscar]="true" [withBuscar2]="true" [allDisabled]="!enableSubccosto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Proyecto" [wlabel]="wlabel" [(valuecod)]="sender.proyec"
+                            [(valuedes)]="sender.desproyec" [(disabled)]="sender.disabledProyec" type="proyecto"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="lstProyectos()"
+                            [allDisabled]="!enableProyecto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Cta Alternativa" [wlabel]="wlabel" [(valuecod)]="sender.ctaalternativa"
+                            [(valuedes)]="sender.desctaalternativa" [(disabled)]="sender.disabledctaalternativa" type="cta-alternativa"
+                            [withBuscar]="true" [withBuscar2]="true" [lista]="lstProyectos()"
+                            [allDisabled]="!enableProyecto()" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Col. Reg.Compras" [wlabel]="wlabel" [(value)]="sender.regcomcol" type="select"
+                            [lista]="lstColumnaCompras()" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true"
+                            [withTodos]="false" />
+                    </div>
+                </div> -->
+
+            </div>
+
+        </ng-template>
+
+
+    </ng-template>
+
+</app-md-generico>

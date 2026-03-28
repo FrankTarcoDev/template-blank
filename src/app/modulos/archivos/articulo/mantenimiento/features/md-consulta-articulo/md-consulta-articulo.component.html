@@ -1,0 +1,200 @@
+<app-md-generico [showFiltro]="true" [title]="title()" [dataFiltro]="haveData()" [(withFiltro)]="withFiltro" type="5"
+    [isModal]="isModal()" [scrollable]="isModal()">
+    <ng-template #body>
+        <div [@dropdownAnimation]="withFiltro() ? 'abierto' : 'cerrado'">
+            <div class="row pb-4">
+                <div class="col-lg-8">
+                    <div class="col-lg-10 {{padding}}">
+                        <app-doble-input [label]="inputs.TIPO_INVENTARIO.title" [tipoInput2]="2" [wlabel]="wlabel"
+                            [lista]="inventariosList()" [withTodos]="false" [(value)]="sender().tipinv"
+                            keyCodigo="tipinv" keyDescri="dtipinv" [disabled1]="showContent()"
+                            [disabled2]="showContent()" [maxLength]="inputs.TIPO_INVENTARIO.len" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar [label]="inputs.CODIGO.title" type="articulo" [wlabel]="wlabel"
+                            [(valuecod)]="sender().codart" [(valuedes)]="sender().descri" [withBuscar2]="true"
+                            [withEvaluar]="true" [auxiliarData]="sender()" (emitirAdicionalData)="processData($event)"
+                            [(disabled)]="showContent" (disabledChange)="cleanData($event)"
+                            [maxLength]="inputs.CODIGO.len" />
+                    </div>
+
+                    <div class="col-lg-10 {{padding}}">
+                        <app-doble-input [label]="inputs.UNIDAD_MEDIDA.title" [tipoInput2]="2" [wlabel]="wlabel"
+                            [(value)]="sender().coduni" [lista]="unidadesList()" [withTodos]="false" keyCodigo="coduni"
+                            keyDescri="desuni" [disabled1]="true" [disabled2]="true"
+                            [maxLength]="inputs.UNIDAD_MEDIDA.len" />
+                    </div>
+
+                    <div class="col-9 col-md-6 {{padding}}">
+                        <app-input [label]="inputs.FECHA_MATRICULA.title" type="date" [wlabel]="wlabel"
+                            [(value)]="sender().fmatri" [disabled]="true" position="center" />
+                    </div>
+
+                    <div class="col-lg-10 {{padding}}">
+                        <app-doble-input [label]="inputs.CONTROL_STOCK.title" [tipoInput2]="2" [wlabel]="wlabel"
+                            [(value)]=" sender().consto" [lista]="controlStockList()" [withTodos]="false"
+                            keyCodigo="tipo" keyDescri="descripcion" [disabled1]="true" [disabled2]="true"
+                            [maxLength]="inputs.CONTROL_STOCK.len" />
+                    </div>
+
+                    <div class="col-9 col-md-6 {{padding}}">
+                        <app-input [label]="inputs.FACTOR_CONVERSION.title" type="number-format-decimal"
+                            formatNumber="1.4-4" [wlabel]="wlabel" [(value)]="sender().faccon" [disabled]="true"
+                            [maxLength]="inputs.FACTOR_CONVERSION.len" position="end" />
+                    </div>
+
+                    <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                        <div class="wlabel-div"></div>
+                        <app-check-box [id]="'agrupa'" name="agrupa" [label]="inputs.AGRUPA.title" value="agrupa"
+                            [binding]="sender().agrupa == 'S'" (bindingChange)="sender().agrupa = $event ? 'S' : 'N'"
+                            [disabled]="true" />
+                        <div class="pe-2"></div>
+                        <app-check-box [id]="'conesp'" name="conesp" [label]="inputs.OBLIGA_PAGO.title" value="conesp"
+                            [binding]="sender().conesp == 1" (bindingChange)="sender().conesp = $event ? 1 : 0"
+                            [disabled]="true" />
+                    </div>
+
+                    <div class="col-lg-10 {{padding}}">
+                        <app-input [label]="inputs.CODIGO_BARRA.title" [wlabel]="wlabel" [(value)]="sender().codbar"
+                            [disabled]="true" [maxLength]="inputs.CODIGO_BARRA.len" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input [label]="inputs.PROVEEDOR.title" [wlabel]="wlabel" [(value)]=" sender().codprv"
+                            [(value2)]=" sender().nompro" keyCodigo="tipo" keyDescri="descripcion" [disabled1]="true"
+                            [disabled2]="true" [maxLength]="inputs.PROVEEDOR.len" />
+                    </div>
+
+                    <div class="col-lg-8 {{padding}}">
+                        <app-input [label]="inputs.CODIGO_OEM.title" [wlabel]="wlabel" [(value)]="sender().codoem"
+                            [disabled]="true" [maxLength]="inputs.CODIGO_OEM.len" />
+                    </div>
+
+                    <div class="col-lg-8 {{padding}}">
+                        <app-input [label]="inputs.CODIGO_FABRICANTE_MARCA.title" [wlabel]="wlabel"
+                            [(value)]="sender().proart" [disabled]="true"
+                            [maxLength]="inputs.CODIGO_FABRICANTE_MARCA.len" />
+                    </div>
+                </div>
+                <div class="col-lg-3 ps-3 ps-md-4 pt-3 pt-lg-0">
+                    @if(showContent()){
+                    <div class="{{padding}}">
+                        <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" [withBuscar]="true"
+                            (accion)="findCostoPromedio()" [maxLength]="4" />
+                    </div>
+                    <app-table-advance [columns]="tableHeader" [rows]="lstCostosPromedio()"
+                        [altoContainer]="altoContainer()" />
+                    }
+                </div>
+            </div>
+        </div>
+        @if(showContent()) {
+        <div>
+            @let templates = {
+            'clases': Cclases,
+            'especificaciones': Cespecificaciones,
+            'imagenes': Cimagenes,
+            'clasesglobales': CclasesGlobales,
+            'listaprecios': ClistaPrecios,
+            'detraccion': Cdetraccion,
+            'stock': Cstock,
+            'cotizaciones': Ccotizaciones,
+            'ventas': Cventas,
+            'compras': Ccompras,
+            'preciosproveedor': CpreciosProveedor,
+            'comprometido': Ccomprometido,
+            'disponible': Cdisponible,
+            'porrecibir': CporRecibir,
+            'adjuntos': Cadjuntos
+            };
+            <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+                @for (item of dataTab(); track $index) {
+                <app-tab-item [id]="item.active" [title]="item.title">
+                    <ng-template>
+                        <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                    </ng-template>
+                </app-tab-item>
+                }
+            </app-nav-tabs>
+
+            <ng-template #Cclases>
+                <app-tab-articulo-table [(data)]="sender().clases" [key]="keysDetalleArticulo.CLASES"
+                    [withFiltro]="withFiltro()" [isConsult]="true" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cespecificaciones>
+                <app-tab-articulo-table [(data)]="sender().especificaciones" [key]="keysDetalleArticulo.ESPECIFICACION"
+                    [withFiltro]="withFiltro()" [isConsult]="true" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cimagenes>
+                <app-tab-articulo-imagen [sender]="sender()" [isConsult]="true" />
+            </ng-template>
+
+            <ng-template #CclasesGlobales>
+                <app-tab-articulo-table [(data)]="sender().clasesglobal" [key]="keysDetalleArticulo.CLASES_GLOBALES"
+                    [withFiltro]="withFiltro()" [isConsult]="true" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #ClistaPrecios>
+                <app-tab-articulo-table [data]="lstListaPrecios()" [key]="keysDetalleArticulo.LISTA_PRECIOS"
+                    [withFiltro]="withFiltro()" [isConsult]="true" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cdetraccion>
+                <app-tab-articulo-detraccion-glosa [(sender)]="sender().detraccion" [data1List]="lstDetracciones()"
+                    [data2List]="lstOperaciones()" [data3List]="lstBienServicios()"
+                    [key]="keysDetalleArticulo.DETRACCION" [isConsult]="true" />
+            </ng-template>
+
+            <ng-template #Cstock>
+                <app-tab-articulo-table [data]="lstStockAlmacen()" [key]="keysDetalleArticulo.STOCK"
+                    [withFiltro]="withFiltro()" [isConsult]="true" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Ccotizaciones>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.COTIZACION" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cventas>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.VENTA" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Ccompras>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.COMPRA" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #CpreciosProveedor>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.PRECIO_PROVEEDOR" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Ccomprometido>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.COMPROMETIDO" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cdisponible>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.DISPONIBLE" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #CporRecibir>
+                <app-tab-articulo-buscar-detalle [tipdoc]="keysPeticionDocumento.POR_RECIBIR" [sender]="sender()"
+                    [(withFiltro)]="withFiltro" [isModal]="isModal()" />
+            </ng-template>
+
+            <ng-template #Cadjuntos>
+                @if(sender().codart){
+                <app-md-documentos-adjuntos typeAdjunto="articulo" [tipinv]="sender().tipinv" [codart]="sender().codart"
+                    [isModal]="false" [isConsult]="true" />
+                }
+            </ng-template>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,52 @@
+<app-md-generico [title]="title" type="7">
+    <ng-template #body>
+        <div class="pb-3">
+            <app-button texto="Imprimir asiento contabilizado" icon="imprimir" color="gris" />
+        </div>
+
+        <div class="col-md-12 pt-2">
+            <app-ui-row-registro-compras-sire [rows]="details()" [columns]="tableHeader()" [altoContainer]="300" [withCheckbox]="false" >
+            </app-ui-row-registro-compras-sire>
+        </div>
+
+        
+    </ng-template>
+
+    <ng-template #footer>
+
+        <p class="py-0 my-0 fw-bold fs-7">
+            Importe total MN: {{sumMN() | number: '1.2-2'}} | Importe total ME: {{sumME() | number: '1.2-2'}}
+        </p>
+        
+        @if (isLiquidate()) {
+            <app-button texto="Desliquidar" icon="check" color="plomo" (accion)="change()" />
+        }@else {
+            <app-button texto="Liquidar" icon="liquidar" color="azul" (accion)="save()" />
+        }
+        
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #inputTable let-row let-column="column">
+
+    @if (column.fieldname == 'concep') {
+    <input type="text" class="form-control" [(ngModel)]="row.concep" id="concepto_generate_flujo_caja" [disabled]="isLiquidate()"
+        name="concepto_generate_flujo_caja" />
+    }
+
+    @if (column.fieldname == 'coduni') {
+    <app-doble-input-buscar [(valuecod)]="row.coduni" [(valuedes)]="row.desuni"
+        [(disabled)]="row.disabledUnidad" [withBuscar2]="true" type="unidad_negocio" [oneinput]="true"
+        viewInput="descri" [allDisabled]="isLiquidate()"
+        [lista]="rxUnidades.data()" />
+    }
+
+    @if (column.fieldname == 'codflu') {
+    <app-doble-input-buscar [(valuecod)]="row.codflu" [(valuedes)]="row.desflu"
+        [(disabled)]="row.disabledFlujo" [withBuscar2]="true" type="flujo_caja" [oneinput]="true" viewInput="descri"
+        [allDisabled]="isLiquidate()"
+        [lista]="rxFlujo.data()"
+         />
+    }
+</ng-template>

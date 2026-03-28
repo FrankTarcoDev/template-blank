@@ -1,0 +1,34 @@
+<app-md-generico title="Lista de notificaciones" [showAlerta]="true" type="5" >
+
+    <ng-template #body >
+        
+        <app-button color="azul" icon="buscar" texto="Buscar" (accion)="search()" />
+
+        <div class="row pt-2">
+
+            <div class="col-lg-4 col-xl-3 {{padding}}">
+                <app-input label="Fecha desde" [wlabel]="wlabel" [(value)]="fdesde" type="date" />
+            </div>
+
+            <div class="col-lg-4 col-xl-3 {{padding}}">
+                <app-input label="Fecha hasta" [wlabel]="wlabel" [(value)]="fhasta" type="date" />
+            </div>
+        </div>
+
+        @if(haveData()) {
+            <div @fadeInOut class="col-md-12">
+            <app-table-ultimate [rows]="dataList()" [columns]="header()" [activeMobileMode]="false" [rowClassFn]="rowClassFn" 
+            [altoContainer]="320" />
+        </div>
+        }
+        
+
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #tableItem let-row let-column="column">
+    @if (column.fieldname == 'mensaje') {
+        <div [innerHTML]="row.mensaje"></div>
+    }
+</ng-template>

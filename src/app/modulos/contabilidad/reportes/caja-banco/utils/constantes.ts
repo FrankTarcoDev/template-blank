@@ -1,0 +1,5 @@
+export const PAGES_CAJA_BANCOS_REPORTES = {
+    'MOVIMIENTOS': 1,
+    'CUENTA_CORRIENTE':2,
+    'FECHA':3
+}

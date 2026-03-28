@@ -1,0 +1,38 @@
+<nav class="bottom-nav" [class.visible]="isVisible()">
+    @for (item of menuItems(); track $index) {
+    @if (item.type == 'dropdown') {
+    <div class="bottom-nav-dropdown">
+        <button class="bottom-nav-item" [class.active]="activeDropdown() === $index"
+            (click)="toggleDropdown($index, $event)">
+            <i [class]="item.icon"></i>
+            <span>{{ item.label }}</span>
+        </button>
+
+        @if (activeDropdown() == $index) {
+        <div class="dropdown-menu show" (click)="onDropdownClick($event)">
+            @for (subItem of item.items; track subItem.label; let last = $last; let first = $first) {
+
+            <button class="dropdown-item"
+                [ngClass]="{'border-top-radius': first, 'border-bottom-radius': last}"
+                (click)="onSubItemClick(subItem, $event)">
+
+                <i [class]="subItem.icon" class="me-2"></i>
+                <span class="flex-grow-1">{{ subItem.label }}</span>
+
+                @if (subItem.value) {
+                <span class="fw-semibold ms-2">{{ subItem.value }}</span>
+                }
+            </button>
+
+            }
+        </div>
+        }
+    </div>
+    } @else {
+    <button class="bottom-nav-item" [class.active]="item.active" (click)="onItemClick($index, item, $event)">
+        <i [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+    </button>
+    }
+    }
+</nav>

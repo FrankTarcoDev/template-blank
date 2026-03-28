@@ -1,0 +1,13 @@
+<app-md-generico title="Búsqueda de {{title()}}" type="5">
+    <ng-template #body>
+        <div class="modal-body py-0 my-0">
+            <div class="row pb-4">
+                <div class="col-12">
+                    <app-table-busqueda [columns]="tableHeader" [rows]="filterList()" [withFiltro]="true"
+                        [altoContainer]="318" (emitirSelected)="enviarDataTable($event)"
+                        (emitirBusqueda)="emitirBusqueda($event)" colorHeader="normal" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,45 @@
+<app-md-generico [title]="mapTitle[key]" type="4" (continuar)="enviar()">
+
+    <ng-template #body>
+        <div class="row">
+            <div class="{{class()}}" [ngClass]="padding()">
+                <app-doble-input-buscar [label]="mapLabel[key]" [wlabel]="wlabel()" [type]="getTipo()"
+                    [(valuecod)]="codcli" [withBuscar2]="true" [(disabled)]="disabledCliente" />
+            </div>
+
+            <div class="{{class()}}" [ngClass]="padding()">
+                <app-doble-input label="T. Documento" [wlabel]="wlabel()" [lista]="documentosList()" [tipoInput2]="2"
+                    [(value)]="tipdoc" [keyCodigo]="mapKeyDocumentos[key]" keyDescri="descri" [joinInfo]="true"
+                    typeKey="string" />
+            </div>
+
+            <div class="col-md-6" [ngClass]="padding()">
+                <app-doble-input label="Medio de pago" [wlabel]="wlabel()" [lista]="medioPagoList()" [tipoInput2]="2"
+                    [(value)]="mpago" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                    [firstItemDefault]="true" [joinInfo]="true" />
+            </div>
+        </div>
+        <div class="py-2">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="buscar()" />
+        </div>
+
+        @if (dataList().length > 0) {
+        <div @fadeInOut class="col-md-12">
+
+            <app-table-advance [rows]="dataList()" [columns]="tableHeader[key]" [withCheckbox]="true"
+                [withFiltro]="true" [altoContainer]="470" [(selectItems)]="selectedItems"></app-table-advance>
+
+        </div>
+        }
+
+
+        @if (key == 'cxc') {
+        <div class="pt-3">
+            <app-check-box label="Descuenta tasa de retención a cliente agentes de retención" [(binding)]="desc" />
+        </div>
+        }
+
+
+    </ng-template>
+
+</app-md-generico>

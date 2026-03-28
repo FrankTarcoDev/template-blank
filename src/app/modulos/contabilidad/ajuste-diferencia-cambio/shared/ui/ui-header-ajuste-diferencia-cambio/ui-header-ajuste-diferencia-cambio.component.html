@@ -1,0 +1,63 @@
+<div class="row pt-2">
+    <div class="col-md-12 col-lg-8 {{padding}}">
+        <app-doble-input label="Libro" [wlabel]="wlabel" [(value)]="sender().libro" [tipoInput2]="2" [lista]="lstLibros"
+            keyCodigo="codlib" keyDescri="descri" [joinInfo]="true" [withTodos]="false" [disabled1]="true"
+            [disabled2]="true" />
+    </div>
+</div>
+
+@if (config().showCodtana) {
+<div class="row">
+    <div class="col-md-12 col-lg-8 {{padding}} ">
+        <app-doble-input label="Tipo de analisis" [wlabel]="wlabel" [(value)]="sender().codtana" [tipoInput2]="2"
+            [lista]="lstAnalitica()" keyCodigo="codtana" keyDescri="descri" [joinInfo]="true" [withTodos]="false"
+            [firstItemDefault]="true" />
+    </div>
+</div>
+}
+
+@if (config().showTcambio) {
+<div class="row">
+    <div class="col-md-12 col-lg-3"></div>
+    <div class="col-md-12 col-lg-5">
+        <div class="d-sm-flex d-sm-block d-none">
+            <div [style.min-width.px]="wlabel"></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Fecha</span></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Compra</span></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Venta</span></div>
+        </div>
+    </div>
+</div>
+}
+
+<div class="row">
+    <div class="col-md-12 col-lg-3 {{padding}} ">
+        <app-input label="Fecha al" [wlabel]="wlabel" [(value)]="sender().fecha" type="date" [blur]="blurFecha()" />
+    </div>
+
+    @if (config().showTcambio) {
+    <div class="col-md-12 col-lg-5 {{padding}} pe-3">
+        <app-triple-input label="Tipo de cambio" type="input" subtype="date" position="end" [wlabel]="wlabel"
+            [(value)]="sender().femisi" [(value2)]="sender().tcamb01" [(value3)]="sender().tcamb02" formatNumber="1.3-3"
+            [blur1]="blurCambio()" />
+    </div>
+    }
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-lg-8 {{padding}} ">
+        <app-doble-input label="Moneda" [wlabel]="wlabel" [tipoInput2]="2" [(value)]="sender().moneda"
+            [lista]="lstMonedas()" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false"
+            [disabled1]="config().disabledMoneda" [disabled2]="config().disabledMoneda" />
+    </div>
+</div>
+
+@if (config().showCliente) {
+<div class="row">
+    <div class="col-md-12 col-lg-8 {{padding}} ">
+        <app-doble-input-buscar label="Cliente" [wlabel]="wlabel" type="cliente" [(valuecod)]="sender().codcli"
+            [(valuedes)]="sender().razonc" [(disabled)]="sender().disabledCli" [withBuscar2]="true" />
+    </div>
+</div>
+}

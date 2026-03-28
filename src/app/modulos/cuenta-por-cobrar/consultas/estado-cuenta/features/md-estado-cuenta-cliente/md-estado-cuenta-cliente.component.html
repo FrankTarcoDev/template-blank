@@ -1,0 +1,90 @@
+<app-md-generico [title]="title + (descli ? ' - ' + descli : '')" [isModal]="isModal()" [showFiltro]="true"
+    [dataFiltro]="haveData()" type="5" sizeTitle="7" [(withFiltro)]="withFiltro" [scrollable]="isModal()">
+    <ng-template #body>
+
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="getCxcByCliente()" class="pb-1 pb-lg-0" />
+            @if(disabledCli()){
+            <app-dropdown-menu [options]="opcionesDropdownEstadoCuenta()"
+                [buttonProperties]="buttonPropertiesEstadoCuentaPDF" class="pb-1 pb-lg-0" />
+            <app-button texto="Estado cuenta" icon="excel" color="verde"
+                (accion)="onDownloadExcelEstadoCuentaPendientes()" class="pb-1 pb-lg-0" />
+            <app-dropdown-menu [options]="opcionesDropdownDocsCancelados()"
+                [buttonProperties]="buttonPropertiesDocCanceladosPDF" />
+            }
+        </div>
+
+
+        <div [@dropdownAnimation]="claseFiltro()">
+            <div class="row">
+                <div class="col-md-6">
+                    <app-doble-input-buscar label="Cliente" [(valuecod)]="codcli" [(valuedes)]="descli"
+                        [(disabled)]="disabledCli" type="cliente" [withBuscar2]="true" [isVertical]="true"
+                        [isRequired]="true" />
+
+                    <app-input label="Observación" type="text-area" [(value)]="clienteCredito.castobserv"
+                        [isVertical]="true" [alto]="3" [disabled]="true" />
+                </div>
+
+                <div class="col-md-6">
+                    <div class="col-12 {{padding}}">
+                        <app-doble-input label="Linea de crédito" [(value)]="clienteCredito.simbolo"
+                            [value2]="clienteCredito.limcre2 | number:'1.2-2'" [disabled1]="true" [disabled2]="true"
+                            [wlabel]="wLabelCol2" />
+                    </div>
+                    <div class="col-12 {{padding}}">
+                        <app-doble-input label="Disponible" [disabled1]="true" [(value)]="clienteCredito.simbolo"
+                            [value2]="clienteCredito.saldo | number:'1.2-2'" [disabled2]="true" [wlabel]="wLabelCol2" />
+                    </div>
+                    <div class="col-12 {{padding}}">
+                        <app-doble-input label="Forma de pago" [disabled1]="true" [disabled2]="true"
+                            [(value)]="clienteCredito.codpag2" [(value2)]="clienteCredito.despag2"
+                            [wlabel]="wLabelCol2" />
+                    </div>
+                    <div class="col-12 {{padding}}">
+                        <app-input label="Fidelidad" [disabled]="true" [wlabel]="wLabelCol2"
+                            [(value)]="clienteCredito.desfidelidad" />
+                    </div>
+                    <div class="col-12 {{padding}}">
+                        <app-input label="Ubicación" [lista]="ubicacionesList()" [(value)]="ubicacion" type="select"
+                            keyCodigo="codubi" keyDescri="desubi" [wlabel]="wLabelCol2" [withTodos]="false" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row ps-2 py-2">
+                <app-list-option label="Filtrar por" type="radio" [isVertical]="true" [(value)]="solopendientes"
+                    [lista]="soloPendientesList" keyCodigo="codigo" keyDescri="descri" />
+            </div>
+
+            <div class="row ps-2 pt-1 pb-2">
+                <app-check-box label="Incluye documentos destacados" [(binding)]="incdocdes" />
+            </div>
+        </div>
+
+        @if (haveData()) {
+        <div class="col-12 pt-2">
+            <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+                <app-tab-item [id]="dataTab()['general'].active" [title]="dataTab()['general'].title">
+                    <ng-template>
+                        <app-table-advance [rows]="dataList()" [columns]="tableHeaderDetalle" [withFiltro]="true"
+                            titleTabla="Cuenta" [identifier]="['comprobante']" [altoContainer]="altoContainer()">
+                            <ng-template #customActions let-row>
+                                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                            </ng-template>
+                        </app-table-advance>
+                    </ng-template>
+                </app-tab-item>
+
+                <app-tab-item [id]="dataTab()['resumen'].active" [title]="dataTab()['resumen'].title">
+                    <ng-template>
+                        <app-table-advance [rows]="resumen()" [columns]="tableHeaderResumen" [withFiltro]="true"
+                            [altoContainer]="375">
+                        </app-table-advance>
+                    </ng-template>
+                </app-tab-item>
+            </app-nav-tabs>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

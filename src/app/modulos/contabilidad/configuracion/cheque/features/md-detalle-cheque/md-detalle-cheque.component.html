@@ -1,0 +1,28 @@
+<app-md-generico [title]="safeTitle()" type="5">
+
+    <ng-template #body>
+        <div>
+            <app-button [texto]="textButton()" [disabled]="!haveSelected()" color="verde" icon="check" (accion)="activarMasivo()" />
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                @if (haveData()) {
+                <app-table-ultimate @fadeInOut [rows]="dataList()" [columns]="header" [activeMobileMode]="false"
+                    [altoContainer]="400" [withFiltro]="true" [withCheckbox]="true" [(selectItems)]="selected"
+                    [rendered]="render" >
+                    <ng-template #customActions let-row>
+                        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                    </ng-template>
+                </app-table-ultimate>
+                }
+                <div class="d-flex justify-content-center mt-3">
+                    <app-paginador [total]="totalRegisters()" [limit]="100" [loaddata]="loadData" [(page)]="page" />
+                </div>
+
+            </div>
+
+        </div>
+
+    </ng-template>
+
+</app-md-generico>

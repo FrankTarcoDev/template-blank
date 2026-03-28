@@ -1,0 +1,57 @@
+<app-md-generico [title]="title" type="APROB" [scrollable]="false" (continuar)="aprobarDesaprobar('S')" (continuar2)="aprobarDesaprobar('N')">
+    <ng-template #body>
+        <div class="p-2">
+
+            <div class="row">
+                <div class="col-md-12 col-lg-6 {{padding}}">
+                    <app-doble-input label="Personal" [wlabel]="wlabel" [(value)]="header.codper" [(value2)]="header.personal" [disabled1]="true" [disabled2]="true" />
+                </div>
+                <div class=" col-md-12 col-lg-6 {{padding}}">
+                    <app-doble-input label="Moneda" [wlabel]="wlabel" [value]="header.moneda" [tipoInput2]="2" [lista]="monedaList" keyCodigo="codmon" keyDescri="desmon"  [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-lg-6 {{padding}}">
+                    <app-doble-input label="Medio de pago" [wlabel]="wlabel" [(value)]="header.tippago" [(value2)]="header.tippagoDesc"
+                        [disabled1]="true" [disabled2]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-6 {{padding}}">
+                    <app-input label="Fondo" [wlabel]="wlabel" [(value)]="header.fondo" type="number-format-decimal" position="end" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-lg-6 {{padding}}">
+                    <app-input label="Concepto" [wlabel]="wlabel" [value]="header.concep" [disabled]="true" />
+                </div>
+                <div class="col-md-12 col-lg-6 {{padding}}">
+                    <app-doble-input label="Cta de pago" [tipoInput2]="1" [wlabel]="wlabel"
+                        [value]="header.ctapago" [value2]="header.ctapagoDesc" [disabled1]="true"
+                        [disabled2]="true" />
+                </div>
+            </div>
+
+            <div class="col-md-12 pt-2">
+                <app-table-advance-optimizada [rows]="dataList" [columns]="tableHeader" titleTabla="Registro" [identifier]="['numint']" [altoContainer]="460" >
+                    <ng-template #customActions let-row>
+                        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                    </ng-template>
+                </app-table-advance-optimizada>
+            </div>
+
+        </div>
+
+        <div class="col-md-12 text-end">
+            @let totales = rxTotales.value() ?? null;
+            @if (totales) {
+            <p class="fw-bold fs-7 my-0">Fondo: <span class="ps-3"> {{ totales?.fondo| number: '1.2-2'}}
+                </span></p>
+            <p class="fw-bold fs-7 my-0">Disponible: <span class="ps-3"> {{totales?.saldo | number:
+                    '1.2-2'}}</span></p>
+            }
+            
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,28 @@
+<div class="console-wrapper shadow-sm">
+
+    <div class="console-header d-flex justify-content-between align-items-center px-3 py-2">
+
+        <div class="d-flex align-items-center gap-2">
+            <span class="dot bg-danger"></span>
+            <span class="dot bg-warning"></span>
+            <span class="dot bg-success"></span>
+            <span class="ms-2 text-muted small">request.json</span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light fs-6" (click)="copy(body())">
+                Copy
+            </button>
+
+            <button class="btn btn-sm btn-outline-light fs-6" (click)="toggleExpand()">
+                Expand
+            </button>
+        </div>
+
+    </div>
+
+    <div class="console-body p-3" [class.expanded]="expanded()">
+        <pre class="mb-0 text-light">{{ body() | json }}</pre>
+    </div>
+
+</div>

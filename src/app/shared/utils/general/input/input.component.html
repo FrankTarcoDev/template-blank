@@ -1,0 +1,163 @@
+@if (isVertical()) {
+<label [ngClass]="{'text-error': isImportant()}" [for]="inputId" [style.min-width]="wlabel() + 'px'"> {{label()}} @if
+    (isRequired()) {<span class="fw-bold text-danger">(*)</span>}</label>
+}
+<div class="d-flex align-items-{{position_row()}}">
+    @if (!isVertical()) {
+    <label [ngClass]="{'text-error': isImportant()}" [for]="inputId" [style.min-width]="wlabel() + 'px'"> {{label()}}
+        @if (isRequired()) {<span class="fw-bold text-danger">(*)</span>}</label>
+    }
+    <div class="flex-grow-1 me-2">
+        <div [ngClass]="{'d-block': typeStandar() == 'date','d-flex align-items-center': typeStandar() != 'date', 'flex-column': showTopLabel(),  'input-with-button': withBuscar() }"
+            class="position-relative">
+
+            @if (showTopLabel() && topLabelText()) {
+            <div class="input-top-label">
+                <label class="fw-bold">{{ topLabelText() }}</label>
+            </div>
+            }
+
+            @if (!distintInputs.includes(typeStandar())) {
+            <input [type]="typeStandar()" (blur)="callBlur()" (keyup.enter)="ejecutarAccion()" (input)="keyup()?.()"
+                class="form-control text-{{position()}}" [placeholder]="placeholder()"
+                [attr.data-active-focus]="activeFocus() == false ? 'false' : ''" [style.color]="customTextColor() + ' !important'"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [style.max-width.px]="maxWidth()"
+                (focus)="invalidInput.set(false)" autocomplete="off" [ngClass]="invalidInput() ? 'input-error' : ''"
+                [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value" [id]="inputId"
+                [caracteresCodigo]="validaCodigo()" [name]="inputId" [attr.maxlength]="maxLength()">
+            }
+
+            @if (typeStandar() == 'input-switch') {
+            <div class="d-flex w-100">
+                <div class="flex-grow-1">
+                    <input type="text" class="form-control" (blur)="callBlur()" (input)="keyup()?.()"
+                        [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                        [style.--focus-border-color]="customBorderColor()"
+                        [style.--focus-box-shadow]="customBoxShadow()" [style.--focus-transition]="customTransition()"
+                        [ngClass]="'text-' + position()" [style.max-width.px]="maxWidth()"
+                        [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value" [id]="inputId"
+                        [name]="inputId" [caracteresCodigo]="validaCodigo()" [attr.maxlength]="maxLength()"
+                        (focus)="invalidInput.set(false)">
+                </div>
+                <div class="px-2">
+                    <app-switch-activo valueOn="S" valueOff="N" [id]="`switch_${inputId}`" [(model)]="value2" />
+                </div>
+            </div>
+            }
+
+            @if (typeStandar() == 'number-format-decimal') {
+            <input type="text" class="form-control" (blur)="callBlur()" (input)="keyup()?.()"
+                [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [ngClass]="'text-' + position()"
+                [style.max-width.px]="maxWidth()" [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value"
+                [id]="inputId" [name]="inputId" [appDecimal]="formatNumber()" onlyNumberFlex
+                [attr.maxlength]="maxLength()" (focus)="invalidInput.set(false)">
+            }
+
+            @if (typeStandar() == 'number-integer') {
+            <input type="text" class="form-control text-{{position()}}" (blur)="callBlur()" (input)="keyup()?.()"
+                [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [style.max-width.px]="maxWidth()"
+                [ngClass]="invalidInput() ? 'input-error' : ''" [disabled]="allDisabled() ? true : disabled()"
+                [(ngModel)]="value" [id]="inputId" [name]="inputId" onlyNumber [attr.maxlength]="maxLength()"
+                (focus)="invalidInput.set(false)">
+            }
+
+            @if (typeStandar() == 'day') {
+            <input type="text" class="form-control text-{{position()}}" (blur)="callBlur()" (input)="keyup()?.()"
+                [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [style.max-width.px]="maxWidth()"
+                [ngClass]="invalidInput() ? 'input-error' : ''" [disabled]="allDisabled() ? true : disabled()"
+                [(ngModel)]="value" [id]="inputId" [name]="inputId" onlyDay [attr.maxlength]="maxLength()"
+                (focus)="invalidInput.set(false)">
+            }
+
+            @if (typeStandar() == 'date') {
+            <input type="date" class="form-control text-{{position()}}" (blur)="callBlur()" (input)="keyup()?.()"
+                [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [ngClass]="invalidInput() ? 'input-error' : ''"
+                [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value" [id]="inputId" [name]="inputId"
+                (focus)="invalidInput.set(false)">
+            }
+
+            @if (typeStandar() == 'time') {
+            <input type="time" class="form-control text-{{position()}}" (blur)="callBlur()" (input)="keyup()?.()"
+                [placeholder]="placeholder()" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [ngClass]="invalidInput() ? 'input-error' : ''"
+                [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value" [id]="inputId" [name]="inputId"
+                (focus)="invalidInput.set(false)">
+            }
+
+            @if (typeStandar() == 'text-area') {
+            <textarea class="{{'text-' + position()}} form-area" [placeholder]="placeholder()"
+                [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [style.--focus-border-color]="customBorderColor()" [style.--focus-box-shadow]="customBoxShadow()"
+                [style.--focus-transition]="customTransition()" [id]="inputId" [name]="inputId"
+                [disabled]="allDisabled() ? true : disabled()" [(ngModel)]="value" [rows]="alto()"
+                [attr.maxlength]="maxLength()" (focus)="invalidInput.set(false)">
+
+                </textarea>
+            }
+
+            @if (typeStandar() == 'select') {
+            <select class="form-select" [attr.data-active-focus]="activeFocus() == false ? 'false' : ''"
+                [class.text-error]="isImportant()" [style.--focus-border-color]="customBorderColor()"
+                [style.--focus-box-shadow]="customBoxShadow()" [style.--focus-transition]="customTransition()"
+                [style.max-width.px]="maxWidth()" [style.min-width.px]="maxWidth()" [(ngModel)]="value"
+                [disabled]="allDisabled() ? true : disabled()" [id]="inputId" [name]="inputId" (change)="emitirChange()"
+                (focus)="focusInput()">
+                @if (withTodos()) {
+                <option [value]="typeKey() == 'number' ? -1 : ''">Todos</option>
+                }
+                @for (item of lista(); track $index) {
+                @if (!keyCodigo()) {
+                <option [value]="item"> {{ item }}</option>
+                }
+                @if (keyCodigo()) {
+                <option [value]="item[keyCodigo()]"> {{ joinInfo() ? item[keyCodigo()] + ' - ' + item[keyDescri()] :
+                    item[keyDescri()]}}</option>
+                }
+
+                }
+            </select>
+            }
+
+            @if (withBuscar()) {
+            <button class="btn boton-buscar fs-7" [ngClass]="classButton()" [disabled]="allDisabled()"
+                (click)="ejecutarAccion()">
+                <i [ngClass]="iconButton()"></i>
+            </button>
+            }
+            @if (withChangeInput()) {
+            <button class="btn boton-buscar bg-search fs-7" [disabled]="allDisabled()" (click)="changeInputAction()">
+                <i [ngClass]="typeStandar() == 'select' ? 'fas fa-times' : 'fa solid fa-pen'"></i>
+            </button>
+            }
+            @if (invalidInput()) {
+            <div class="infoBox" @fadeInOut><i class="fas fa-exclamation-triangle fs-9 text-danger"></i> Ocurrió un
+                error: El campo es obligatorio, asegúrese de ingresar datos válidos.</div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@if (textoAyuda() && typeStandar() == 'text-area') {
+<div class="d-flex flex-wrap justify-content-between align-items-center px-2">
+    <span class="text-error fs-6">{{textoAyuda()}}</span>
+    <span class="text-dark fs-6 fw-5">{{ valueSize() }}/{{maxLength()}} caracteres</span>
+</div>
+}
+
+@if (sinAyuda() && typeStandar() == 'text-area') {
+<div class="d-flex flex-wrap justify-content-between align-items-center px-2">
+    <span class="text-error fs-6"></span>
+    <span class="text-dark fs-6 fw-5">{{ valueSize() }}/{{maxLength()}} caracteres</span>
+</div>
+}

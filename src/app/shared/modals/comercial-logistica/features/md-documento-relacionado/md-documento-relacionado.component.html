@@ -1,0 +1,31 @@
+<app-md-generico title="Relaciona detalle documento" type="1" (continuar)="onContinuar()">
+    <ng-template #body>
+        <p class="text-center fw-bold fs-7 bg-secondary p-1">Detalle de orden de pedido</p>
+        <div class="pt-1">
+            <app-table-ultimate [columns]="dataTableDetalle" [rows]="detalleCabecera()" [altoContainer]="660"
+                (selectedRowChange)="onSelectedRow($event)" [activeMobileMode]="false" />
+        </div>
+
+        <hr>
+
+        <div class="row pb-1">
+            <div class="col-md-6 col-xl-4 col-xxl-3">
+                <app-input label="Alm. Defecto" [(value)]="almacenDefecto"
+                    (valueChange)="onAlmacenDefectoChange($event)" [wlabel]="100" type="select" [lista]="almacenes"
+                    keyCodigo="codalm" keyDescri="descri" [withTodos]="false" />
+            </div>
+        </div>
+
+        <div class="row">
+            <app-table-detalle [columns]="dataTableDetalleRelacion" [rows]="detalleRelacion()" [altoContainer]="700"
+                (editEtiqueta)="onEditEtiqueta($event)" [(deleteItems)]="deleteItems" />
+        </div>
+
+        @if (itemSelected() > 0) {
+        <div class="pt-3 pb-1" @fadeInOut>
+            <app-button icon="eliminar" texto="Eliminar" atajo="d" color="gris" (accion)="deleteDetalleRelacion()" />
+            <span class="fs-7 fw-6"> {{itemSelected()}} registro(s) seleccionados</span>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

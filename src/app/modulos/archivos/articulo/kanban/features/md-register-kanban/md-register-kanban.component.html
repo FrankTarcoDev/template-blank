@@ -1,0 +1,29 @@
+<app-md-generico [title]="title()" type="1" (continuar)="save()">
+    <ng-template #body>
+        <div class="row px-2">
+            <div class="col-lg-8">
+                <app-input label="Código" type="input-switch" [wlabel]="wlabel" [(value)]="sender().codkan"
+                    [(value2)]="sender().swacti" [disabled]="isUpdate()" [isRequired]="true" [maxLength]="20" />
+            </div>
+
+            <div class="col-lg-8 {{padding}}">
+                <app-input label="Descripción" [wlabel]="wlabel" [(value)]="sender().deskan" [isRequired]="true"
+                    [maxLength]="100" />
+            </div>
+
+            <div class="{{padding}}">
+                <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel"
+                    [(value)]="sender().tipinv" [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv"
+                    keyDescri="dtipinv" [disabled1]="isUpdate()" [disabled2]="isUpdate()" [isRequired]="true"
+                    [firstItemDefault]="true" [validaLista]="true" (valueChange)="onChangeTipinv($event)" />
+            </div>
+
+            <div>
+                <app-doble-input label="Almacén" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().codalm"
+                    [lista]="almacenesList()" [withTodos]="false" keyCodigo="codalm" keyDescri="descri"
+                    [disabled1]="isUpdate()" [disabled2]="isUpdate()" [isRequired]="true" [firstItemDefault]="true"
+                    [validaLista]="true" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

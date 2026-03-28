@@ -1,0 +1,23 @@
+<app-md-generico [title]="isUpdate ? 'Modificar clase' : 'Nueva clase'" [type]="haveEspecificacion() ? '1' : '5'"
+    (continuar)="save()">
+    <ng-template #body>
+        @if (!haveEspecificacion()) {
+        <app-table-simple [rows]="dataList" [columns]="tableHeader" [withFiltro]="true" (selected)="change($event)"
+            [withSelect]="true" />
+        } @else {
+        <fieldset>
+            <legend>
+                @if (!isUpdate) {
+                <i class="fas fa-times clases py-2 me-2 fs-7 cursor-pointer" (click)="back()"></i>
+                } {{selectEspecificacion()?.descri}}
+            </legend>
+            <div class="col-md-9">
+                <app-input-clase [title]="changeTitle(selectEspecificacion())" [wlabel]="100"
+                    [item]="selectEspecificacion()" [required]="true"
+                    [value]="sender()[getClase(selectEspecificacion())]"
+                    (valueChange)="updateValor(getClase(selectEspecificacion()), $event)" />
+            </div>
+        </fieldset>
+        }
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,38 @@
+.mb-filter-radio {
+  margin-bottom: 0 !important;
+
+  @media (min-width: 443px) and (max-width: 767px) {
+    margin-bottom: 5px !important;
+  }
+}
+
+.radio-width {
+  width: 160px;
+}
+
+.border-radios {
+  border: 1px solid rgb(180, 180, 180);
+  border-radius: 10px;
+  transition: border 0.2s ease-in-out;
+}
+
+.border-radios:hover {
+  border: 1px solid rgb(121, 121, 121);
+}
+
+.border-radios-clases {
+  border: 1px solid rgb(180, 180, 180);
+  border-radius: 10px;
+  padding: 5px 10px 10px 10px;
+  transition: border 0.2s ease-in-out;
+}
+
+.border-radios-clases:hover {
+  border: 1px solid rgb(121, 121, 121);
+}
+
+@media (max-width: 575px) {
+  .radio-width {
+    display: none;
+  }
+}

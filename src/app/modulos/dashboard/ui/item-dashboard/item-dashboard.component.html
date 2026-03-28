@@ -1,0 +1,49 @@
+<div class="card mb-2" [ngClass]="colorClass()?colorClass():'bg-danger'">
+    <div class="card-body">
+        <div class="d-flex flex-column no-block">
+            <h5 class="fw-bold text-center mt-2 mb-0 fs-8" [ngClass]="textClass()">{{ titulo() }}</h5>
+            @if (isDesplegable()) {
+            <p class="text-center cursor-pointer mt-2 fs-7" [ngClass]="textClass()" (click)="toggleMostrar()">
+                {{ showContent() ? 'Ocultar información' : 'Ver información' }}
+            </p>
+            }
+            <div class="contenido" [ngClass]="{ 'expandido': showContent() || !isDesplegable() }">
+
+
+                @if (isLoading()) {
+
+                <div class="skeleton-lines-container mt-4 mb-2">
+                    <div class="skeleton-line long mt-3" [ngClass]="colorClass() + '-line'"></div>
+                    <div class="skeleton-line short mt-3" [ngClass]="colorClass() + '-line'"></div>
+                </div>
+
+                }@else {
+
+                <table class="table mt-3">
+                    @for (item of data(); track $index) {
+                    @if ( item[keyValue()] > 0 ) {
+                    <tr class="border-row" [ngClass]="item[keyValue()] == 0 ? '' :'cursor-pointer'"
+                        style="margin: 0; padding: 0;" (click)="item[keyValue()] != 0 && mover(item)">
+                        <td class="py-2">
+                            <p class="fw-7 fs-6 custom-text" [ngClass]="textClass()">{{ item[keyDescri()] }}</p>
+                        </td>
+                        <td>
+                            <p class="bg-transparent fw-7 fs-7 custom-text text-end pe-2" [ngClass]="textClass()">
+                                {{complemento()}}{{ item[keyValue()] }}</p>
+                        </td>
+                    </tr>
+                    }
+                    }@empty {
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            <p class="mb-0 fw-7 fs-7 custom-text" [ngClass]="textClass()">No hay información disponible
+                            </p>
+                        </td>
+                    </tr>
+                    }
+                </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

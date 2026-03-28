@@ -1,0 +1,51 @@
+<div class="md-inner">
+    <div class="modal-header py-2">
+        <div class="w-100">
+            <app-header [isModal]="isModal()" (cerrarModal)="cerrarModal()" [tamanio]="sizeTitle()"
+                [showAlerta]="showAlerta()" [textAlerta]="textAlerta()" [title]="title()" [showFiltro]="showFiltro()"
+                [hasData]="dataFiltro()" [(withFiltro)]="withFiltro" />
+        </div>
+    </div>
+
+    <div class="modal-body" [ngClass]="{ 'max-height': scrollable() }">
+        <ng-container *ngTemplateOutlet="content();"></ng-container>
+    </div>
+
+    @if( showFooter()){
+    <div class="modal-footer">
+        @if (footer()) {
+        <ng-container *ngTemplateOutlet="footer();"></ng-container>
+        }
+        @if (type() == '1') {
+        <app-button icon="adelante" texto="Continuar" color="verde" (accion)="continuar.emit()"
+            [disabled]="acceptDisabled()" />
+        }
+        @if (type() == '2') {
+        <app-button icon="guardar" texto="Guardar" color="azul" (accion)="continuar.emit()"
+            [disabled]="acceptDisabled()" />
+        }
+        @if (type() == '3') {
+        <app-button icon="imprimir" texto="Imprimir" color="gris" (accion)="continuar.emit()"
+            [disabled]="acceptDisabled()" />
+        }
+        @if( type() == '4'){
+        <app-button icon="agregar" texto="Adicionar" color="verde" (accion)="continuar.emit()"
+            [disabled]="acceptDisabled()" />
+        }
+        @if( type() == '6'){
+        <app-button icon="check" texto="Actualizar" color="azul" (accion)="continuar.emit()"
+            [disabled]="acceptDisabled()" />
+        }
+        @if( type() != '5'){
+        <app-button icon="cancelar" texto="Cancelar" color="amarillo" (accion)="cerrarModal()" />
+        }
+    </div>
+    }
+
+    @if( type() == 'APROB'){
+    <div class="modal-footer d-flex justify-content-center">
+        <app-button icon="aprobar" texto="Aprobar" color="verde" (accion)="continuar.emit()" />
+        <app-button icon="desaprobar" texto="Desaprobar" color="rojo" (accion)="continuar2.emit()" />
+    </div>
+    }
+</div>

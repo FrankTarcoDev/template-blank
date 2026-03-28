@@ -1,0 +1,76 @@
+<app-md-generico [title]="title()" [type]="typeModal()" (continuar)="save()">
+
+    <ng-template #body>
+        @if (!update()) {
+        <ng-container *ngTemplateOutlet="formGeneral"></ng-container>
+        }
+        @else {
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['general'].active" [title]="dataTab['general'].title">
+                <ng-template>
+                    <ng-container *ngTemplateOutlet="formGeneral"></ng-container>
+                </ng-template>
+            </app-tab-item>
+
+            <app-tab-item [id]="dataTab['clases'].active" [title]="dataTab['clases'].title">
+                <ng-template>
+
+                    <div class="pb-3">
+                        <app-button texto="Nuevo" icon="agregar" color="verde" (accion)="openNuevaClase()" />
+                        <app-button color="verde" texto="Ubigeo" icon="agregar" (accion)="openUbigeo()"
+                        [disabled]="ubigeoCompleto()" />
+                    </div>
+                    
+
+                    <app-table-ultimate [rows]="clases()" [columns]="header" [activeMobileMode]="false" >
+                        <ng-template #customActions let-row>
+                            <i class="fa fa-pen fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                                (click)="openClases(row)" [title]="`Modificar clase`"></i>
+                            <i class="fa fa-trash fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                                (click)="deleteResolver(row)" title="Eliminar clase"></i>
+                        </ng-template>
+                    </app-table-ultimate>
+
+                </ng-template>
+            </app-tab-item>
+        </app-nav-tabs>
+        }
+    </ng-template>
+
+</app-md-generico>
+
+
+<ng-template #formGeneral>
+
+    <div class="row px-2">
+        @for (input of inputs(); track $index) {
+        <div class="{{input.class}}">
+
+            @switch (input.modelo) {
+            @case ('doble') {
+
+            <app-doble-input label="{{input.label}}" [isRequired]="input.required" [wlabel]="input.wlabel"
+                [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]" [tipoInput2]="2" [lista]="input.lista"
+                [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri" [withTodos]="input.withTodos"
+                [joinInfo]="input.joinInfo" />
+
+            }
+
+            @case ('check') {
+            <app-check-box label="{{input.label}}" [(binding)]="sender[input.fieldname]" name="check_{{input.label}}"
+                [id]="`check_${input.label}`" />
+            }
+
+            @default {
+            <app-input label="{{input.label}}" [(disabled)]="input.disabled" [isRequired]="input.required"
+                [wlabel]="input.wlabel" [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]"
+                [(value2)]="sender[input.fieldname2]" [position]="input.position" [type]="input.type"
+                [lista]="input.lista" [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri"
+                [withTodos]="input.withTodos" [joinInfo]="input.joinInfo" />
+            }
+            }
+        </div>
+        }
+    </div>
+
+</ng-template>

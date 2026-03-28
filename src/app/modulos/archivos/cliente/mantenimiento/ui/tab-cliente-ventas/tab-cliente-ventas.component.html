@@ -1,0 +1,47 @@
+<div>
+    <fieldset>
+        <legend>Filtrar por fecha</legend>
+        <div class="row">
+            <div class="col-md-6 col-lg-4">
+                <app-input label="Desde" [wlabel]="80" type="date" [(value)]="dataRequest().fdesde" />
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <app-input label="Desde" [wlabel]="80" type="date" [(value)]="dataRequest().fhasta" />
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="row ps-3 pt-3 pb-2">
+        <div class="col-lg-8 pb-2">
+            <app-input label="Sucursal" [(value)]="dataRequest().codsuc" [wlabel]="80" keyCodigo="codsuc"
+                keyDescri="sucursal" [lista]="sucursalesList" [withTodos]="false" type="select" [joinInfo]="true" />
+        </div>
+
+        <div class="col-md-8 pb-2">
+            <app-doble-input label="Inventarios" [(value)]="dataRequest().tipinv" [wlabel]="80" [tipoInput2]="2"
+                keyCodigo="tipinv" keyDescri="dtipinv" [lista]="inventariosList" [withTodos]="false" [joinInfo]="true"
+                [disabled1]="disabledAll()" [disabled2]="disabledAll()" />
+        </div>
+
+        <div class="col-md-8 pb-2">
+            <app-doble-input-buscar label="Articulo" type="articulo" [(valuecod)]="dataRequest().codart"
+                [(allDisabled)]="disabledAll" [wlabel]="80" [withBuscar2]="true" [withCheckTodos]="true"
+                [auxiliarData]="dataRequest()" (allDisabledChange)="checkTodos($event)" />
+        </div>
+
+        <div class="mt-2 d-md-flex justify-content-between">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="findAll()" />
+            <app-alerta />
+        </div>
+    </div>
+
+    @if (haveData()) {
+    <app-table-advance [columns]="tableHeader" [rows]="data()" [altoContainer]="590" [withTotal]="true">
+        <ng-template #customActions let-row>
+            <app-dropdown-menu [options]="opcionesDropdown(row)" />
+        </ng-template>
+    </app-table-advance>
+    }
+
+</div>

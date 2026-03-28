@@ -1,0 +1,83 @@
+<app-md-generico title="Flujo de caja" type="7">
+
+    <ng-template #body>
+        @if(!isFlujoLiquidacion()){
+            @if(viewButtonGenerate()){
+            <div class="pb-3">
+                <app-button texto="Generar" icon="refresh" color="azul" (accion)="generateOperaciones()" />
+            </div>
+            }
+
+            <div class="row ps-lg-3">
+                <div class="col-md-6">
+
+                    <div class="col-md-12 col-lg-10 mb-1">
+                        <app-input label="Operaciones" [wlabel]="wlabel" [value]="cabecera().operacion" position="end"
+                            [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-10 mb-1">
+                        <app-input label="Importe" [wlabel]="wlabel" [value]="cabecera().importe" position="end"
+                            [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-10 mb-1">
+                        <app-input label="Moneda" [wlabel]="wlabel" [value]="cabecera().moneda" [allDisabled]="true" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+
+                    <div class="col-md-12 col-lg-10 mb-1">
+                        <app-input label="Importe MN" [wlabel]="wlabel" [value]="cabecera().importeMN" position="end"
+                            [allDisabled]="true" />
+                    </div>
+
+                    <div class="col-md-12 col-lg-10 mb-1">
+                        <app-input label="Importe ME" [wlabel]="wlabel" [value]="cabecera().importeME" position="end"
+                            [allDisabled]="true" />
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="col-md-12 pt-2">
+            <app-table-simple [columns]="tableHeader()" [rows]="operaciones()" position="block" [altoContainer]="300">
+                @if(!isFlujoLiquidacion()){
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdownDetalle(row)" />
+                </ng-template>
+                }
+            </app-table-simple>
+        </div>
+    </ng-template>
+    <ng-template #footer>
+        <p class="py-0 my-0 fw-bold fs-7">
+            Importe total MN: {{importeTotalMN() | number:'1.2-2'}} | Importe total ME: {{importeTotalME() |
+            number:'1.2-2'}}
+        </p>
+        @if (isFlujoLiquidacion()) {
+        <app-button [texto]="isVisibleLiquidar() ? 'Desliquidar' : 'Liquidar'"
+            [icon]="isVisibleLiquidar() ? 'check' : 'liquidar'" [color]="isVisibleLiquidar() ? 'plomo' : 'azul'"
+            (accion)="isVisibleLiquidar() ? onDesliquidar() : onLiquidar()" />
+        } @else {
+        <app-button [texto]="isVisibleLiquidar() ? 'Liquidar' : 'Guardar'" icon="liquidar" color="azul"
+            (accion)="isVisibleLiquidar() ? onLiquidar() : onSave()" />
+        }
+    </ng-template>
+
+</app-md-generico>
+<ng-template #inputTable let-row let-column="column">
+    @if (column.fieldname == 'concep') {
+    <input type="text" class="form-control" [(ngModel)]="row.concep" id="concepto_generate_flujo_caja"
+        [disabled]="row.situac == 'B'" name="concepto_generate_flujo_caja" />
+    }
+
+    @if (column.fieldname == 'coduni') {
+    <app-doble-input-buscar [(valuecod)]="row.coduni" [(valuedes)]="row.desuni" [(disabled)]="row.disabledUnidad"
+        [withBuscar2]="true" type="unidad_negocio" [oneinput]="true" viewInput="descri" />
+    }
+
+    @if (column.fieldname == 'codflu') {
+    <app-doble-input-buscar [(valuecod)]="row.codflu" [(valuedes)]="row.desflu" [(disabled)]="row.disabledFlujo"
+        [withBuscar2]="true" type="flujo_caja" [oneinput]="true" viewInput="descri" />
+    }
+</ng-template>

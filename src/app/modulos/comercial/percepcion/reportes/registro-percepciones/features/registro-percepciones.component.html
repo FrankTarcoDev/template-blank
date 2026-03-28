@@ -1,0 +1,23 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+    <app-button icon="imprimir" texto="Imprimir" atajo="i" color="gris" (accion)="printPDF()" />
+    <app-button icon="excel" texto="Excel" atajo="e" color="verde" (accion)="downloadExcel()" class="pt-1 pt-sm-0" />
+</div>
+
+<div class="row py-2 ps-lg-1">
+    <div>
+        <div class="col-9 col-sm-6 col-md-5 col-lg-4 col-xxl-3 {{padding}}">
+            <app-input label="Periodo" type="number-integer" [wlabel]="wlabel" [(value)]="dataRequest().periodo"
+                [maxLength]="4" />
+        </div>
+
+        <div class="col-9 col-sm-6 col-md-5 col-lg-4 col-xxl-3 {{padding}}">
+            <app-input label="Mes" type="select" [wlabel]="wlabel" [lista]="mesesList" [(value)]="dataRequest().mes"
+                keyCodigo="codigo" keyDescri="descri" />
+        </div>
+
+        <div class="col-md-9 col-lg-8 {{padding}}">
+            <app-doble-input-buscar label="Cliente" [wlabel]="wlabel" [withBuscar2]="true" type="cliente"
+                [(valuecod)]="dataRequest().codcli" [(valuedes)]="dataRequest().descli" />
+        </div>
+    </div>
+</div>

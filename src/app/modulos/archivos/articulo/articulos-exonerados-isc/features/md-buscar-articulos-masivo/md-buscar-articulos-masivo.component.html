@@ -1,0 +1,53 @@
+<app-md-generico [title]="title()" [showAlerta]="true" type="1" (continuar)="closeWithData()"
+    [acceptDisabled]="!haveDataDetalle()">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+            <app-button color="azul" texto="Buscar" icon="buscar" (accion)="findAll()" />
+        </div>
+
+        <div>
+            <div class="row">
+                <div class="col-md-8 col-lg-6 pb-1">
+                    <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().tipinv" [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv"
+                        keyDescri="dtipinv" [joinInfo]="true" [validaLista]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 col-lg-6">
+                    <app-input label="Descripción artículo" [wlabel]="wlabel" [(value)]="sender().desart"
+                        [maxLength]="100" [isRequired]="true" [enter]="findAll" />
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-3">
+            <app-table-ultimate [columns]="tableHeader()" [rows]="dataList()" [altoContainer]="660"
+                [activeMobileMode]="false" />
+        </div>
+
+        <hr>
+
+        <div>
+            <app-table-detalle [columns]="tableHeaderDetalle" [rows]="dataDetalle()" [lastItemDisabled]="false"
+                [withCheckbox]="false" [altoContainer]="700">
+                <ng-template #customActions let-row>
+                    <i class="fas fa-times fs-7 px-2 py-2 my-1 rounded-2 text-secondary bg-mid-button text-white shadow-sm cursor-pointer"
+                        title="Eliminar" (click)="deleteItem(row)"></i>
+                </ng-template>
+            </app-table-detalle>
+        </div>
+
+        <ng-template #accionTemplate let-row let-column="column">
+            @if (column.fieldname == 'selected') {
+            <div class="text-center">
+                <label>
+                    <input type="checkbox" (change)="createRow(row,$event)" [(ngModel)]="row._selected"
+                        class="form-check-input fs-8 border border-secondary mt-1" animatedCheckbox>
+                </label>
+            </div>
+            }
+        </ng-template>
+    </ng-template>
+</app-md-generico>

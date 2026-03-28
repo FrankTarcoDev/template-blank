@@ -1,0 +1,50 @@
+@if (showPreview()) {
+<div @fadeInOut class="ia-preview-panel" [class.minimized]="previewMinimized()" [class.ia-resizing]="isResizing() || isDragging()"
+    [style.width.px]="panelWidth()" [style.height.px]="previewMinimized() ? null : panelHeight()"
+    [style.left.px]="panelLeft()" [style.top.px]="panelTop()">
+    <!-- Resize handles -->
+    @if (!previewMinimized()) {
+    <div class="ia-resize-n" (mousedown)="startResize('n',  $event)"></div>
+    <div class="ia-resize-s" (mousedown)="startResize('s',  $event)"></div>
+    <div class="ia-resize-w" (mousedown)="startResize('w',  $event)"></div>
+    <div class="ia-resize-e" (mousedown)="startResize('e',  $event)"></div>
+    <div class="ia-resize-nw" (mousedown)="startResize('nw', $event)"></div>
+    <div class="ia-resize-ne" (mousedown)="startResize('ne', $event)"></div>
+    <div class="ia-resize-sw" (mousedown)="startResize('sw', $event)"></div>
+    <div class="ia-resize-se" (mousedown)="startResize('se', $event)"></div>
+    }
+
+    <div class="ia-preview-header" (mousedown)="startDrag($event)">
+        <span class="ia-preview-title" [title]="previewFileName()">
+            <i class="fas" [class.fa-file-image]="previewType() === 'image'"
+                [class.fa-file-pdf]="previewType() === 'pdf'"></i>
+            {{ previewFileName() }}
+        </span>
+        <div class="ia-preview-actions">
+            @if (isLoadingIA()) {
+            <span class="ia-loading-badge"><i class="fas fa-spinner fa-spin"></i> Procesando...</span>
+            } @else {
+            <span class="ia-done-badge"><i class="fas fa-check-circle"></i> Listo</span>
+            }
+            <button class="ia-btn-icon" (click)="togglePreviewMinimized()"
+                [title]="previewMinimized() ? 'Expandir' : 'Minimizar'">
+                <i class="fas" [class.fa-chevron-up]="previewMinimized()"
+                    [class.fa-chevron-down]="!previewMinimized()"></i>
+            </button>
+            <button class="ia-btn-icon ia-btn-close" (click)="closePreview()" title="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    @if (!previewMinimized()) {
+    <div class="ia-preview-body">
+        @if (previewType() === 'image') {
+        <img [src]="previewUrl()" alt="Previsualización" class="ia-preview-image" />
+        }
+        @if (previewType() === 'pdf') {
+        <iframe [src]="previewUrl()" class="ia-preview-pdf" title="Previsualización PDF"></iframe>
+        }
+    </div>
+    }
+</div>
+}

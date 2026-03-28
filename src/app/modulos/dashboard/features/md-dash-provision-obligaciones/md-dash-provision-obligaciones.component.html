@@ -1,0 +1,15 @@
+<app-md-generico [title]="title" type="5">
+    <ng-template #body>
+        <app-header-detalle-dashboard [(sender)]="sender" (search)="findAll()" />
+        @if(haveData()){
+        <div>
+            <app-table-ultimate [rows]="dataList()" [columns]="tableHeader()" [rendered]="condicionesCeldas"
+                titleTabla="Obligación" [identifier]="['planilla']" [altoContainer]="altoContainer" [withFiltro]="true">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

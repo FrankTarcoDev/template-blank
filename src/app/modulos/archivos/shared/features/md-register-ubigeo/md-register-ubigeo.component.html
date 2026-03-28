@@ -1,0 +1,26 @@
+@let titulo = hasDireccion() ? "Dirección Manual" : title();
+<app-md-generico [title]="titulo" type="2" (continuar)="save()">
+    <ng-template #body>
+        <div class="col-lg-9 {{padding}}">
+            <app-input label="Departamento" type="select" [wlabel]="wlabel" [(value)]="departamento"
+                [lista]="lstDepartamento()" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                [isRequired]="true" (valueChange)="departamentoChanged.set(true)" />
+        </div>
+
+        <div class="col-lg-9 {{padding}}">
+            <app-input label="Provincia" type="select" [wlabel]="wlabel" [(value)]="provincia" [lista]="lstProvincia()"
+                [withTodos]="false" keyCodigo="codigo" keyDescri="provincia" [isRequired]="true" />
+        </div>
+
+        <div class="col-lg-9">
+            @let label = hasDireccion() ? "Ubigeo" : "Distrito";
+            <app-input [label]="label" type="select" [wlabel]="wlabel" [(value)]="distrito" [lista]="lstDistrito()"
+                [withTodos]="false" keyCodigo="codigo" keyDescri="distrito" [isRequired]="true" />
+        </div>
+        @if (hasDireccion()) {
+        <div class="col-lg-9 mt-2">
+            <app-input label="Dirección" type="text" [wlabel]="wlabel" [(value)]="direccion" maxlength="50"/>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

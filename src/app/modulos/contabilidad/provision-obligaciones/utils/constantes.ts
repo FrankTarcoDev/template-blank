@@ -1,0 +1,1 @@
+export const ID_PROVISION_OBLIGACIONES = 'provision-obligaciones'

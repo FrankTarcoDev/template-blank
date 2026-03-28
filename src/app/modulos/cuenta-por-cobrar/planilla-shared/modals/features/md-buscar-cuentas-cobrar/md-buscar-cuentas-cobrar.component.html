@@ -1,0 +1,78 @@
+<app-md-generico [title]="mapTitle[key]" type="4" (continuar)="enviar()">
+
+    <ng-template #body>
+        <div class="row">
+            <div class="col-11 pe-0">
+                <div class="{{class()}}" [ngClass]="padding()" class="pe-0">
+                    @let labelInterlocutor = key == 'cxp' && isSubccostoSelected() ? 'Personal/Otros' : mapLabel[key];
+                    @let tipoBusqueda = key == 'cxp' && isSubccostoSelected() ? 'subccosto': getTipo();
+                    <app-doble-input-buscar [label]="labelInterlocutor" [wlabel]="wlabel()" [type]="tipoBusqueda"
+                        [(valuecod)]="codcli" [withBuscar2]="true" [(disabled)]="disabledCliente" />
+                </div>
+
+                <div class="{{class()}}" [ngClass]="padding()" class="pe-0">
+                    <app-doble-input label="T. Documento" [wlabel]="wlabel()" [lista]="documentosList()"
+                        [tipoInput2]="2" [(value)]="tipdoc" [keyCodigo]="mapKeyDocumentos[key]" keyDescri="descri"
+                        [joinInfo]="true" typeKey="string" />
+                </div>
+
+                <div class="{{class()}}" [ngClass]="padding()">
+                    <app-doble-input label="Medio de pago" [wlabel]="wlabel()" [lista]="medioPagoList()"
+                        [tipoInput2]="2" [(value)]="mpago" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                        [firstItemDefault]="true" [joinInfo]="true" />
+                </div>
+            </div>
+            @if(key == 'cxp'){
+            <button class="btn btn-secondary btn-sm col-auto px-1 py-0 fs-7 mt-3 mt-sm-0" type="button"
+                style="height: 23px;" (click)="isSubccostoSelected.set(!isSubccostoSelected())">
+                <i class="fas fa-random"></i>
+            </button>
+            }
+        </div>
+        @if(key == 'pago'){
+        <div class="row">
+            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                <app-input label="F. vencimiento" type="date" [wlabel]="wlabel()" [(value)]="fecha" />
+            </div>
+
+            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                <app-input label="Moneda" type="select" [wlabel]="wlabel()" [(value)]="moneda" [lista]="monedaList"
+                    keyCodigo="codmon" keyDescri="desmon" />
+            </div>
+
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 col-md-4">
+                <app-list-option type="radio" position="row" [(value)]="nacionalidad" [lista]="nacionalidadList"
+                    keyCodigo="codigo" keyDescri="descri" [wlabel]="wlabel()"/>
+            </div>
+        </div>
+        }
+
+        <div class="py-2">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="buscar()" />
+        </div>
+
+        @if (dataList().length > 0) {
+        <div @fadeInOut class="col-md-12">
+
+            <app-table-advance [rows]="dataList()" [columns]="tableHeader[key]" [withCheckbox]="true"
+                [withFiltro]="true" [altoContainer]="470" [(selectItems)]="selectedItems"
+                (selectItemsChange)="onSelectedItemsChange()"></app-table-advance>
+
+        </div>
+        }
+
+
+        @if (key == 'cxc' && selectedItems().length > 0) {
+        <div class="pt-3">
+            <app-check-box label="Descuenta tasa de retención a cliente agentes de retención" [(binding)]="desc"
+                (bindingChange)="onDescChange($event)" />
+        </div>
+        }
+
+
+    </ng-template>
+
+</app-md-generico>

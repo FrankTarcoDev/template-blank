@@ -1,0 +1,82 @@
+<div class="cp">
+  <div class="cp-search">
+    <i class="fas fa-search cp-search-icon"></i>
+    @if (activeModule()) {
+    <span class="cp-module-tag" [attr.data-mod]="activeModuleIndex()">
+      {{ activeModule() }}
+      <button class="cp-module-tag-close" (click)="filterByModule(activeModule()!)">
+        <i class="fas fa-times"></i>
+      </button>
+    </span>
+    }
+    <input type="text" class="cp-input" placeholder="Buscar páginas y módulos..." [(ngModel)]="filtro"
+      (input)="updateFilter()" (keydown)="onKeyDown($event)" />
+    @if (filtro()) {
+    <button class="cp-btn-clear" (click)="clearFilter()" title="Limpiar búsqueda">
+      <i class="fas fa-times"></i>
+    </button>
+    }
+    <button class="cp-btn-esc" (click)="close()">Esc</button>
+  </div>
+
+  @if (filteredRoutes().length > 0) {
+  <div class="cp-results-header">
+    <span class="cp-results-count">
+      {{ filteredRoutes().length }} resultado{{ filteredRoutes().length !== 1 ? 's' : '' }}
+      @if (activeModule()) { <span class="cp-results-in">en {{ activeModule() }}</span> }
+    </span>
+    <span class="cp-results-hint">
+      <kbd>↑</kbd><kbd>↓</kbd> navegar &nbsp; <kbd>↵</kbd> abrir
+    </span>
+  </div>
+
+  <ul class="cp-list">
+    @for (item of filteredRoutes(); track $index) {
+    <li #itemRef class="cp-item" [class.cp-item--active]="selectedIndex() === $index" (click)="goRoute(item.ruta)">
+      <i class="fa-solid fa-angle-right cp-item-icon"></i>
+      <span class="cp-item-name">{{ item.nombre }}</span>
+      <span class="cp-item-module" [attr.data-mod]="item.moduloIndex">{{ item.modulo }}</span>
+    </li>
+    }
+  </ul>
+  }
+
+  @if ((filtro() || activeModule()) && filteredRoutes().length === 0) {
+  <div class="cp-empty">
+    <svg class="cp-empty-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.35-4.35" />
+      <path d="M8 11h6" />
+    </svg>
+    @if (filtro()) {
+    <p class="cp-empty-title">Sin resultados para <strong>"{{ filtro() }}"</strong></p>
+    } @else {
+    <p class="cp-empty-title">No hay páginas en <strong>{{ activeModule() }}</strong></p>
+    }
+    <p class="cp-empty-sub">Intenta con otras palabras clave</p>
+  </div>
+  }
+
+  @if (!filtro() && !activeModule()) {
+  <div class="cp-welcome">
+    <p class="cp-welcome-title">Acceso rápido por módulo</p>
+    <div class="cp-module-grid">
+      @for (mod of modules; track mod.label) {
+      <button class="cp-chip" [class.cp-chip--active]="activeModule() === mod.label" [attr.data-mod]="$index"
+        (click)="filterByModule(mod.label)">
+        <span class="cp-chip-dot"></span>
+        <span class="cp-chip-label">{{ mod.label }}</span>
+        <span class="cp-chip-count">{{ mod.data.length }}</span>
+      </button>
+      }
+    </div>
+  </div>
+  }
+
+  <div class="cp-footer">
+    <span class="cp-footer-item"><kbd>↑</kbd><kbd>↓</kbd> Navegar</span>
+    <span class="cp-footer-item"><kbd>↵</kbd> Abrir</span>
+    <span class="cp-footer-item"><kbd>Esc</kbd> Cerrar</span>
+  </div>
+</div>

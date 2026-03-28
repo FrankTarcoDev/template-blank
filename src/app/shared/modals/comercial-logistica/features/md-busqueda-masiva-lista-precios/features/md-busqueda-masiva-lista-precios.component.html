@@ -1,0 +1,95 @@
+<app-md-generico [title]="tipoTitle[tipo]" [showAlerta]="true" type="1" (continuar)="enviarData()">
+    <ng-template #body>
+        <div class="row">
+            <div class="col-lg-10 pb-1">
+                <app-doble-input label="Tipo de lista" [wlabel]="150" [tipoInput2]="2" [(value)]="sender.tiplis"
+                    [lista]="tituloListaLst()" [disabled1]="true" [disabled2]="true" [withTodos]="false"
+                    keyCodigo="codtit" keyDescri="titulo" [joinInfo]="true" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-5 pe-lg-0 me-lg-0 pb-1">
+                <app-doble-input label="Tipo de inventario" [wlabel]="150" [tipoInput2]="2" [(value)]="sender.tipinv"
+                    [lista]="inventarioList()" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv"
+                    [joinInfo]="true" />
+            </div>
+            <div class="col-lg-5 pb-1">
+                <app-doble-input label="Almacen" [wlabel]="150" [(value)]="sender.codalm" [tipoInput2]="2"
+                    [withTodos]="false" [lista]="almacenesList()" keyCodigo="codalm" keyDescri="descri"
+                    [disabled1]="true" [disabled2]="true" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 pe-lg-0 me-lg-0 pb-1">
+                <app-input label="Codigo:" [wlabel]="150" [(value)]="sender.codigo" [maxLength]="40" />
+            </div>
+            <div class="col-lg-7">
+                <app-input label="Descripción:" [wlabel]="150" [(value)]="sender.descri" />
+            </div>
+        </div>
+
+        <div class="pt-2">
+            <app-button color="azul" texto="Buscar" icon="buscar" (accion)="getData()" />
+        </div>
+
+
+        <div class="pt-3">
+            <app-table-ultimate [columns]="dataTable()" [rows]="data()" position="block" [altoContainer]="660"
+                [activeMobileMode]="false" />
+        </div>
+
+        <hr>
+
+        <div>
+            <app-table-detalle [columns]="dataTableDetalle" [rows]="dataDetalle()" [lastItemDisabled]="false"
+                position="block" [withCheckbox]="false" [altoContainer]="700">
+                <ng-template #customActions let-row>
+                    <i class="fas fa-times fs-7 px-2 py-2 my-1 rounded-2 text-secondary bg-mid-button text-white shadow-sm cursor-pointer"
+                        title="Eliminar" (click)="deleteItem(row)"></i>
+                </ng-template>
+            </app-table-detalle>
+        </div>
+
+        <ng-template #accionTemplate let-row let-column="column">
+            @if (column.fieldname == 'id_cia') {
+            <div class="text-center">
+                <i (click)="openStockMasivo(row)"
+                    class="fas fa-file-archive fs-8 px-1 py-1 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                    title="Ver detalle"></i>
+            </div>
+
+            }
+            @if (column.fieldname == 'selected') {
+            <div class="text-center">
+                <label>
+                    <input type="checkbox" (change)="createRow(row,$event)" [(ngModel)]="row._selected"
+                        class="form-check-input fs-8 border border-secondary mt-1" animatedCheckbox>
+                </label>
+            </div>
+            }
+
+            @if (column.fieldname == 'info') {
+            <div class="text-center">
+                <i class="fas fa-search fs-8 px-1 py-1 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                    (click)="openConsultaArticulo(row)" title="Ver detalle"></i>
+            </div>
+            }
+
+            @if (column.fieldname == 'image') {
+            <div class="text-center">
+                <i class="fas fa-image fs-7 px-1 py-1 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                    (click)="openImagenes(row)" title="Ver imágenes"></i>
+            </div>
+            }
+        </ng-template>
+    </ng-template>
+
+    <ng-template #footer>
+        <div class="d-flex justify-content-between w-100 px-3">
+            <p class="fs-8 fw-bold">Articulos seleccionados: {{contador()}}</p>
+            <p class="fs-8 fw-bold">Importe Total: S/.{{importeTotal() | number:'1.2-2'}}</p>
+        </div>
+    </ng-template>
+</app-md-generico>

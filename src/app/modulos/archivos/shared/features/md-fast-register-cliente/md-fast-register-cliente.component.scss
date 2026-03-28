@@ -1,0 +1,56 @@
+.modal-container {
+    max-width: 450px;
+    background: #ebedef;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.card-custom {
+    border: none;
+    border-radius: 20px;
+    transition: transform 0.2s;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.card-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+    background-color: #f8f9fa;
+    border-radius: 18px;
+    padding: 1.5rem;
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.bg-pink-light {
+    background-color: #ffeef2;
+    color: #dc3545;
+}
+
+.bg-blue-light {
+    background-color: #e3f2fd;
+    color: #277dff;
+}
+
+.bg-teal-light {
+    background-color: #d6eee3;
+    color: #00ca76;
+}
+
+.text-muted-custom {
+    color: #6c757d;
+    font-size: 0.9rem;
+}

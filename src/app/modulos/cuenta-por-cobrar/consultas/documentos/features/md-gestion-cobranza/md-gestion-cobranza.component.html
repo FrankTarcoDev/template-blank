@@ -1,0 +1,70 @@
+<app-md-generico [title]="title" type="2" [scrollable]="false" (continuar)="actualizar()">
+    <ng-template #body>
+        <div>
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-lg-6 {{padding}}">
+                    <app-input label="Tipo de documento" [wlabel]="wlabel" [value]="documento().desdoc"
+                        [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-4 {{padding}}">
+                    <app-input label="F. emisión" type="date" [wlabel]="wlabel" [value]="documento().femisi"
+                        [disabled]="true" position="center" />
+                </div>
+            </div>
+
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-md-6 {{padding}}">
+                    <app-input label="Serie" [wlabel]="wlabel" [value]="documento().serie" [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-4 {{padding}}">
+                    <app-input label="Número" [wlabel]="wlabel" [value]="documento().numero" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="row d-flex align-items-center">
+                <div class="col-12 col-lg-10 {{padding}}">
+                    <app-input label="Razón social" [wlabel]="wlabel" [value]="documento().razonc" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-lg-6 {{padding}}">
+                    <app-input label="R.U.C" [wlabel]="wlabel" [value]="documento().codcli" [disabled]="true" />
+                </div>
+                <div class="col-12 col-lg-6 {{padding}}">
+                    <app-doble-input label="Importe" [wlabel]="wlabel" [tipoInput2]="1" [value]="documento().tipmon"
+                        [value2]="documento().importe" [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+
+            <div class="row d-flex align-items-center">
+                <div class="col-8 col-md-6 {{padding}}">
+                    <app-input label="Condición de pago" type="select" [wlabel]="wlabel" [value]="documento().concpag"
+                        [lista]="condicionesPagosList" keyCodigo="codpag" keyDescri="despag" [disabled]="true" />
+                </div>
+                <div class="col-8 col-lg-4 {{padding}}">
+                    <app-input label="Días de vencimiento" [wlabel]="wlabel" [value]="sender.diaven"
+                        [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="row d-flex align-items-center">
+                <div class=" col-8 col-lg-4 {{padding}}">
+                    <app-input label="Fecha de recepción" type="date" [wlabel]="wlabel" [(value)]="sender.fentreg"
+                        [disabled]="!documento().saldo" position="center" [blur]="onBlurFechaRecepcion.bind(this)" />
+                </div>
+                <div class=" col-8 col-lg-4 {{padding}}">
+                    <app-input label="Fecha de vencimiento" type="date" [wlabel]="wlabel" [(value)]="sender.fvenci"
+                        [disabled]="!documento().saldo" position="center" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <app-input label="Observación" type="text-area" [wlabel]="wlabel" [(value)]="sender.comentario"
+                        position_row="start" [alto]="3" [maxLength]="500" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

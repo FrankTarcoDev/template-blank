@@ -1,0 +1,41 @@
+<div class="row">
+    <div class="col-md-12 {{padding}} ">
+        <div class="d-sm-flex d-sm-block">
+            <div [style.min-width.px]="wlabel"><span class="fw-bold fs-6">Fecha de cierre</span></div>
+            <div class="flex-grow-1 w-100"><span class="fw-bold fs-6">(Se considera saldos hasta el final del
+                    periodo)</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="row pt-2">
+    <div class="col-md-12 col-lg-8 {{padding}}">
+        <app-doble-input label="Libro" [wlabel]="wlabel" [tipoInput2]="2" [(value)]="sender().libro" [lista]="lstLibros" keyCodigo="codlib"
+            keyDescri="descri" [joinInfo]="true" [withTodos]="false" [disabled1]="true" [disabled2]="true" />
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="col-md-12 col-lg-8 {{padding}} ">
+        <div class="d-sm-flex d-sm-block d-none">
+            <div [style.min-width.px]="wlabel"></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Tipo de cambio</span></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Compra</span></div>
+            <div class="flex-grow-1 w-100 text-center"><span class="fw-bold fs-6">Venta</span></div>
+        </div>
+    </div>
+
+    <div class="col-md-12 col-lg-8 {{padding}} pe-3">
+        <app-triple-input label="Fecha del asiento" type="input" subtype="date" position="end" [wlabel]="wlabel"
+            [(value)]="sender().fecha" [(value2)]="sender().tcamb01" [(value3)]="sender().tcamb02"
+            [blur1]="blurCambio()" [disabled2]="true" [disabled3]="true" />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-lg-8 {{padding}}">
+        <app-list-option label="Usar tipo de cambio de" [wlabel]="wlabel" [lista]="lstTipoCambio" type="radio"
+            keyCodigo="codigo" keyDescri="descri" [(value)]="sender().tipoTcambio" />
+    </div>
+</div>

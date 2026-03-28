@@ -1,0 +1,35 @@
+<app-md-generico [title]="title" (continuar)="onSave()" [acceptDisabled]="enabledSave()">
+
+    <ng-template #body>
+
+        <div class="px-3">
+            <app-button color="azul" texto="Buscar" icon="buscar" (accion)="onBuscar()" />
+        </div>
+
+        <div class="px-3 col-md-12">
+            <div class="py-3">
+                <app-ui-filtro-add-item-contabilidad [config]="config()" [(sender)]="sender" [type]="type()" />
+            </div>
+
+            @if (haveData()) {
+
+            @if (isSimple()) {
+            <app-table-advance @fadeInOut [rows]="dataList()" [columns]="tableHeader()" [withCheckbox]="false"
+                [withFiltro]="true" (emitirRadio)="onRadio($event)" 
+                [altoContainer]="500">
+            </app-table-advance>
+            }@else{
+            <app-table-ultimate @fadeInOut [rows]="dataList()" [columns]="tableHeader()" [withCheckbox]="true"
+                [withFiltro]="true" [(selectItems)]="selectedItems"
+                [altoContainer]="500" [activeMobileMode]="false" >
+            </app-table-ultimate>
+            }
+            }
+        </div>
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #inputCelda let-row let-column="column">
+    <app-input [(value)]="row[column.fieldname]" type="number-format-decimal" position="end" [disabled]="!enabledInput(row.ID)()" />
+</ng-template>

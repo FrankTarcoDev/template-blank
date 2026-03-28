@@ -1,0 +1,13 @@
+<app-md-generico title="Cuenta por cobrar" type="5">
+    <ng-template #body>
+        @if (hasData()) {
+        <div class="col-12 pt-2">
+            <app-table-advance [rows]="dataList()" [columns]="tableHeader">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdownTable(row)" />
+                </ng-template>
+            </app-table-advance>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

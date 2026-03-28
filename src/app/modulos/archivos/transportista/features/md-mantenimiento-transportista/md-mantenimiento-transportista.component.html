@@ -1,0 +1,20 @@
+<app-md-generico [title]="title" type="5" [showAlerta]="true" [isModal]="isModal()" [scrollable]="isModal()">
+    <ng-template #body>
+        <div class="d-flex flex-column justify-content-between flex-sm-row pt-1 pt-sm-0 pb-3">
+            <app-button texto="Nuevo" icon="agregar" color="verde" (accion)="openRegister()" class="pb-1 pb-sm-0" />
+            <app-button texto="Historial eliminación" icon="refresh" color="negro" (accion)="openAuditoria()" />
+        </div>
+
+        @if (haveData()) {
+        <div class="pt-3">
+            <app-table-ultimate [rows]="dataList()" [columns]="tableHeader" [titleTabla]="titleTabla"
+                [withDetails]="true" [altoContainer]="altoContainer()" [rendered]="condicionesCeldas"
+                (rowEvent)="rowEvent($event)">
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="optionsDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }
+    </ng-template>
+</app-md-generico>

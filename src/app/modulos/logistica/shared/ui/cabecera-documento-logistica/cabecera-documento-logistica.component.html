@@ -1,0 +1,558 @@
+@let templates = {
+'situacion': inputSituacion,
+'periodo': inputPeriodo,
+'femisi': inputFemisi,
+'tipcam': inputTipCam,
+'igv': inputIgv,
+'incigv': inputIncIgv,
+'docpadre': inputDocPadre,
+
+'id': inputId,
+'motivo': inputMotivo,
+'serie': inputSerie,
+'cliente': inputCliente,
+'proveedor': inputProveedor,
+'dident': inputDident,
+'retenpercep': inputRetenPercep,
+'razonc': inputRazonc,
+'direccompra': inputDirecCompra,
+'direcgeneral': inputDirecGeneral,
+'entrega': inputEntrega,
+'contac': inputContac,
+'email': inputEmail,
+'moneda': inputMoneda,
+'refere': inputRefere,
+'tipocompra': inputTipoCompra,
+'condipag': inputCondiPag,
+'vendedor': inputVendedor,
+'lugarentrega': inputLugarEntrega,
+'area': inputArea,
+'almdestino' : inputAlmDestino,
+'almdefecto': inputAlmDefecto,
+'tipinv': inputTipInvDefecto,
+'ordencompra': inputOrdCompra,
+'factura': inputFactura,
+'guiaremision': inputGuiaRemision,
+'fecfactura': inputFecFactura,
+'contenedor': inputContenedor,
+'observ': inputObserv,
+'comentario': inputComentario,
+'numint': inputNumint
+};
+
+<div class="row">
+    <div class="d-flex flex-wrap pt-3 pb-2 border-bottom border-1 mb-3 border-secondary gap-2 align-items-center">
+        <div class="cursor-pointer no-select d-flex align-items-center" (click)="hasData() ? toggleFiltro() : null">
+            <span class="fw-bold fs-7"> {{ isUpdate() ? 'Modificar ' + titleDocumento().toLowerCase() :
+                titleDocumento()}}</span>
+            <app-filter-toggle [hasData]="hasData()" [(withFiltro)]="withFiltro" />
+        </div>
+        @if(!docsWithOutButtons()){
+        <app-button icon="marcar" outline="azul" [isNotStyle]="true" (accion)="confirmToClean()" />
+        <app-switch-activo [(model)]="dataSender().mantenerDocumento" [valueOn]="true" [valueOff]="false" labelOn=""
+            labelOff="" colorOff="bg-secondary" colorOn="bg-info" />
+        }
+        @for (item of (configInputs()?.['head'] ?? []); track $index) {
+        <ng-container [ngTemplateOutlet]="templates[item.key]"
+            [ngTemplateOutletContext]="{ wlabel: widthColOne(), disabled: item.disabled, aux:item.aux }"></ng-container>
+        }
+    </div>
+
+    <div [@dropdownAnimation]="claseFiltro()">
+        @let sizeLastColumn = (configInputs()?.['last'] ?? []).length;
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['general'].active" [title]="dataTab['general'].title">
+                <ng-template>
+                    <div class="row py-2 px-1">
+                        <div class="pe-md-0 me-md-0 pb-1" [ngClass]="sizeLastColumn == 0 ? 'col-lg-8' : 'col-md-6'">
+                            <div class="row gap-1">
+                                @for (item of (configInputs()?.['first'] ?? []); track $index) {
+                                <ng-container [ngTemplateOutlet]="templates[item.key]"
+                                    [ngTemplateOutletContext]="{ wlabel: widthColOne(), disabled: item.disabled, aux:item.aux }"></ng-container>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="row gap-1">
+                                @for (item of (configInputs()?.['last'] ?? []); track $index) {
+                                <ng-container [ngTemplateOutlet]="templates[item.key]"
+                                    [ngTemplateOutletContext]="{ wlabel: widhtColTwo(), aux:item.aux }"></ng-container>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+
+            @if(docsWithReferenciaContable()){
+            <app-tab-item [id]="dataTab['referencia'].active" [title]="dataTab['referencia'].title">
+                <ng-template>
+                    @if(dataSender().referenciaContable){
+                    <div class="row py-2 px-1 col-md-6">
+                        <div class="row pb-1">
+                            <app-doble-input-buscar [label]="inputs.REFERENCIA_CLIENTE.title" type="cliente"
+                                [wlabel]="140" [(valuecod)]="dataSender().referenciaContable.codcli"
+                                [(valuedes)]="dataSender().referenciaContable.descli" [withDetails]="true"
+                                [withBuscar2]="true" [(disabled)]="disabledClienteReferenciaContable"
+                                [isRequired]="inputs.REFERENCIA_CLIENTE.required"
+                                (disabledChange)="cleanReferencia($event)"
+                                (emitirAdicionalData)="referenciaContableStoreService.loadFromCliente($event)" />
+                        </div>
+
+                        <div class="row pb-1">
+                            <app-doble-input [label]="inputs.REFERENCIA_SEDE.title" [tipoInput2]="2" [wlabel]="140"
+                                [(value)]="dataSender().referenciaContable.codenv"
+                                [lista]="referenciaContableStoreService.sedesList()" [withTodos]="false"
+                                keyCodigo="codenv" keyDescri="descri"
+                                [disabled1]="referenciaContableStoreService.disabledSede()"
+                                [disabled2]="referenciaContableStoreService.disabledSede()"
+                                [isRequired]="inputs.REFERENCIA_SEDE.required" [maxLength]="inputs.REFERENCIA_SEDE.len"
+                                [validaLista]="true" (changeInput)="handleSede()" />
+                        </div>
+
+                        <div class="row pb-1">
+                            <app-input [label]="inputs.REFERENCIA_DIRRECCION.title" [wlabel]="140"
+                                [(value)]="dataSender().referenciaContable.direc" [disabled]="true"
+                                [isRequired]="inputs.REFERENCIA_DIRRECCION.required"
+                                [maxLength]="inputs.REFERENCIA_DIRRECCION.len" />
+                        </div>
+
+                        <div class="row pb-1">
+                            <app-doble-input-buscar [label]="inputs.REFERENCIA_TRANSPORTISTA.title" type="transportista"
+                                [wlabel]="140" [(valuecod)]="dataSender().referenciaContable.codtra"
+                                [(valuedes)]="dataSender().referenciaContable.destra"
+                                [lista]="recursos().transportistas" [withBuscar2]="true"
+                                [(disabled)]="transportistaStoreService.disabledTransportista"
+                                [isRequired]="inputs.REFERENCIA_TRANSPORTISTA.required"
+                                [maxLength]="inputs.REFERENCIA_TRANSPORTISTA.len" />
+                        </div>
+
+                        <div class="row pb-1">
+                            <app-doble-input-buscar [label]="inputs.REFERENCIA_VEHICULO.title" type="vehiculo"
+                                [wlabel]="140" [(valuecod)]="dataSender().referenciaContable.codveh"
+                                [(valuedes)]="dataSender().referenciaContable.desveh" [lista]="recursos().vehiculos"
+                                [withBuscar2]="true" [(disabled)]="vehiculoStoreService.disabledVehiculo"
+                                [isRequired]="inputs.REFERENCIA_VEHICULO.required"
+                                [maxLength]="inputs.REFERENCIA_VEHICULO.len" />
+                        </div>
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if(docsWithClases()){
+            @let cabeceraItems = clasesInputs.value();
+            <app-tab-item [id]="dataTab['clases'].active" [title]="dataTab['clases'].title">
+                <ng-template>
+                    <div class="row py-2 px-1">
+                        @let clases = dataSender()?.clases ?? [];
+                        @for (item of clases; track $index;) {
+                        @let itemClase = cabeceraItems?.[$index];
+                        @if (itemClase) {
+                        <app-input-clase [title]="titleClases(itemClase)" [item]="itemClase"
+                            [required]="itemClase.obligatorio" [(value)]="item[getClase(itemClase)]" />
+                        }
+                        }
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+
+        </app-nav-tabs>
+    </div>
+</div>
+
+<!-- INPUTS HEADER -->
+<ng-template #inputSituacion>
+    <div class="row ps-0 ps-sm-4">
+        <app-input [label]="inputs.SITUACION.title" [wlabel]="65" [maxWidth]="120" [(value)]="dataSender().situacNombre"
+            [disabled]="true" [isRequired]="inputs.SITUACION.required" [maxLength]="inputs.SITUACION.len" />
+    </div>
+</ng-template>
+
+<ng-template #inputPeriodo>
+    <app-input [label]="inputs.PERIODO.title" [wlabel]="55" [maxWidth]="80" [(value)]="dataSender().periodo"
+        [disabled]="true" [maxLength]="inputs.PERIODO.len" [isRequired]="inputs.PERIODO.required" />
+</ng-template>
+
+<ng-template #inputFemisi>
+    <app-input [label]="inputs.FECHA_EMISION.title" type="date" [wlabel]="95" [(value)]="dataSender().femisi"
+        [disabled]="isUpdate() && isTomaInventario()" [isRequired]="inputs.FECHA_EMISION.required"
+        [blur]="getTipoCambio.bind(this)" />
+</ng-template>
+
+<ng-template #inputTipCam>
+    <app-input [label]="inputs.TIPO_CAMBIO.title" [wlabel]="30" [maxWidth]="60" [(value)]="dataSender().tipcam"
+        [disabled]="true" [isRequired]="inputs.TIPO_CAMBIO.required" [maxLength]="inputs.TIPO_CAMBIO.len" />
+</ng-template>
+
+<ng-template #inputIgv>
+    <app-input [label]="inputs.IGV.title" type="number-format-decimal" [wlabel]="35" [maxWidth]="60"
+        [(value)]="dataSender().monigv" [disabled]="true" [isRequired]="inputs.IGV.required"
+        [maxLength]="inputs.IGV.len" />
+</ng-template>
+
+<ng-template #inputIncIgv>
+    <div class="d-flex gap-2 align-items-center">
+        <app-input-radio [label]="inputs.INCLUYE_IGV.title" type="radio" name="incigv" [wlabel]="80"
+            [(value)]="dataSender().incigv" [lista]="igvList" keyCodigo="codigo" keyDescri="descri"
+            [allDisabled]="disabledIgv()" [onlyRow]="true" />
+    </div>
+</ng-template>
+
+<ng-template #inputDocPadre let-aux="aux">
+    @if (!isUpdate()) {
+    @if (!aux) {
+    @if (docsWithDocOrigen()) {
+    <app-button icon="buscar" texto=" Doc.Origen" color="negro" [disabled]="haveDataDocumento()"
+        (accion)="handleDocOrigen()" [inputButton]="true" />
+    }
+    @if (showDocPadre()) {
+    <app-button icon="buscar" texto=" Doc.Padre" color="negro" [disabled]="haveDataDocumento()"
+        (accion)="handleDocPadre()" [inputButton]="true" />
+    }
+    }@else {
+    <app-dropdown-menu [options]="optionsDocPadre()" [buttonProperties]="buttonDocPadreLogistica"
+        [disabled]="haveDataDocumento()" [inputButton]=" true" />
+    }
+    }
+</ng-template>
+
+<!-- INPUTS PARA LA CABECERA -->
+<ng-template #inputId let-wlabel="wlabel">
+    <app-input-radio type="radio" name="id" [wlabel]="wlabel" [(value)]="dataSender().id" [lista]="tipoIdList"
+        keyCodigo="codigo" keyDescri="descri" [allDisabled]="disabledId()" [onlyRow]="true"
+        (valueChange)="getRecursos(dataSender().id); clean.set(true)" />
+</ng-template>
+
+<ng-template #inputMotivo let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.MOTIVO.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataSender().codmot"
+        [lista]="recursos().motivos" [withTodos]="false" keyCodigo="codmot" keyDescri="desmot"
+        [disabled1]="handleDisabledMotivo()" [disabled2]="handleDisabledMotivo()" [isRequired]="inputs.MOTIVO.required"
+        [maxLength]="inputs.MOTIVO.len" [validaLista]="true" [blur1]="handleMotivo" (changeInput)="handleMotivo()" />
+</ng-template>
+
+<ng-template #inputSerie let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input [label]="inputs.SERIE.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataSender().serie"
+        [lista]="recursos().series" [withTodos]="false" keyCodigo="series" keyDescri="descri"
+        [disabled1]="disabled ?? true"
+        [disabled2]="(dataSender().obligaSerieDisabled ?? false) || (isUpdate() && isTomaInventario())"
+        [isRequired]="inputs.SERIE.required" [maxLength]="inputs.SERIE.len" (valueChange)="getObservacionBySerie()" />
+</ng-template>
+
+<ng-template #inputCliente let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input-buscar [label]="inputs.CLIENTE.title" type="cliente" [wlabel]="wlabel"
+        [(valuecod)]="dataSender().codcli" [(valuedes)]="dataSender().descli" [withDetails]="true"
+        [withBuscar2]="dataSender().obligaClienteDisabled ?? true" [(disabled)]="disabledCliente"
+        [allDisabled]="isUpdate() || dataSender().esDocPadreOrdenPedido == true" [isRequired]="inputs.CLIENTE.required"
+        [dropOptions]="optionsDropdownInterlocutorActions()" (disabledChange)="cleanGeneral($event)"
+        (emitirAdicionalData)="handleCliente($event)" />
+</ng-template>
+
+<ng-template #inputProveedor let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input-buscar [label]="inputs.PROVEEDOR.title" type="proveedor" [wlabel]="wlabel"
+        [(valuecod)]="dataSender().codcli" [(valuedes)]="dataSender().descli" [withDetails]="true"
+        [withBuscar2]="dataSender().obligaClienteDisabled ?? true" [(disabled)]="disabledCliente"
+        [allDisabled]="isUpdate() || dataSender().esDocPadreOrdenPedido == true"
+        [isRequired]="inputs.PROVEEDOR.required" [dropOptions]="optionsDropdownInterlocutorActions()"
+        (disabledChange)="cleanGeneral($event)" (emitirAdicionalData)="handleCliente($event)" />
+</ng-template>
+
+<ng-template #inputDident let-aux="aux" let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.DOC_IDENTIDAD.title" [wlabel]="wlabel" [(value)]="dataSender().dident"
+                [disabled]="clienteStoreService.disabledDident()" [isRequired]="inputs.DOC_IDENTIDAD.required"
+                [maxLength]="inputs.DOC_IDENTIDAD.len" />
+        </div>
+        @switch (aux) {
+        @case ('telefax'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.TELEFONO.title" [wlabel]="widthResponsive() ? 60 : wlabel"
+                [(value)]="dataSender().telef" [disabled]="clienteStoreService.disabledDident()"
+                [isRequired]="inputs.TELEFONO.required" [maxLength]="inputs.TELEFONO.len" />
+        </div>
+        }
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputRetenPercep let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.RETEN_PERCEP.title" [wlabel]="wlabel" [(value)]="dataSender().tiporegret"
+                [disabled]="true" [isRequired]="inputs.RETEN_PERCEP.required" [maxLength]="inputs.RETEN_PERCEP.len" />
+        </div>
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.EXO_IGV.title" [wlabel]="widthResponsive() ? 60 : wlabel"
+                [(value)]="dataSender().exoneradoIGV" [disabled]="clienteStoreService.disabledDident()"
+                [isRequired]="inputs.EXO_IGV.required" [maxLength]="inputs.EXO_IGV.len" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputRazonc let-wlabel="wlabel">
+    <app-input [label]="inputs.RAZON_SOCIAL.title" [wlabel]="wlabel" [(value)]="dataSender().razonc" [disabled]="true"
+        [isRequired]="inputs.RAZON_SOCIAL.required" [maxLength]="inputs.RAZON_SOCIAL.len" />
+</ng-template>
+
+<ng-template #inputDirecGeneral let-wlabel="wlabel">
+    <app-input [label]="inputs.DIRECCION.title" [type]="clienteStoreService.tipoInputDirecGeneral()" [wlabel]="wlabel"
+        [(value)]="dataSender().direc" [lista]="clienteStoreService.direcGeneralList()" [withTodos]="false"
+        [disabled]="clienteStoreService.disabledDirecGeneral()"
+        [allDisabled]="clienteStoreService.disabledDirecGeneral()" [isRequired]="inputs.DIRECCION.required"
+        [maxLength]="inputs.DIRECCION.len" [withBuscar]="true" [iconButton]="iconDirecGeneral()"
+        (accion)="toggleButton(clienteStoreService.tipoInputDirecGeneral)" />
+</ng-template>
+
+<ng-template #inputDirecCompra let-wlabel="wlabel">
+    <app-input [label]="inputs.DIRECCION.title" [type]="clienteStoreService.tipoInputDirecCompra()" [wlabel]="wlabel"
+        [(value)]="dataSender().desenv" [lista]="clienteStoreService.direcCompraList()" [withTodos]="false"
+        [disabled]="clienteStoreService.disabledDirecCompra()" [allDisabled]="clienteStoreService.disabledDirecCompra()"
+        [isRequired]="inputs.DIRECCION.required" [maxLength]="inputs.DIRECCION.len" [withBuscar]="true"
+        [iconButton]="iconDirecCompra()" (accion)="toggleButton(clienteStoreService.tipoInputDirecCompra)"
+        (changeInput)="handleDireccion()" />
+</ng-template>
+
+<ng-template #inputEntrega let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.PLAZO_ENTREGA.title" [wlabel]="wlabel" [(value)]="dataSender().plaentreg"
+                [isRequired]="inputs.PLAZO_ENTREGA.required" [maxLength]="inputs.PLAZO_ENTREGA.len" />
+        </div>
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_ENTREGA.title" type="date" [wlabel]="widthResponsive() ? 120 : wlabel"
+                [(value)]="dataSender().fentreg" [isRequired]="inputs.FECHA_ENTREGA.required" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputContac let-wlabel="wlabel">
+    <app-input [label]="inputs.CONTACTO.title" [wlabel]="wlabel" [(value)]="dataSender().contacto"
+        [type]="clienteStoreService.tipoInputContacto()" [lista]="clienteStoreService.contactosList()"
+        [withTodos]="false" [disabled]="false" [allDisabled]="clienteStoreService.disabledContactos()"
+        [isRequired]="inputs.CONTACTO.required" [maxLength]="inputs.CONTACTO.len" [withBuscar]="true"
+        [iconButton]="iconContacto()" (accion)="toggleButton(clienteStoreService.tipoInputContacto)"
+        (changeInput)="clienteStoreService.assignContactoGeneralValue(dataSender)" />
+</ng-template>
+
+<ng-template #inputEmail let-wlabel="wlabel">
+    <app-input [label]="inputs.EMAIL_CONTACTO.title" [wlabel]="wlabel" [(value)]="dataSender().emailcontacto"
+        [isRequired]="inputs.EMAIL_CONTACTO.required" [maxLength]="inputs.EMAIL_CONTACTO.len" />
+</ng-template>
+
+<ng-template #inputMoneda let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.MONEDA.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataSender().codmon"
+        [lista]="recursos().monedas" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon"
+        [(disabled1)]="disabledMoneda" [(disabled2)]="disabledMoneda" [isRequired]="inputs.MONEDA.required"
+        [maxLength]="inputs.MONEDA.len" [validaLista]="true" (valueChange)="getSimbolo()" />
+</ng-template>
+
+<ng-template #inputRefere let-wlabel="wlabel">
+    <app-input [label]="inputs.REFERENCIA.title" [wlabel]="wlabel" [(value)]="dataSender().refere"
+        [isRequired]="inputs.REFERENCIA.required" [maxLength]="inputs.REFERENCIA.len" />
+</ng-template>
+
+<ng-template #inputTipoCompra let-wlabel="wlabel">
+    <app-input [label]="inputs.TIPO_COMPRA.title" type="select" [wlabel]="wlabel" [(value)]="dataSender().destin"
+        [lista]="tipoCompraList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri" [disabled]="true"
+        [isRequired]="inputs.TIPO_COMPRA.required" [maxLength]="inputs.TIPO_COMPRA.len" />
+</ng-template>
+
+<ng-template #inputCondiPag let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.CONDICION_PAGO.title" [tipoInput2]="2" [wlabel]="wlabel"
+        [(value)]="dataSender().condipag" [lista]="condicionesPagoList" [withTodos]="false" keyCodigo="codpag"
+        keyDescri="despag" [isRequired]="inputs.CONDICION_PAGO.required" [maxLength]="inputs.CONDICION_PAGO.len"
+        [validaLista]="true" (changeInput)="clienteStoreService.handleCondicionPago(dataSender)" />
+</ng-template>
+
+<ng-template #inputVendedor let-wlabel="wlabel" let-disabled="disabled">
+    <app-doble-input [label]="inputs.VENDEDOR.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataSender().codven"
+        [lista]="recursos().vendedores" [withTodos]="false" keyCodigo="codven" keyDescri="descven" [validaLista]="true"
+        [isRequired]="inputs.VENDEDOR.required" [maxLength]="inputs.VENDEDOR.len" />
+</ng-template>
+
+<ng-template #inputLugarEntrega let-wlabel=" wlabel">
+    <app-doble-input [label]="inputs.LUGAR_ENTREGA.title" [wlabel]="wlabel" [(value)]="dataSender().ubigeoLugarEntrega"
+        [(value2)]="dataSender().direccionLugarEntrega" [withBuscar2]="true" [disabled1]="true" [disabled2]="true"
+        (accion2)="openDireccionEnvio()" [maxLength]="inputs.LUGAR_ENTREGA.len" />
+</ng-template>
+
+<ng-template #inputArea let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.AREA.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataSender().area"
+        [lista]="recursos().areas" [withTodos]="false" keyCodigo="codarea" keyDescri="desarea"
+        [isRequired]="inputs.AREA.required" [maxLength]="inputs.AREA.len" [validaLista]="true" />
+</ng-template>
+
+<ng-template #inputAlmDestino let-wlabel="wlabel">
+    @if ((motivoStoreService.showAlmacenDestino() && dataSender().id != 'I') || docsWithOutValidationAlmacenDestino()) {
+    <div class="row pe-0">
+        <div class="col-lg-8 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-doble-input [label]="inputs.ALMACEN_DESTINO.title" [tipoInput2]="2" [wlabel]="wlabel"
+                [(value)]="dataSender().almacenDestino" [lista]="almacenesComputedDestino()" [withTodos]="false"
+                keyCodigo="codalm" keyDescri="descri" [isRequired]="inputs.ALMACEN_DESTINO.required"
+                [maxLength]="inputs.ALMACEN_DESTINO.len" [validaLista]="true" />
+        </div>
+        <div class="col-lg-4 pt-md-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.TIPO_INVENTARIO.title" type="select" [wlabel]="wlabel" [(value)]="tipinvDestino"
+                [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv" [joinInfo]="true"
+                [isRequired]="inputs.TIPO_INVENTARIO.required" [maxLength]="inputs.TIPO_INVENTARIO.len"
+                [firstItemDefault]="true" />
+        </div>
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputAlmDefecto let-aux="aux" let-wlabel="wlabel">
+    @if (!aux) {
+    <app-doble-input [label]="inputs.ALMACEN_DEFECTO.title" [tipoInput2]="2" [wlabel]="wlabel"
+        [(value)]="dataSender().almacenDefecto" [lista]="almacenesComputedDefecto()" [withTodos]="false"
+        keyCodigo="codalm" keyDescri="descri" [disabled1]="isUpdate() && isTomaInventario()"
+        [disabled2]="isUpdate() && isTomaInventario()" [isRequired]="inputs.ALMACEN_DEFECTO.required"
+        [maxLength]="inputs.ALMACEN_DEFECTO.len" [validaLista]="true" />
+    }@else{
+    <div class="row pe-0">
+        <div class="col-lg-8 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-doble-input label="Almacén defecto" [wlabel]="wlabel" [(value)]="dataSender().almacenDefecto"
+                [tipoInput2]="2" [lista]="almacenesComputedDefecto()" [withTodos]="false" keyCodigo="codalm"
+                keyDescri="descri" [validaLista]="true" (valueChange)="emitAlmacen()" />
+        </div>
+        <div class="col-lg-4 pt-md-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.TIPO_INVENTARIO.title" type="select" [wlabel]="wlabel" [(value)]="tipinvDefecto"
+                [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv" [joinInfo]="true"
+                [isRequired]="inputs.TIPO_INVENTARIO.required" [maxLength]="inputs.TIPO_INVENTARIO.len"
+                [firstItemDefault]="true" (valueChange)="emitAlmacen()" />
+        </div>
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputTipInvDefecto let-wlabel="wlabel">
+    <app-doble-input [label]="inputs.TIPO_INVENTARIO.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="tipinvDefecto"
+        [lista]="inventariosList" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv"
+        [disabled1]="isUpdate() && isTomaInventario()" [disabled2]="isUpdate() && isTomaInventario()"
+        [isRequired]="inputs.TIPO_INVENTARIO.required" [maxLength]="inputs.TIPO_INVENTARIO.len" [validaLista]="true"
+        (changeInput)="handleInventarioDefecto(tipinvDefecto())" [firstItemDefault]="true" />
+</ng-template>
+
+<ng-template #inputOrdCompra let-aux="aux" let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.ORDEN_COMPRA.title" [wlabel]="wlabel" [(value)]="dataSender().ordCompra"
+                [isRequired]="inputs.ORDEN_COMPRA.required" [maxLength]="inputs.ORDEN_COMPRA.len" />
+        </div>
+        @switch (aux) {
+        @case ('fecha'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_OC_V1.title" type="date" [wlabel]="widthResponsive() ? 100 : wlabel"
+                [(value)]="dataSender().fecOrdCompra" />
+        </div>
+        }
+        @case ('emision'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_OC_V2.title" type="date" [wlabel]="widthResponsive() ? 100 : wlabel"
+                [(value)]="dataSender().fecOrdCompra" />
+        </div>
+        }
+        }
+    </div>
+</ng-template>
+
+<ng-template #inputFactura let-aux="aux" let-wlabel="wlabel">
+    @if (!aux) {
+    <app-input [label]="inputs.FACTURA.title" [wlabel]="wlabel" [(value)]="dataSender().factura"
+        [isRequired]="inputs.FACTURA.required" [maxLength]="inputs.FACTURA.len" />
+    }@else {
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.FACTURA.title" [wlabel]="wlabel" [(value)]="dataSender().factura"
+                [isRequired]="inputs.FACTURA.required" [maxLength]="inputs.FACTURA.len" />
+        </div>
+        @switch (aux) {
+        @case ('fecha'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_FACTURA_V1.title" type="date" [wlabel]="widthResponsive() ? 100 : wlabel"
+                [(value)]="dataSender().fecFactura" />
+        </div>
+        }
+        @case ('emision'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_FACTURA_V2.title" type="date" [wlabel]="widthResponsive() ? 100 : wlabel"
+                [(value)]="dataSender().fecFactura" />
+        </div>
+        }
+        }
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputGuiaRemision let-aux="aux" let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.GUIA_REMISION.title" [wlabel]="wlabel" [(value)]="dataSender().gremision"
+                [isRequired]="inputs.GUIA_REMISION.required" [maxLength]="inputs.GUIA_REMISION.len" />
+        </div>
+        @switch (aux) {
+        @case ('fecha'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_GUIA_REMISION_V1.title" type="date"
+                [wlabel]="widthResponsive() ? 100 : wlabel" [(value)]="dataSender().fecGremision" />
+        </div>
+        }
+        @case ('emision'){
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.FECHA_GUIA_REMISION_V2.title" type="date"
+                [wlabel]="widthResponsive() ? 100 : wlabel" [(value)]="dataSender().fecGremision" />
+        </div>
+        }
+        }
+    </div>
+</ng-template>
+
+
+<ng-template #inputFecFactura let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input [label]="inputs.FECHA_FACTURA_V3.title" type="date" [wlabel]="wlabel"
+                [(value)]="dataSender().fecFactura" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputContenedor let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 pt-md-0 pe-0">
+            <app-input [label]="inputs.CONTENEDOR.title" [wlabel]="wlabel" [(value)]="dataSender().contenedor"
+                [isRequired]="inputs.CONTENEDOR.required" [maxLength]="inputs.CONTENEDOR.len" />
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #inputObserv let-wlabel="wlabel">
+    <app-input [label]="inputs.OBSERVACION.title" type="text-area" position_row="start" [alto]="4" [wlabel]="wlabel"
+        [(value)]="dataSender().observ" [isRequired]="inputs.OBSERVACION.required"
+        [maxLength]="inputs.OBSERVACION.len" />
+</ng-template>
+
+<ng-template #inputComentario let-wlabel="wlabel">
+    <app-input [label]="inputs.COMENTARIO.title" [wlabel]="wlabel" [(value)]="dataSender().comentario"
+        [isRequired]="inputs.COMENTARIO.required" [maxLength]="inputs.COMENTARIO.len" />
+</ng-template>
+
+<ng-template #inputNumint let-wlabel="wlabel">
+    <div class="row pe-0">
+        <div class="col-lg-6 mb-1 mb-lg-0 me-lg-0 pe-0 pe-lg-0">
+            <app-input [label]="inputs.NUMERO_INTERNO.title" type="number-integer" [wlabel]="wlabel"
+                [(value)]="dataSender().numint" [disabled]="true" [isRequired]="inputs.NUMERO_INTERNO.required"
+                [maxLength]="inputs.NUMERO_INTERNO.len" />
+        </div>
+        <div class="col-lg-6 ms-lg-0 pe-0 px-lg-0">
+            <app-input [label]="inputs.NUMERO.title" type="number-integer" [wlabel]="wlabel"
+                [(value)]="dataSender().numero" [disabled]="isUpdate()" [isRequired]="inputs.NUMERO.required"
+                [maxLength]="inputs.NUMERO.len" />
+        </div>
+    </div>
+</ng-template>

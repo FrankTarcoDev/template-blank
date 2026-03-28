@@ -1,0 +1,95 @@
+<div class="row pb-3">
+
+    <div class="col-md-6">
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input [label]="form.LIBRO.title" [wlabel]="wlabel" [(value)]="sender().libro" [tipoInput2]="2"
+                [lista]="lstLibros()" keyCodigo="codlib" keyDescri="descri" [withTodos]="false" [disabled1]="true"
+                [isRequired]="form.LIBRO.required" [disabled2]="true" />
+        </div>
+
+        <div class="col-md-12 col-lg-6 {{padding}}">
+            <app-input [label]="form.PERIODO.title" [wlabel]="wlabel" [(value)]="sender().periodo"
+                [maxLength]="form.PERIODO.len" [allDisabled]="true" [isRequired]="form.PERIODO.required" />
+        </div>
+
+        <div class="col-md-12 col-lg-6 {{padding}}">
+            <app-input [label]="form.MES.title" [wlabel]="wlabel" [(value)]="sender().mes" type="select"
+                [lista]="mesesList" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" [allDisabled]="true"
+                [isRequired]="form.MES.required" />
+        </div>
+
+        <div class="col-md-12 col-lg-6 {{padding}}">
+            <app-input [label]="form.DIA.title" [wlabel]="wlabel" [(value)]="sender().dia" type="number-integer"
+                [maxLength]="form.DIA.len" [blur]="blurDia"
+                [allDisabled]="config().disabledDia || edit() || count() > 0" [isRequired]="form.DIA.required" />
+        </div>
+
+        <div class="col-md-12 col-lg-10 {{padding}}">
+            <app-doble-input [label]="form.MONEDA.title" [wlabel]="wlabel" [(value)]="sender().moneda" [tipoInput2]="2"
+                [lista]="monedaList" keyCodigo="codmon" keyDescri="desmon" [withTodos]="false" [disabled1]="true"
+                [disabled2]="edit()" [isRequired]="form.MONEDA.required" />
+        </div>
+
+        <div class="col-md-12 {{padding}}">
+            <app-input [label]="form.CONCEPTO.title" [wlabel]="wlabel" [(value)]="sender().concep"
+                [isRequired]="form.CONCEPTO.required" />
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="col-md-12 col-lg-6 {{padding}}">
+            <app-input [label]="form.ASIENTO.title" [wlabel]="wlabel" [(value)]="sender().asiento" [allDisabled]="true"
+                [isRequired]="form.ASIENTO.required" />
+        </div>
+
+        <div class="col-md-12 col-lg-6 {{padding}}">
+            <app-input [label]="form.TIPO_CAMBIO.title" [wlabel]="wlabel" [value]="sender().tipcam | number:'1.3-3'"
+                [allDisabled]="true" [isRequired]="form.TIPO_CAMBIO.required" />
+        </div>
+
+        @if(config().showOperacion) {
+        <div class="col-md-12 {{padding}}">
+            <app-input [label]="form.OPERACION.title" [wlabel]="wlabel" [(value)]="sender().referencia"
+                [isRequired]="form.OPERACION.required" />
+        </div>
+        }
+
+        @if (config().showBanco) {
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input [label]="form.BANCO.title" [wlabel]="wlabel" [(value)]="sender().codban" [tipoInput2]="2"
+                [lista]="lstBancos()" keyCodigo="codban" keyDescri="descri" [withTodos]="false" [disabled1]="true"
+                 />
+        </div>
+        }
+
+        @if (config().showGirara) {
+        <div class="col-md-12 {{padding}}">
+            <app-input [label]="form.GIRAR_A.title" [wlabel]="wlabel" [(value)]="sender().girara"
+                [isRequired]="form.GIRAR_A.required" />
+        </div>
+        }
+
+        @if (haveFlujocaja()) {
+
+        @if (config().showUnidadNegocio) {
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar [wlabel]="wlabel" [label]="form.UNIDAD_NEGOCIO.title" 
+            [(valuecod)]="sender().coduni" [(valuedes)]="sender().desuni" [(disabled)]="sender().disabledUnidad"
+            [withBuscar2]="true" type="unidad_negocio" [isRequired]="form.UNIDAD_NEGOCIO.required" [lista]="lstUnidades()" />
+        </div>
+        }
+
+        @if (config().showFlujocaja) {
+        <div class="col-md-12 {{padding}}">
+            <app-doble-input-buscar [wlabel]="wlabel" [label]="form.FLUJO_CAJA.title" 
+            [(valuecod)]="sender().codflu" [(valuedes)]="sender().desflu" [(disabled)]="sender().disabledFlujo"
+            [withBuscar2]="true" type="flujo_caja"
+            [isRequired]="form.FLUJO_CAJA.required" [lista]="lstFlujos()" />
+        </div>
+        }
+
+        }
+
+    </div>
+
+</div>

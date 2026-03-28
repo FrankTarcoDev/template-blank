@@ -1,0 +1,35 @@
+export class CorrigeDatosAsiento {
+    planilla?:string;
+    itemPlanilla?:string;
+    concep?: string;
+    razon?: string;
+    cuenta?: string;
+    nombre?: string;
+    codigo?: string;
+    periodo?: number;
+    mes?: number;
+    libro?: string;
+    asiento?: number;
+    item?: number;
+    sitem?: number;
+    fdocum?: string;
+    tdocum?: string;
+    proyec?: string;
+    serie?: string;
+    numero?: string;
+    debe01?: number;
+    haber01?: number;
+    debe02?: number;
+    haber02?: number;
+    aperiodo?: number;
+    ames?: number;
+    alibro?: string;
+    aasiento?: number;
+    aitem?: number;
+    asitem?: number;
+    acodigo?: string;
+    afdocum?: string;
+    atdocum?: string;
+    aserie?: string;
+    anumero?: string;
+}

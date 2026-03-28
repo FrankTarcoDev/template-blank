@@ -1,0 +1,142 @@
+export const datatableRegistroDetalleCxc: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Razon Social', fieldname: 'doc_razonc', width: 170, visible: true },
+    { caption: 'CP', fieldname: 'abrevi', width: 50, visible: true },
+    { caption: 'Num. Int.', fieldname: 'numint', width: 50, visible: true },
+    { caption: 'Serie', fieldname: 'doc_serie', width: 50, visible: true },
+    { caption: 'Número', fieldname: 'doc_numero', width: 50, visible: true },
+    { caption: 'Moneda', fieldname: 'doc_moneda', width: 70, visible: true },
+    { caption: 'Importe Original', fieldname: 'doc_importe', tipo: 'decimal', width: 100, visible: true },
+    { caption: 'Saldo', fieldname: 'doc_saldo', width: 100, tipo: 'decimal', visible: true },
+    { caption: 'Moneda', fieldname: 'tipmon', width: 120, tipo: 'input', visible: true },
+    { caption: 'Amortización', fieldname: 'amorti', width: 120, tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización MN', fieldname: 'impor01', tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización ME', fieldname: 'impor02', tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'T. Cambio', fieldname: 'tipcam', visible: true },
+    { caption: 'Referencia', fieldname: 'doccan', width: 120, tipo: 'input', visible: true },
+    { caption: 'F.Emisión', fieldname: 'doc_femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'doc_fvenci', tipo: 'fecha', visible: true },
+    { caption: 'T. Operación', fieldname: 'tope', visible: true },
+    { caption: 'Nro. Operación', fieldname: 'numbco', visible: true }
+]
+
+export const datatableRegistroDetalleCxp: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Razon Social', fieldname: 'doc_razonc', width: 170, visible: true },
+    { caption: 'CP', fieldname: 'abrevi', width: 50, visible: true },
+    { caption: 'Num. Int.', fieldname: 'numint', width: 50, visible: true },
+    { caption: 'Serie', fieldname: 'doc_serie', width: 50, visible: true },
+    { caption: 'Número', fieldname: 'doc_numero', width: 50, visible: true },
+    { caption: 'Moneda', fieldname: 'doc_moneda', width: 70, visible: true },
+    { caption: 'Importe Original', fieldname: 'doc_importe', tipo: 'decimal', width: 100, visible: true },
+    { caption: 'Saldo', fieldname: 'doc_saldo', width: 100, tipo: 'decimal', visible: true },
+    { caption: 'Moneda', fieldname: 'tipmon', width: 120, tipo: 'input', visible: true },
+    { caption: 'Amortización', fieldname: 'amorti', width: 120, tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización MN', fieldname: 'impor01', tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización ME', fieldname: 'impor02', tipo: 'input-decimal', pipe: '1.2-2', visible: true },
+    { caption: 'T. Cambio', fieldname: 'tipcam', visible: true },
+    { caption: 'Referencia', fieldname: 'doccan', width: 120, tipo: 'input', visible: true },
+    { caption: 'F.Emisión', fieldname: 'doc_femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'doc_fvenci', tipo: 'fecha', visible: true },
+    { caption: 'T. Operación', fieldname: 'tope', visible: true },
+    { caption: 'Nro. Operación', fieldname: 'numbco', visible: true },
+    { caption: 'Tipo', fieldname: 'tipo', visible: true },
+    { caption: 'Docu', fieldname: 'docu', visible: true }
+]
+
+export const datatableRegistroDetalleOperacion: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'N° Operación', fieldname: 'codban', width: 170, visible: true },
+    { caption: 'T. cancelación.', fieldname: 'tipdep', width: 50, visible: true },
+    { caption: 'Depósito contable', fieldname: 'deposito', width: 50, tipo: 'decimal', visible: true },
+    { caption: 'Depósito S/.', fieldname: 'impor01', width: 50, tipo: 'decimal', visible: true },
+    { caption: 'Depósito US$', fieldname: 'impor02', width: 50, tipo: 'decimal', visible: true },
+    { caption: 'T. cambio', fieldname: 'tipcam', width: 70, visible: true },
+    { caption: 'Situación', fieldname: 'situac', width: 100, visible: true }
+]
+
+export const datatableRegistroDetalleDocumento: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Cliente', fieldname: 'codcli', width: 170, visible: true },
+    { caption: 'Operación', fieldname: 'codban', width: 50, visible: true },
+    { caption: 'Tip. Doc.', fieldname: 'tipdoc', width: 50, visible: true },
+    { caption: 'Num. Doc.', fieldname: 'numdoc', width: 50, visible: true },
+    { caption: 'O.P', fieldname: 'refere', width: 50, visible: true },
+    { caption: 'Referencia', fieldname: 'refere02', width: 120, visible: true },
+    { caption: 'F.Emisión', fieldname: 'femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'fvenci', tipo: 'fecha', visible: true },
+    { caption: 'Tipo moneda', fieldname: 'tipmon', width: 70, visible: true },
+    { caption: 'Importe contable', fieldname: 'importe', tipo: 'decimal', width: 100, visible: true },
+    { caption: 'Importe soles', fieldname: 'impor01', tipo: 'decimal', visible: true },
+    { caption: 'Importe dólares', fieldname: 'impor02', tipo: 'decimal', visible: true }
+]
+
+export const datatableRegistroDetalleLetra: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Cliente', fieldname: 'codcli', width: 170, visible: true },
+    { caption: 'Razón Social', fieldname: 'doc_razonc', visible: true },
+    { caption: 'Referencia', fieldname: 'refere', width: 120, visible: true },
+    { caption: 'F.Emisión', fieldname: 'femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'fvenci', tipo: 'fecha', visible: true },
+    { caption: 'Tipo moneda', fieldname: 'tipmon', width: 70, visible: true },
+    { caption: 'Importe contable', fieldname: 'importe', tipo: 'decimal', visible: true },
+    { caption: 'Importe soles', fieldname: 'impor01', tipo: 'decimal', visible: true },
+    { caption: 'Importe dólares', fieldname: 'impor02', tipo: 'decimal', visible: true },
+    { caption: 'Numint', fieldname: 'numint', visible: true },
+]
+
+export const datatableRegistroDetalleChequeCobranzaFutura: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Cliente', fieldname: 'codcli', width: 170, visible: true },
+    { caption: 'Referencia', fieldname: 'refere', width: 120, visible: true },
+    { caption: 'F.Emisión', fieldname: 'femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'fvenci', tipo: 'fecha', visible: true },
+    { caption: 'Tipo moneda', fieldname: 'tipmon', width: 70, visible: true },
+    { caption: 'Importe contable', fieldname: 'importe', tipo: 'decimal', visible: true },
+    { caption: 'Importe soles', fieldname: 'impor01', tipo: 'decimal', visible: true },
+    { caption: 'Importe dólares', fieldname: 'impor02', tipo: 'decimal', visible: true }
+]
+export const datatableRegistroDetalleDocBanco: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Razon Social', fieldname: 'doc_razonc', width: 170, visible: true },
+    { caption: 'CP', fieldname: 'abrevi', width: 50, visible: true },
+    { caption: 'Num. Int.', fieldname: 'numint', width: 50, visible: true },
+    { caption: 'Serie', fieldname: 'doc_serie', width: 50, visible: true },
+    { caption: 'Número', fieldname: 'doc_numero', width: 50, visible: true },
+    { caption: 'Moneda', fieldname: 'doc_moneda', width: 70, visible: true },
+    { caption: 'Importe Original', fieldname: 'doc_importe', tipo: 'decimal', width: 100, visible: true },
+    { caption: 'Saldo', fieldname: 'doc_saldo', width: 100, tipo: 'decimal', visible: true },
+    { caption: 'Moneda', fieldname: 'tipmon', width: 120, visible: true },
+    { caption: 'Amortización', fieldname: 'amorti', width: 120, tipo: 'decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización MN', fieldname: 'impor01', tipo: 'decimal', pipe: '1.2-2', visible: true },
+    { caption: 'Amortización ME', fieldname: 'impor02', tipo: 'decimal', pipe: '1.2-2', visible: true },
+    { caption: 'T. Cambio', fieldname: 'tipcam', visible: true },
+    { caption: 'Referencia', fieldname: 'doccan', width: 120, visible: true },
+    { caption: 'F.Emisión', fieldname: 'doc_femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'doc_fvenci', tipo: 'fecha', visible: true },
+    { caption: 'T. Operación', fieldname: 'tope', visible: true },
+    { caption: 'Nro. Operación', fieldname: 'numbco', visible: true }
+]
+export const datatableRegistroDetalleLetraRenovacion: any[] = [
+    { caption: 'Cuenta', fieldname: 'cuenta', width: 50, visible: true },
+    { caption: 'DH', fieldname: 'dh', width: 50, visible: true },
+    { caption: 'Cliente', fieldname: 'codcli', width: 170, visible: true },
+    { caption: 'Razón Social', fieldname: 'doc_razonc', visible: true },
+    { caption: 'Referencia', fieldname: 'refere', width: 120, visible: true },
+    { caption: 'Numero', fieldname: 'numdoc', visible: true },
+    { caption: 'F.Emisión', fieldname: 'femisi', tipo: 'fecha', visible: true },
+    { caption: 'F.Vencimiento', fieldname: 'fvenci', tipo: 'fecha', visible: true },
+    { caption: 'Nro Unico banco', fieldname: 'refere02', visible: true },
+    { caption: 'Tipo moneda', fieldname: 'tipmon', width: 70, visible: true },
+    { caption: 'Importe contable', fieldname: 'importe', tipo: 'decimal', visible: true },
+    { caption: 'Importe soles', fieldname: 'impor01', tipo: 'decimal', visible: true },
+    { caption: 'Importe dólares', fieldname: 'impor02', tipo: 'decimal', visible: true },
+    { caption: 'Numint', fieldname: 'numint', visible: true },
+]

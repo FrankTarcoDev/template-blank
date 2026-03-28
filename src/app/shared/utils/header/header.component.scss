@@ -1,0 +1,32 @@
+.header-outer {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.header-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-alerta {
+    margin-left: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.header-close {
+    flex-shrink: 0;
+    align-self: flex-start;
+    padding-top: 5px;
+}

@@ -1,0 +1,32 @@
+export interface TBancos {
+    id_cia?: number;
+    codban?: string;
+    descri?: string;
+    sector?: string;
+    moneda?: string;
+    direcc?: string;
+    clibro?: string;
+    cuenta?: string;
+    codsunat?: string;
+    situac?: number;
+    usuari?: string;
+    fcreac?: string;
+    factua?: string;
+    cuentacon?: string;
+    cuentaret?: string;
+    secuencia?: number;
+    cuentacta?: string;
+    cuentacar?: string;
+    cuentacprot?: string;
+    cuentacob?: string;
+    cuentades?: string;
+    cuentagar?: string;
+    cuentaord01?: string;
+    cuentaord02?: string;
+    cuentaenvios?: string;
+    filtro?: string;
+    swacti?: string;
+    abrevi?: string;
+    proyec?: string;
+    clases?: string;
+}

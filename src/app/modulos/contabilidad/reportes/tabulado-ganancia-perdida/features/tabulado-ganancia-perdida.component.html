@@ -1,0 +1,47 @@
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title()" [withFiltro]="false" [showFiltro]="false" />
+        </div>
+
+        <div class="row">
+
+            <div class="py-2">
+                <app-alerta [mensaje]="textAlerta" [validateSalto]="true" />
+            </div>
+
+            <div class="pb-2">
+                <app-dropdown-menu [options]="opcionesDropdown()"
+                    [buttonProperties]="{color:'verde', icon:'excel', texto:'Excel'}" />
+            </div>
+
+            <div class="col-md-12 col-lg-8">
+                <div class="col-lg-8 d-sm-flex {{padding}}">
+                    <div class="w-100">
+                        <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" type="number-integer"
+                            [maxLength]="4" />
+                    </div>
+                    <div class="flex-1 w-100">
+                        <app-check-box label="Ver con detalle de asiento" [(binding)]="check" />
+                    </div>
+                </div>
+
+                <fieldset class="mt-2">
+                    <legend>Tipo de impresión</legend>
+                    <div>
+                        <app-list-option [(value)]="modo" [lista]="lstModoReporte" type="radio" keyCodigo="codigo"
+                            keyDescri="descri" />
+                    </div>
+                </fieldset>
+
+            </div>
+
+            <!-- <div class="col-md-12 col-lg-4">
+                <app-dropdown-menu [options]="opcionesDropdown()"
+                    [buttonProperties]="{color:'verde', icon:'excel', texto:'Excel'}" />
+            </div> -->
+        </div>
+
+
+    </div>
+</div>

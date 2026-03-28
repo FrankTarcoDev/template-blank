@@ -1,0 +1,6 @@
+<app-md-generico [title]="`Configuracion de ${titles[keyDocumento]}`" type="5">
+    <ng-template #body>
+        <app-table-ultimate [rows]="data[keyDocumento]" [columns]="headers" [altoContainer]="600" [withFiltro]="true" >
+        </app-table-ultimate>
+    </ng-template>
+</app-md-generico>

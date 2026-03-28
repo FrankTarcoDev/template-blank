@@ -1,0 +1,51 @@
+@let data = strategy().sender;
+@let config = strategy().config;
+
+<div class="col-md-12 pb-2">
+    <app-button color="gris" icon="imprimir" texto="Imprimir" (accion)="print()" />
+    @if (config.showDownload) {
+    <app-button color="verde" icon="excel" texto="&nbsp;&nbsp;&nbsp;&nbsp;Excel&nbsp;&nbsp;&nbsp;&nbsp;"
+        (accion)="download()" />
+    }
+</div>
+
+
+
+<div class="row">
+    <div class="col-md-12 col-lg-8">
+        @if (config.showProveedor) {
+        <fieldset class="mb-3">
+            <legend>Filtrar</legend>
+            <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel" type="proveedor" [withBuscar2]="true"
+                [withCheckTodos]="true" [isVertical]="true" [(valuecod)]="data.codpro" [(valuedes)]="data.razonc"
+                [(disabled)]="data.disabledProveedor" [(allDisabled)]="data.allDisabledProveedor" />
+        </fieldset>
+        }
+
+
+        <div class="col-lg-4 {{padding}}">
+            <app-input label="Periodo" [wlabel]="wlabel" [(value)]="data.periodo" type="number-integer"
+                [maxLength]="4" />
+        </div>
+
+        @if (config.showRangoMeses) {
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Mes desde" [wlabel]="wlabel" [(value)]="data.mdesde" type="select" [lista]="lstMeses"
+                keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+        </div>
+
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Mes hasta" [wlabel]="wlabel" [(value)]="data.mhasta" type="select" [lista]="lstMeses"
+                keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+        </div>
+        }
+
+        @if (config.showMes) {
+        <div class="col-lg-8 {{padding}}">
+            <app-input label="Mes" [wlabel]="wlabel" [(value)]="data.mes" type="select" [lista]="lstMeses"
+                keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+        </div>
+        }
+
+    </div>
+</div>

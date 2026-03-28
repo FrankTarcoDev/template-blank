@@ -1,0 +1,36 @@
+<div class="sidebar-wrapper mtp-12">
+    <div class="sidebar-panel" [ngClass]="{'sidebar-expanded': showMenu(), 'sidebar-collapsed': !showMenu()}"
+        [style.--expanded-width]="expandedWidth()">
+        <div class="sidebar-header" [style.justifyContent]="showMenu() ? 'flex-start' : 'center'"
+            [style.padding]="showMenu() ? '12px' : '10px 0'" (click)="toggleMenu()">
+            <div class="sidebar-toggle-btn">
+                <i class="fa-solid fa-table-columns" [class.flipped]="!showMenu()"></i>
+                <i class="fa-solid fa-chevron-left toggle-arrow" [class.flipped]="!showMenu()"></i>
+            </div>
+            @if (showMenu()) {
+            <span class="sidebar-title">{{ titleMenu() }}</span>
+            }
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-nav">
+            @for (item of lista(); track $index) {
+            <li class="sidebar-item" [routerLink]="item.ruta" [routerLinkActive]="'sidebar-item-active'"
+                (mousedown)="onMiddleClick($event, item.ruta)" (contextmenu)="onRightClick($event, item.ruta)">
+                <span class="sidebar-item-icon">
+                    <i class="fas fa-folder fs-8"></i>
+                </span>
+                <span class="sidebar-item-label">{{ item.nombre }}</span>
+            </li>
+            }
+        </ul>
+    </div>
+
+    <div class="sidebar-content">
+        <div class="content-card">
+            <p class="content-title fs-7 fw-bold">{{ title() }}</p>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

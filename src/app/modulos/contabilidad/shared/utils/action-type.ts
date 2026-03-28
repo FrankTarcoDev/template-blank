@@ -1,0 +1,6 @@
+export enum CONTABILIDAD_ACTIONS {
+    'CONTABILIZAR' = 1,
+    'DESCONTABILIZAR' = 2,
+    'ANULAR' = 3,
+    'ATRAS' = 4
+}

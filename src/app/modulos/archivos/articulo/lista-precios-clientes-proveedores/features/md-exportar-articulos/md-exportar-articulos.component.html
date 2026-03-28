@@ -1,0 +1,55 @@
+<app-md-generico [title]="title()" type="5" (continuar)="closeWithData()">
+    <ng-template #body>
+        @if(isPrecioClientes()){
+        <div class="w-auto d-flex justify-content-end">
+            <app-alerta
+                [mensaje]="obligaClase() 
+                ? 'Esta opción exporta solo los artículos incluidos en la lista de precios seleccionada.'
+                : 'Esta opción exporta solo los artículos que NO estén incluidos en la lista de precios seleccionada.'" />
+        </div>
+        }
+
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pb-3"
+            [ngClass]="{'pt-3': isPrecioClientes(), 'pt-xxl-0': true}">
+            <app-button color="azul" texto="Exportar" icon="descargar" (accion)="downloadExcel()" />
+        </div>
+
+        <div>
+            <div class="row">
+                <div class="col-md-10 {{padding}}">
+                    <app-doble-input label="Tipo de lista" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().codtit" [lista]="titulosList()" keyCodigo="codtit" keyDescri="titulo"
+                        [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-10 {{padding}}">
+                    <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel"
+                        [(value)]="sender().tipinv" [lista]="inventariosList()" keyCodigo="tipinv" keyDescri="dtipinv"
+                        [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="{{padding}}">
+                    <app-doble-input-buscar label="Proveedor" type="proveedor" [wlabel]="wlabel"
+                        [(valuecod)]="sender().codpro" [(valuedes)]="sender().despro" [withBuscar2]="true"
+                        [withCheckTodos]="true" [withDetails]="true" [(allDisabled)]="allDisabled" />
+                </div>
+            </div>
+
+            @if(haveTReference() && isPrecioClientes()){
+            <div class="row">
+                @for(ref of filteredTReference(); track ref.clase){
+                <div class="col-md-8 {{padding}}">
+                    <app-doble-input-buscar [label]="ref.desclase" type="codigos_clases" [wlabel]="wlabel"
+                        [(valuecod)]="senderReference()[ref.clase]" (valuecodChange)="updateClase(ref.clase, $event)"
+                        [withBuscar2]="true" [auxiliarData]="buildAuxiliarData(ref)" [oneinput]="true" />
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </ng-template>
+</app-md-generico>

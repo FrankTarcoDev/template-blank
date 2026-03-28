@@ -1,0 +1,56 @@
+<div class="notify-panel d-flex flex-column vh-100" [style.--accent]="accentColor">
+  <header class="notify-header">
+    <div class="notify-header__left">
+      <div class="notify-header__icon-wrap">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+      <div>
+        <h6 class="notify-header__title">Notificaciones</h6>
+        <p class="notify-header__subtitle">
+          {{ _notificacionList().length === 0 ? 'Sin notificaciones nuevas' : _notificacionList().length + ' últimas notificaciones'
+          }}
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="notify-body flex-grow-1 overflow-auto">
+    @if (_notificacionList().length === 0) {
+    <div class="notify-empty">
+      <div class="notify-empty__icon">
+        <i class="fa-regular fa-bell-slash"></i>
+      </div>
+      <p class="notify-empty__text">Todo al día</p>
+      <span class="notify-empty__sub">No tienes notificaciones pendientes</span>
+    </div>
+    }
+
+    @for (item of _notificacionList(); track $index) {
+    <div class="notify-item">
+      <div class="notify-item__icon-col">
+        <div class="notify-item__icon-wrap">
+          <i class="fa-regular fa-file-lines"></i>
+        </div>
+      </div>
+      <div class="notify-item__content cursor-pointer" (click)="openDetails(item.numintref)">
+        <span class="notify-item__title">{{ item.titulo }}</span>
+        <span class="notify-item__date">
+          <i class="fa-regular fa-clock"></i> {{ item.fecha }}
+        </span>
+        <div class="notify-item__msg" [innerHTML]="item.mensaje"></div>
+      </div>
+      <button class="notify-item__delete" (click)="deleteNotify(item.id)" title="Eliminar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    }
+  </main>
+
+  <footer class="notify-footer">
+    <button class="notify-footer__btn" (click)="openAll()">
+      <i class="fa-regular fa-rectangle-list me-2"></i>
+      Ver todas las notificaciones
+      <i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,44 @@
+@if(isModal()){
+<div class="modal-header">
+    <div class="w-100">
+        <app-header [isModal]="isModal()" (cerrarModal)="emitirCerrar.emit()" [showFiltro]="false" tamanio="8"
+            title="Documentos Adjuntos" />
+    </div>
+</div>
+}
+<div [ngClass]="{'modal-body': isModal(), 'mtn-8': isConsult() && !isModal(), 'mt-3': !isConsult() && !isModal()}">
+
+    @if(!isConsult()){
+    <div class="pb-2 d-flex justify-content-end">
+        <app-alerta [mensaje]="textAlerta" [validateSalto]="true" />
+    </div>
+
+    <div class="d-md-flex justify-content-between align-items-center">
+        <app-button color="azul" texto="Importar archivo" icon="subir" [uploadButton]="true"
+            accept=".rar,.zip,.pdf,.xlsx,.docx,.pptx,.jpg,.jpeg,.png,.mp4,.webm,.avi,.txt,.csv"
+            (fileSelected)="subirArchivo($event)" />
+
+        <div class="col-md-6 col-lg-4 pt-1">
+            <app-input label="📁 Categoria" [(value)]="categoria" type="select" [wlabel]="100"
+                [lista]="lstCategorias()" keyCodigo="codigo" keyDescri="descri" typeKey="number" />
+        </div>
+    </div>
+    }
+
+    @if (haveData()) {
+    <div @fadeInOut class="row pt-3">
+        <app-table-advance-optimizada [rows]="listCategoria()" [columns]="header" titleTabla="Adjuntos">
+            <ng-template #customActions let-row>
+                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+            </ng-template>
+        </app-table-advance-optimizada>
+    </div>
+    }
+
+</div>
+
+@if (isModal()) {
+<div class="modal-footer">
+    <app-button color="verde" texto="Continuar" icon="adelante" (accion)="emitirCerrar.emit()" />
+</div>
+}

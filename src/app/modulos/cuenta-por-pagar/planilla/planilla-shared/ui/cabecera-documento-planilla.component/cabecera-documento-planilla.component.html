@@ -1,0 +1,134 @@
+@let templates = {
+'libro': inputlibro,
+'periodo': inputperiodo,
+'mes': inputmes,
+'dia': inputdia,
+'moneda': inputmoneda,
+'concepto': inputconcepto,
+'asient': inputasient,
+'situac': inputsituac,
+'tipcam': inputtipcam,
+'unidadnegocio': inputunidadnegocio,
+'flujocaja': inputflujocaja,
+'aprobacion': inputaprobacion
+};
+
+<div
+    class="d-flex flex-wrap pt-3 pb-2 border-bottom border-1 mb-3 border-secondary gap-2 align-items-center justify-content-between">
+    <span class="fw-bold fs-7"> {{ title() }} </span>
+    @if(hasApproveCxP()){
+    <span class="fw-bold fs-7 pe-2" [class]="classEstado()"> {{ estado() }} </span>
+    }
+</div>
+
+<div class="row py-2 px-1">
+    <div class="col-12 col-md-6 pe-md-0 me-md-0">
+        @for (item of (configuraciones()?.['first'] ?? []); track $index; let isLast = $last) {
+        <div class="row" [class.mb-2]="!isLast">
+            <ng-container [ngTemplateOutlet]="templates[item.key]"
+                [ngTemplateOutletContext]="{ wlabel: widthColOne(), disabled: item.disabled, aux:item.aux }"></ng-container>
+        </div>
+        }
+    </div>
+
+    <div class="col-12 col-md-6 mt-2 mt-md-0">
+
+        @for (item of (configuraciones()?.['last'] ?? []); track $index; let isLast = $last) {
+        <div class="row gap-1" [class.mb-2]="!isLast">
+            <ng-container [ngTemplateOutlet]="templates[item.key]"
+                [ngTemplateOutletContext]="{ wlabel: widhtColTwo(), aux:item.aux }"></ng-container>
+        </div>
+        }
+    </div>
+</div>
+
+<ng-template #inputlibro>
+    <div class="col-12 col-md-10">
+        <app-input label="Libro" type="select" [wlabel]="100" [withTodos]="false" [lista]="lstLibros()"
+            [(value)]="dataSender().libro" [joinInfo]="true" keyCodigo="codlib" keyDescri="descri" [disabled]="true" />
+    </div>
+</ng-template>
+
+<ng-template #inputperiodo>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Periodo" [disabled]="true" [maxWidth]="120" [wlabel]="100" type="number-integer"
+            [(value)]="dataSender().periodo" />
+    </div>
+</ng-template>
+
+<ng-template #inputmes>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Mes" type="select" [wlabel]="100" [lista]="lstMeses()" [withTodos]="false" keyCodigo="codigo"
+            keyDescri="descri" [maxWidth]="120" [(value)]="dataSender().mes" [disabled]="true" />
+    </div>
+
+</ng-template>
+<ng-template #inputdia>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Día" [maxWidth]="120" [wlabel]="100" type="day" [(value)]="dataSender().dia"
+            [blur]="getTipoCambio.bind(this)" [disabled]="disabledDay()" />
+    </div>
+</ng-template>
+
+<ng-template #inputmoneda let-wlabel="wlabel">
+    <div class="col-sm-7 col-lg-6">
+        <app-input label="Moneda" type="select" [wlabel]="100" [withTodos]="false" [lista]="monedaList"
+            [(value)]="dataSender().tipmon" [joinInfo]="true" keyCodigo="codmon" keyDescri="desmon"
+            [disabled]="disabledDay()" />
+    </div>
+</ng-template>
+
+<ng-template #inputconcepto>
+    <div class="col-12 col-md-10">
+        <app-input label="Concepto" [wlabel]="100" [(value)]="dataSender().concepto"
+            [(invalidInput)]="erroresInput().concepto" />
+    </div>
+</ng-template>
+
+<ng-template #inputasient>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Asiento" [disabled]="true" [maxWidth]="120" [wlabel]="100" [(value)]="dataSender().asiento" />
+    </div>
+</ng-template>
+
+<ng-template #inputsituac>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="Situación" [disabled]="true" [maxWidth]="120" [wlabel]="100"
+            [value]="situacionesMap[dataSender().situac]" />
+    </div>
+</ng-template>
+
+<ng-template #inputtipcam>
+    <div class="col-sm-7 col-lg-6 col-xl-5">
+        <app-input label="T.C." [disabled]="true" [maxWidth]="120" [wlabel]="100" [(value)]="dataSender().tipcam" />
+    </div>
+</ng-template>
+
+<ng-template #inputunidadnegocio>
+    @if(hasCashFlow()){
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-doble-input-buscar [wlabel]="100" label="Unidad de negocio" [(valuecod)]="dataSender().coduni"
+            [oneinput]="true" [(valuedes)]="dataSender().desuni" [(disabled)]="dataSender().disabledUnidad"
+            [withBuscar2]="true" type="unidad_negocio" [lista]="lstUnidades()" />
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputflujocaja>
+    @if(hasCashFlow()){
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-doble-input-buscar [wlabel]="100" label="Flujo de caja" [(valuecod)]="dataSender().codflu"
+            [oneinput]="true" [(valuedes)]="dataSender().desflu" [(disabled)]="dataSender().disabledFlujo"
+            [withBuscar2]="true" type="flujo_caja" [lista]="lstFlujos()" />
+    </div>
+    }
+</ng-template>
+
+<ng-template #inputaprobacion>
+    @if(hasApproveCxP()){
+    <div class="col-sm-12 col-lg-8 col-xxl-7">
+        <app-input label="Aprobación" type="select" [wlabel]="100" [lista]="lstAprobaciones()" [withTodos]="false"
+            [joinInfo]="true" keyCodigo="CODUSER" keyDescri="NOMBRES" [(value)]="dataSender().uaprob" />
+    </div>
+    }
+</ng-template>

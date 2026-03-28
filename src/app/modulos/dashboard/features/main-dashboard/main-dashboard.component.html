@@ -1,0 +1,166 @@
+<div class="py-2">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">
+        <div class="col py-2">
+            @if (facade.rxDocPendientes.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxDocPendientes.lst()" [titulo]="facade.rxDocPendientes.title"
+                [isLoading]="facade.rxDocPendientes.loading()" keyValue="NUMPEN" keyDescri="DESDOC"
+                colorClass="bg-danger" [viewMode]="viewMode()" />
+            }
+
+            @if (facade.rxDocPendientesCompras.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxDocPendientesCompras.lst()"
+                [titulo]="facade.rxDocPendientesCompras.title" [isLoading]="facade.rxDocPendientesCompras.loading()"
+                keyValue="NUMPEN" keyDescri="DESDOC" colorClass="bg-danger" [viewMode]="viewMode()" />
+            }
+
+            @if (facade_manual.dataSaldosPendientes.have()) {
+            <app-item-dashboard-multiple-v2 [data]="facade_manual.dataSaldosPendientes.signal()"
+                [titulo]="facade_manual.dataSaldosPendientes.title" keyValue="SALDO" keyDescri="DESDOC"
+                colorClass="bg-danger" [isDesplegable]="true" [isLoading]="facade_manual.dataSaldosPendientes.loading()"
+                [viewMode]="viewMode()" (emitContent)="facade_manual.getDataManual(usecase.SALDOS_PENDIENTES)" />
+            }
+
+            @if (facade_manual.dataControlStock.have()) {
+            <app-item-dashboard-v2 [data]="facade_manual.dataControlStock.signal()"
+                [titulo]="facade_manual.dataControlStock.title" keyValue="NUMPEN" keyDescri="DESDOC"
+                colorClass="bg-danger" [isDesplegable]="true" [isLoading]="facade_manual.dataControlStock.loading()"
+                [viewMode]="viewMode()" (emitContent)="facade_manual.getDataManual(usecase.CONTROL_STOCK)" />
+            }
+        </div>
+
+        <div class="col py-2">
+            @if (facade.rxComercial.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxComercial.lst()" [titulo]="facade.rxComercial.title"
+                [isLoading]="facade.rxComercial.loading()" keyValue="NUMPEN" keyDescri="DESDOC" colorClass="bg-info"
+                [viewMode]="viewMode()" />
+            }
+
+            @if (facade_manual.dataSinRelacion.have()) {
+            <app-item-dashboard-v2 [data]="facade_manual.dataSinRelacion.signal()"
+                [titulo]="facade_manual.dataSinRelacion.title" keyValue="NUMPEN" keyDescri="DESDOC" colorClass="bg-info"
+                [isDesplegable]="true" [isLoading]="facade_manual.dataSinRelacion.loading()" [viewMode]="viewMode()"
+                (emitContent)="facade_manual.getDataManual(usecase.DOCUMENTOS_SIN_RELACION)" />
+            }
+
+            @if (facade_manual.dataDesaprobados.have()) {
+            <app-item-dashboard-v2 [data]="facade_manual.dataDesaprobados.signal()"
+                [titulo]="facade_manual.dataDesaprobados.title" keyValue="NUMPEN" keyDescri="DESDOC"
+                colorClass="bg-danger" [isDesplegable]="true" [isLoading]="facade_manual.dataDesaprobados.loading()"
+                [viewMode]="viewMode()"
+                (emitContent)="facade_manual.getDataManual(usecase.RECORDATORIOS_DESAPROBADOS)" />
+            }
+
+            @if (facade_manual.dataPlanillasDesaprobadas.have()) {
+            <app-item-dashboard-v2 [data]="facade_manual.dataPlanillasDesaprobadas.signal()"
+                [titulo]="facade_manual.dataPlanillasDesaprobadas.title" keyValue="NUMPEN" keyDescri="DESDOC"
+                colorClass="bg-danger" [isDesplegable]="true"
+                [isLoading]="facade_manual.dataPlanillasDesaprobadas.loading()" [viewMode]="viewMode()"
+                (emitContent)="facade_manual.getDataManual(usecase.RECORDATORIOS_PLANILLAS_DESAPROBADAS)" />
+            }
+        </div>
+
+        <div class="col py-2">
+            @if (facade.rxLogistica.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxLogistica.lst()" [titulo]="facade.rxLogistica.title"
+                [isLoading]="facade.rxLogistica.loading()" keyValue="NUMPEN"
+                keyDescri="DESDOC" colorClass="bg-info" [viewMode]="viewMode()" />
+            }
+        </div>
+
+        <div class="col py-2">
+            @if (facade.rxCxp.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxCxp.lst()" [titulo]="facade.rxCxp.title"
+                [isLoading]="facade.rxCxp.loading()" keyValue="NUMPEN" keyDescri="DESDOC" colorClass="bg-warning"
+                [viewMode]="viewMode()" />
+            }
+        </div>
+
+        <div class="col py-2">
+            @if (facade.rxProvision.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxProvision.lst()" [titulo]="facade.rxProvision.title"
+                [isLoading]="facade.rxProvision.loading()" keyValue="NUMPEN"
+                keyDescri="DESDOC" colorClass="bg-alert" [viewMode]="viewMode()" />
+            }
+
+            @if (facade.rxCajasRendiciones.have()) {
+            <app-item-dashboard-v2 [data]="facade.rxCajasRendiciones.lst()" [titulo]="facade.rxCajasRendiciones.title"
+                [isLoading]="facade.rxCajasRendiciones.loading()" keyValue="NUMPEN"
+                keyDescri="DESDOC" colorClass="bg-alert" [viewMode]="viewMode()" />
+            }
+        </div>
+    </div>
+</div>
+
+<div class="view-fab" [class.view-fab--prod]="isProd" [class.view-fab--dev]="!isProd" (mouseenter)="fabOpen.set(true)" (mouseleave)="fabOpen.set(false)">
+    @if (fabOpen()) {
+    <div class="fab-menu" [@fabMenu]>
+
+        <div class="fab-mini-wrap">
+            <span class="fab-tooltip">Dona</span>
+            <button class="fab-mini" [class.active]="viewMode() === 'donut'" (click)="setView('donut')"
+                title="Vista de dona">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+            </button>
+        </div>
+
+        <div class="fab-mini-wrap">
+            <span class="fab-tooltip">Barras</span>
+            <button class="fab-mini" [class.active]="viewMode() === 'bars'" (click)="setView('bars')"
+                title="Vista de barras">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="2" y="13" width="5" height="9" rx="1"></rect>
+                    <rect x="9" y="7" width="5" height="15" rx="1"></rect>
+                    <rect x="16" y="3" width="5" height="19" rx="1"></rect>
+                </svg>
+            </button>
+        </div>
+
+        <div class="fab-mini-wrap">
+            <span class="fab-tooltip">Tarjetas</span>
+            <button class="fab-mini" [class.active]="viewMode() === 'cards'" (click)="setView('cards')"
+                title="Vista de tarjetas">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+    }
+
+    <button class="fab-main" [class.is-open]="fabOpen()" (click)="fabOpen.set(!fabOpen())" title="Cambiar vista">
+        @switch (viewMode()) {
+        @case ('cards') {
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+        </svg>
+        }
+        @case ('bars') {
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="13" width="5" height="9" rx="1"></rect>
+            <rect x="9" y="7" width="5" height="15" rx="1"></rect>
+            <rect x="16" y="3" width="5" height="19" rx="1"></rect>
+        </svg>
+        }
+        @case ('donut') {
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+        </svg>
+        }
+        }
+    </button>
+</div>

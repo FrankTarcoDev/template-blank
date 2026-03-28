@@ -1,0 +1,106 @@
+export class PlanCuentas {
+  id_cia?: number
+  cuenta?: string
+  nombre?: string
+  tipgas?: number
+  cpadre?: string
+  nivel?: number
+  imputa?: string
+  codtana?: number
+  destino?: string
+  destid?: string
+  destidnom?: string
+  destih?: string
+  destihnom?: string
+  dh?: string
+  moneda01?: string
+  moneda02?: string
+  ccosto?: string
+  proyec?: string
+  docori?: number
+  tipo?: string
+  refere?: string
+  fhabdes?: string
+  fhabhas?: string
+  balance?: string
+  regcomcol?: number
+  regvencol?: number
+  clasif?: number
+  situac?: string
+  usuari?: string
+  fcreac?: string
+  factua?: string
+  balancecol?: string
+  habilitado?: string
+  concilia?: string
+  codcla11?: string
+  descla11?: string
+  rotulo?: string
+  ucreac?: string
+  uactua?: string
+  clases?: ClasePlanCuentas[]
+  clases_alternativos?: ClaseAlternativaPlanCuentas[]
+  centro_costos?: any
+  nomucreac?: string
+  nomuactua?: string
+  hcreac?: string
+  hactua?: string
+  destipgas?: string
+  desregcomcol?: string
+  desbalancecol?: string
+
+  // AUXILIARES
+  destinoBool?: boolean
+  ccostoBool?: boolean
+  imputaBool?: boolean
+  proyecBool?: boolean
+  refereBool?: boolean
+  balanceBool?: boolean
+  conciliaBool?: boolean
+  disabledDebe?: boolean
+  disabledHaber?: boolean
+  codproyec?: string
+}
+
+export class ClaseAlternativaPlanCuentas {
+  id_cia?: number
+  cuenta?: string
+  clase?: number
+  codigo?: string
+  descodigo?: string
+  swflag?: boolean
+  vreal?: number
+  vstrg?: string
+  vchar?: string
+  vdate?: Date
+  vtime?: string
+  ventero?: number
+  codusercrea?: string
+  coduseractu?: string
+  fcreac?: Date
+  factua?: Date
+  nombre?: string
+  orden?: number
+  claseDesc?: string
+  codigoDesc?: string
+}
+
+export class ClasePlanCuentas {
+  id_cia?: number
+  cuenta?: string
+  clase?: number
+  codigo?: string
+  swflag?: boolean
+  vreal?: number
+  vstrg?: string
+  vchar?: string
+  vdate?: Date
+  vtime?: string
+  ventero?: number
+  codusercrea?: number
+  coduseractu?: string
+  fcreac?: Date
+  factua?: Date
+  nombre?: string
+  vstring?: string
+}

@@ -1,0 +1,33 @@
+export class Transportista {
+  id_cia?: any
+  codtra?: number
+  razonc?: string
+  descri?: string
+  domici?: string
+  ruc?: string
+  puntopartida?: string
+  puntollegada?: any
+  placa?: any
+  telefono?: string
+  licencia?: string
+  certificado?: string
+  fcreac?: string
+  factua?: string
+  usuari?: any
+  activo?: boolean
+  activoString?: string
+  modificaendoc?: boolean
+  chofer?: string
+  chofer_apell?: string
+  chofer_tident?: string
+  chofer_dident?: string
+  email?: any
+  observ?: any
+  modalidad?: number
+  defaul?: string
+  defaulBoolean?: boolean
+  ucreac?: any
+  uactua?: string
+  nomucreac?: any
+  nomuactua?: string
+}

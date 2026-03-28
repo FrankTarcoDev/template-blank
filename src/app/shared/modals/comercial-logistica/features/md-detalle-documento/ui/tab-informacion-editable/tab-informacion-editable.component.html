@@ -1,0 +1,148 @@
+@switch(documento().tipdoc){
+@case(TIPO_DOCUMENTO.ORDEN_PEDIDO){
+<ng-container [ngTemplateOutlet]="editableContentOrdenPedido" />
+}
+@case(TIPO_DOCUMENTO.GUIA_REMISION){
+<ng-container [ngTemplateOutlet]="editableContentGuiaRemision" />
+}
+@default {
+<p class="fw-bold fs-7">No editable</p>
+}
+}
+<ng-template #editableContentGuiaRemision>
+    @if(dataEditable()){
+    <div class="mt-4 mb-3">
+        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="onActualizarDatosTransportista()" />
+    </div>
+    <p class="fw-bold fs-7">Actualiza datos del transportista</p>
+    <div class="px-2">
+        <div class="row mb-1">
+            <div class="col-12 col-lg-3">
+                <app-input label="N° Documento" [wlabel]="wlabel"
+                    [value]="documento().series + ' - ' + documento().numdoc" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <app-input label="Cliente" [value]="documento().razonc" [wlabel]="wlabel" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <div class="d-flex flex-column flex-sm-row gap-1 align-items-center">
+                    <div class="w-100">
+                        <app-doble-input-buscar label="1er Transportista"
+                            [(valuecod)]="dataEditable().codigotransportista1" (valuecodChange)="codTra1.set($event)"
+                            [(valuedes)]="dataEditable().destransportista1"
+                            [(disabled)]="dataEditable().disabledTransportista1" [wlabel]="wlabel" [withBuscar2]="true"
+                            type="transportista" />
+                    </div>
+                    <div class="pe-1 w-sm-100">
+                        <app-button color="plomo" texto="Transportista" (accion)="openTransportista()" [disabled]="disabledBotonTransportista()"
+                            [inputButton]="true" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <app-doble-input-buscar label="2do Transportista" [(valuecod)]="dataEditable().codigotransportista2"
+                    [(valuedes)]="dataEditable().destransportista2" [(disabled)]="dataEditable().disabledTransportista2"
+                    [wlabel]="wlabel" [withBuscar2]="true" type="transportista" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <app-doble-input-buscar label="Vehículo" [(valuecod)]="dataEditable().codigovehiculo" [(disabled)]="dataEditable().disabledVehiculo"
+                    [(valuedes)]="dataEditable().desvehiculo" [wlabel]="wlabel" [withBuscar2]="true" type="vehiculo" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <app-doble-input-buscar label="Enviar a" [(disabled)]="dataEditable().disabledDireccionEnvio"
+                    [valuecod]="dataEditable()?.direccionEnvio?.codenv" (valuecodChange)="updateDirecEnvio($event, 'codenv')"
+                    [valuedes]="dataEditable()?.direccionEnvio?.direc1" (valuedesChange)="updateDirecEnvio($event, 'direc1')"
+                    [wlabel]="wlabel" [lista]="direccionesList()" [oneinput]="true" [withBuscar2]="true"
+                    type="direcciones" />
+            </div>
+        </div>
+        @if(canViewAlmacenDestino()){
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <div class="row">
+                    <div class="col-md-6 col-12 mb-1 mb-lg-0">
+                        <app-input label="Alm. Destino" [(value)]="dataEditable().almacenDestino" [wlabel]="wlabel"
+                            keyCodigo="codalm" keyDescri="descri" [lista]="almacenesDestinoList()" [withTodos]="false"
+                            type="select" />
+                    </div>
+                    <div class="col-md-6 col-12">
+                        <app-input label="Tipo inventario" [wlabel]="wlabel" [(value)]="tipinvdes" type="select"
+                            [lista]="inventariosList" keyCodigo="tipinv" keyDescri="dtipinv" [withTodos]="false"
+                            [joinInfo]="true" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+
+    </div>
+    <hr>
+    <div class="mt-4 mb-3">
+        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="onActualizarPesoYBultos()" />
+    </div>
+    <p class="fw-bold fs-7">Actualiza peso y bulto</p>
+    <div class="px-2">
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <app-input label="Peso" [wlabel]="wlabel" [(value)]="dataEditable().pesnet" type="number-format-decimal"
+                    position="end" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <app-input label="Bulto" [wlabel]="wlabel" [(value)]="dataEditable().bultos"
+                    type="number-integer" position="end" />
+            </div>
+        </div>
+    </div>
+    }
+</ng-template>
+<ng-template #editableContentOrdenPedido>
+    <div class="mt-4 mb-3">
+        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="onActualizarDatosTransportista()" />
+    </div>
+    <p class="fw-bold fs-7">Actualiza dirección de envío</p>
+    <div class="px-2">
+        <div class="row mb-1">
+            <div class="col-12 col-lg-8">
+                <app-doble-input-buscar label="Enviar a" [(disabled)]="dataEditable().disabledDireccionEnvio"
+                    [valuecod]="dataEditable()?.direccionEnvio?.codenv" (valuecodChange)="updateDirecEnvio($event, 'codenv')"
+                    [valuedes]="dataEditable()?.direccionEnvio?.direc1" (valuedesChange)="updateDirecEnvio($event, 'direc1')" [lista]="direccionesList()"
+                    [wlabel]="wlabel" [oneinput]="true" [withBuscar2]="true" type="direcciones" />
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="mt-4 mb-3">
+        <app-button color="azul" texto="Guardar" icon="guardar" (accion)="onActualizarOrdenCompra()" />
+    </div>
+    <p class="fw-bold fs-7">Actualiza orden de compra</p>
+    <div class="px-2">
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <app-input label="Fecha" [wlabel]="wlabel" [value]="dataEditable()?.ordenCompra?.fecha" (valueChange)="updateOrdenCompra($event,'fecha')" type="date" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <app-input label="Número" type="number-integer" [wlabel]="wlabel" [value]="dataEditable()?.ordenCompra?.numero" (valueChange)="updateOrdenCompra($event,'numero')"/>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <app-input label="Contacto" [wlabel]="wlabel" [value]="dataEditable()?.ordenCompra?.contacto" (valueChange)="updateOrdenCompra($event,'contacto')" />
+            </div>
+        </div>
+    </div>
+
+</ng-template>

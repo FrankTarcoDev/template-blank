@@ -1,0 +1,12 @@
+.md-inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: fit-content;
+    max-height: calc(100dvh - var(--bs-modal-margin) * 2 - 2px);
+    overflow: hidden;
+}
+
+.max-height {
+    overflow-y: auto;
+    min-height: 0;
+}

@@ -1,0 +1,94 @@
+<app-md-generico [title]="title()" type="2" (continuar)="onContinuar()">
+    <ng-template #body>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="Cliente" [wlabel]="wlabel()" [value]="sender.codcli" [value2]="sender.doc_razonc"
+                    [disabled1]="true" [disabled2]="true"></app-doble-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="Aceptante" [wlabel]="wlabel()" [value]="sender.codacep"
+                    [value2]="sender.doc_razonc_acep" [disabled1]="true" [disabled2]="true"></app-doble-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-8 col-lg-6">
+                <app-input label="Comprobante" [wlabel]="wlabel()" [value]="sender.numdoc"
+                    [disabled]="true"></app-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-8 col-lg-6">
+                <app-input label="F. Vencimiento" [wlabel]="wlabel()" type="date" [value]="sender.fvenci"></app-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="Operación" [wlabel]="wlabel()" [value]="sender.operac"
+                    [value2]="sender.desoperac" [disabled1]="true" [disabled2]="true"></app-doble-input>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <div class="row mb-1">
+                    <div class="col-md-12">
+                        <div class="row align-items-end align-items-md-center">
+                            <div class="col-8 col-lg-9 pe-0">
+                                <app-input label="Importe" type="number-format-decimal" [wlabel]="wlabel()" [value]="sender.importe"
+                                    [disabled]="true" position="end"></app-input>
+                            </div>
+                            <div class="col-4 col-lg-3 px-0">
+                                <div class="d-flex">
+                                    <app-input type="number-format-decimal" [(value)]="porcentaje" position="end"></app-input>
+                                    <span class="align-self-center fw-bold fs-7">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-8 col-lg-9 pe-0">
+                        <app-input label="Saldo" type="number-format-decimal" [wlabel]="wlabel()" [value]="sender.doc_saldo"
+                            [disabled]="true" position="end"></app-input>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                  <app-list-option label="Cálculo" type="radio" [wlabel]="wlabelCalculo()"
+                    [(value)]="calculo" [lista]="calculoList" keyCodigo="codigo"
+                    keyDescri="descri" position="column" position_row="start" />
+            </div>
+        </div>
+
+        <div class="row mb-1">
+            <div class="col-md-8 col-lg-6 pe-lg-0">
+                <app-input label="Renovación" type="number-format-decimal" [wlabel]="wlabel()" [(value)]="renovacion" [blur]="onBlurRenovacion.bind(this)"
+                    position="end"></app-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-8 col-lg-6 pe-lg-0">
+                <app-input label="Saldo a pagar" type="number-format-decimal" [wlabel]="wlabel()" [(value)]="saldoPagar" [disabled]="true"
+                    position="end"></app-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="Primer aval" [wlabel]="wlabel()" [value]="sender.codaval01"
+                    [value2]="sender.doc_razonc_aval01" [disabled1]="true" [disabled2]="true"></app-doble-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-12">
+                <app-doble-input label="Segundo aval" [wlabel]="wlabel()" [value]="sender.codaval02"
+                    [value2]="sender.doc_razonc_aval02" [disabled1]="true" [disabled2]="true"></app-doble-input>
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-8 col-lg-6">
+                <app-input label="Referencia" [wlabel]="wlabel()" [value]="sender.refere"></app-input>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

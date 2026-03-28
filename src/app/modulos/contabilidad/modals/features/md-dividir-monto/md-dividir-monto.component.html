@@ -1,0 +1,32 @@
+<app-md-generico title="Replicar registro" type="2" (continuar)="save()" >
+
+    <ng-template #body>
+        <div class="text-end px-2 pb-2">
+            <span class="py-0 my-0 fw-bold fs-8" >Importe {{data?.importe | number: '1.2-2'}} | Moneda {{moneda}} </span>
+        </div>
+        @for (item of conceptos(); track $index) {
+        <div class="row mb-2">
+            <div class="col-md-6">
+                <div class="col-md-12">
+                    <app-input label="Concepto" [wlabel]="100" [(value)]="item.concep" />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="col-md-12">
+                    <app-input label="Importe" [wlabel]="100" [(value)]="item.importe" type="number-format-decimal" 
+                    [blur]="recalcular" position="end" />
+                </div>
+            </div>
+        </div>
+        }
+
+    </ng-template>
+
+    <ng-template #footer >
+
+        <span class="py-0 my-0 fw-bold fs-7" >Importe faltante {{importeFaltante() | number: '1.2-2'}} </span>
+
+    </ng-template>
+
+</app-md-generico>

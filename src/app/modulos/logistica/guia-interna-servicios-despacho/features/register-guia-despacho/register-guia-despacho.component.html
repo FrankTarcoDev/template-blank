@@ -1,0 +1,84 @@
+<div class="d-flex flex-column justify-content-between flex-sm-row pt-2">
+    <div class="d-flex flex-column justify-content-between flex-sm-row">
+        <app-button icon="atras" texto="Atrás" atajo="b" color="negro" (accion)="return()" />
+    </div>
+</div>
+
+<div class="p-2">
+    <div class="row bg-white shadow-sm rounded pb-4 px-2">
+        <app-cabecera-documento-logistica [(dataSender)]="dataSender" [hasDetail]="detalle()"
+            [(withFiltro)]="withFiltro" [numint]="numint()" [(disabledCliente)]="disabledCliente"
+            [(disabledMoneda)]="disabledMoneda" [isUpdate]="isUpdate()"
+            (almacenesDestinoChange)="almacenesDestino.set($event)"
+            (almacenesDefectoChange)="almacenesDefecto.set($event)" (emitAlmDef)="changeAlmacen($event)"
+            [tipoDocumento]="tipoDocumento" [keyDocumento]="keyDocumento" [dataDocumento]="dataUpdate"
+            [isReutilizar]="isReutilizar()" [isPadre]="haveRelacion()" (emitDocPadre)="openDocPadre($event)"
+            [(clean)]="clean" [(back)]="back" />
+
+        @if (haveDetalle()) {
+        <div class="row card px-0 ms-1">
+            <div class="pt-3">
+                <app-table-detalle [columns]="tableHeader" [rows]="detalle()" [altoContainer]="altoContainer()"
+                    [(deleteItems)]="deleteItems" [withEditItem]="true" (editItem)="openAddItem($event)">
+                    <ng-template #customActions let-row>
+                        <app-dropdown-menu [options]="optionsDropdownDetalle(row)"
+                            [disabled]="detalle().length == row.positi" />
+                    </ng-template>
+                </app-table-detalle>
+            </div>
+        </div>
+        }
+
+        @if (itemSelected() > 0 && detalleSize() > 0) {
+        <div class="pt-3 pb-1" @fadeInOut>
+            <app-button icon="eliminar" texto="Eliminar" color="gris" (accion)="deleteDetalle()" />
+            <span class="fs-7 fw-6"> {{itemSelected()}} registro(s) seleccionados</span>
+        </div>
+        }
+
+        <div class="d-flex justify-content-end flex-column flex-md-row">
+            <div>
+                <app-montos-calcular-comercial-logistica [data]="dataCalculo()" [(simbolo)]="dataSender().simbolo" />
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between flex-column flex-sm-row mt-2">
+            <div class="flex-wrap d-md-flex align-items-center">
+                <div class="d-flex flex-column justify-content-between flex-sm-row">
+                    @if (validateAdd()) {
+                    <app-button icon="agregar" texto="Adicionar" atajo="a" color="verde" (accion)="openAddItem()"
+                        [disabled]="disabledAdicionar()" class="pb-1 pb-sm-0" />
+                    @if (dontShowEtiquetas) {
+                    <app-button icon="agregar" texto="Etiquetas" color="verde" (accion)="openBusquedaEtiquetas()"
+                        [disabled]="disabledAdicionar()" class="pb-1 pb-sm-0" />
+                    }
+                    <app-button icon="calcular" color="azul" (accion)="openBusquedaMasivaPrecios(1)"
+                        [disabled]="disabledAdicionar()" class="pb-1 pb-sm-0" />
+                    <app-button icon="buscar" color="azul" (accion)="openBusquedaMasivaPrecios(2)"
+                        [disabled]="disabledAdicionar()" class="pb-1 pb-sm-0" />
+                    }
+                    <app-button icon="agregar" texto="Documento Relacionado" color="verde"
+                        (accion)="openDocumentoRelacionado()" [disabled]="!disabledCliente()" class="pb-1 pb-sm-0" />
+                </div>
+                @if (detalleSize() > 0) {
+                <div @fadeInOut class="fs-6 fw-bold text-center py-1 py-lg-0 px-3">
+                    Items: {{detalleSize()}}
+                </div>
+                <div @fadeInOut class="fs-6 fw-bold text-center py-1 py-lg-0 px-3">
+                    Cantidad: {{cantidadSize()}}
+                </div>
+                }
+            </div>
+
+            @if (detalleSize() > 0) {
+            <div class="d-flex justify-content-between flex-column flex-sm-row">
+                <app-button icon="calcular" texto="Calcular" color="gris" (accion)="calculate()"
+                    [disabled]="!disabledCliente()" class="pb-1 pb-sm-0" />
+
+                <app-button icon="guardar" texto="Guardar" atajo="s" color="azul" (accion)="save()"
+                    [disabled]="!disabledCliente()" />
+            </div>
+            }
+        </div>
+    </div>
+</div>

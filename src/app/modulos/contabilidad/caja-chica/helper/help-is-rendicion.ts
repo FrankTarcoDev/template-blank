@@ -1,0 +1,1 @@
+export const HELP_IS_RENDICION = (tipo: number) => tipo == 605

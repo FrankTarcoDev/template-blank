@@ -1,0 +1,45 @@
+<div class="d-flex flex-column align-items-sm-center flex-sm-row pt-2 flex-wrap">
+    <app-button texto="Clonar" color="azul" (accion)="clonar()" [disabled]="!haveData()" />
+</div>
+
+<div class="px-2 py-2">
+    <div class="row bg-white rounded-2 shadow-sm pt-2 pb-3">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+
+        <div>
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-doble-input label="Tipo de inventario" [wlabel]="wlabel" [tipoInput2]="2"
+                        [(value)]="sender().tipinv" [lista]="lstInventario()" [withTodos]="false" keyCodigo="tipinv"
+                        keyDescri="dtipinv" [isRequired]="true" [validaLista]="true" (changeInput)="cleanArticulo()" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 {{padding}}">
+                    <app-doble-input-buscar label="Artículo" type="articulo" [wlabel]="wlabel"
+                        [(valuecod)]="sender().codart" [(valuedes)]="sender().desart" [withBuscar2]="true"
+                        [withEvaluar]="true" [isRequired]="true" [auxiliarData]="sender()"
+                        [(disabled)]="disabledArticulo" (emitirAdicionalData)="processData($event)" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 col-lg-6 {{padding}}">
+                    <app-doble-input label="Inventario destino" [wlabel]="wlabel" [tipoInput2]="2"
+                        [(value)]="sender().tipinvdes" [lista]="lstInventario()" [withTodos]="false" keyCodigo="tipinv"
+                        keyDescri="dtipinv" [isRequired]="true" [validaLista]="true" />
+                </div>
+            </div>
+        </div>
+
+        @if (haveData()) {
+        <div class="pt-3">
+            <app-table-advance-optimizada [rows]="dataList()" [columns]="tableHeader" [titleTabla]="titleTabla"
+                [altoContainer]="altoContainer" />
+        </div>
+        }
+    </div>
+</div>

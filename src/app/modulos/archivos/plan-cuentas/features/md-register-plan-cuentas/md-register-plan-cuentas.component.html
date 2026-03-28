@@ -1,0 +1,199 @@
+<app-md-generico [title]="titleComputed()" type="5" [showAlerta]="isRegister() || isUpdate()"
+    [textAlerta]="isRegister() ? textAlerta : textAlertaUpdate" [validaCierre]="isUpdate()" (cerrar)="onCancelar()">
+    <ng-template #body>
+        @let templates = {
+        'general':Cgeneral,
+        'clases': Cclases,
+        'alternativa': Calternativa
+        };
+
+        @if (isRegister() || isUpdate()) {
+        <div class="pb-3 d-flex flex-column flex-sm-row justify-content-between">
+            <div>
+                <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap">
+                    @if (isUpdate()) {
+                    <app-button icon="guardar" texto="Guardar y cerrar" color="azul" (accion)="save(true)"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="guardar" texto="Guardar" color="azul" (accion)="save(isUpdate() ? false : true)" class="pb-1 pb-lg-0" />
+                    @if (isUpdate()) {
+                    <app-button icon="eliminar" texto="Eliminar" color="rojo" (accion)="delete()"
+                        class="pb-1 pb-lg-0" />
+                    }
+                    <app-button icon="cancelar" texto="Cancelar" color="amarillo" (accion)="onCancelar()" />
+                </div>
+            </div>
+        </div>
+        }
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            @for (item of dataTab(); track $index) {
+            <app-tab-item [id]="item.active" [title]="item.title">
+                <ng-template>
+                    <ng-container [ngTemplateOutlet]="templates[item.key]"></ng-container>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        <ng-template #Cclases>
+            <app-tab-plan-cuentas-table [isUpdate]="true" [cuenta]="sender().cuenta" [(data)]="sender().clases" />
+        </ng-template>
+
+        <ng-template #Calternativa>
+            <app-tab-plan-cuentas-table [isUpdate]="true" [cuenta]="sender().cuenta"
+                [(data)]="sender().clases_alternativos" [key]="key.CUENTA_ALTERNATIVA" />
+        </ng-template>
+
+        <ng-template #Cgeneral>
+            <div class="row px-3">
+                <div class="col-md-6 {{padding}} pt-2">
+                    <app-input [label]="inputs.CUENTA.title" type="number-integer" [wlabel]="wLabel1"
+                        [(value)]="sender().cuenta" [allDisabled]="isUpdate() ? true : manageDisabled()"
+                        [isRequired]="inputs.CUENTA.required" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="{{padding}}">
+                    <app-input [label]="inputs.DESCRIPCION.title" [wlabel]="wLabel1" [(value)]="sender().nombre"
+                        [allDisabled]="manageDisabled()" [isRequired]="inputs.DESCRIPCION.required" />
+                </div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-input [label]="inputs.VALIDEZ_DESDE.title" type="date" [wlabel]="wLabel1"
+                        [(value)]="sender().fhabdes" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.VALIDEZ_DESDE.required" />
+                </div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-input [label]="inputs.VALIDEZ_HASTA.title" type="date" [wlabel]="wLabel2()"
+                        [(value)]="sender().fhabhas" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.VALIDEZ_HASTA.required" />
+                </div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-doble-input [label]="inputs.DEBE_HABER.title" [tipoInput2]="2" [wlabel]="wLabel1"
+                        [(value)]="sender().dh" [lista]="dhList" [withTodos]="false" keyCodigo="codigo"
+                        keyDescri="descri" [disabled1]="manageDisabled()" [disabled2]="manageDisabled()"
+                        [isRequired]="inputs.DEBE_HABER.required" [maxLength]="inputs.DEBE_HABER.len" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-input [label]="inputs.NIVEL.title" type="select" [wlabel]="wLabel1" [(value)]="sender().nivel"
+                        [lista]="nivelesList" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                        [allDisabled]="manageDisabled()" [isRequired]="inputs.NIVEL.required" />
+                </div>
+
+                <div class="w-100"></div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-doble-input [label]="inputs.MONEDA01.title" [tipoInput2]="2" [wlabel]="wLabel1"
+                        [(value)]="sender().moneda01" [lista]="monedasList" [withTodos]="false" keyCodigo="codmon"
+                        keyDescri="desmon" [isRequired]="inputs.MONEDA01.required" />
+                </div>
+
+                <div class="col-md-6 {{padding}}">
+                    <app-doble-input [label]="inputs.MONEDA02.title" [tipoInput2]="2" [wlabel]="wLabel2()"
+                        [(value)]="sender().moneda02" [lista]="monedasList" [withTodos]="false" keyCodigo="codmon"
+                        keyDescri="desmon" [isRequired]="inputs.MONEDA02.required" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-input [label]="inputs.ANALITICA.title" type="select" [wlabel]="wLabel1"
+                        [(value)]="sender().codtana" [lista]="lstAnalitica()" [withTodos]="false" keyCodigo="codtana"
+                        keyDescri="descri" [allDisabled]="manageDisabled()" [isRequired]="inputs.ANALITICA.required"
+                        [maxLength]="inputs.ANALITICA.len" />
+                </div>
+
+                <fieldset class="p-2">
+                    <app-input-radio type="radio" [lista]="validationList" keyCodigo="codigo" keyDescri="descri"
+                        [value]="tipoValidacion()" (valueChange)="onChangeValidacion($event)" />
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar [label]="inputs.DEBE_DESTINO.title" type="cuenta" [wlabel]="wLabel1"
+                            [(valuecod)]="sender().destid" [(valuedes)]="sender().destidnom" [withBuscar2]="true"
+                            [(disabled)]="sender().disabledDebe"
+                            [allDisabled]="!sender().destinoBool ? true :manageDisabled()"
+                            [isRequired]="inputs.DEBE_DESTINO.required" [maxLength]="inputs.DEBE_DESTINO.len" />
+                    </div>
+
+                    <div class="{{padding}}">
+                        <app-doble-input-buscar [label]="inputs.HABER_DESTINO.title" type="cuenta" [wlabel]="wLabel1"
+                            [(valuecod)]="sender().destih" [(valuedes)]="sender().destihnom" [withBuscar2]="true"
+                            [(disabled)]="sender().disabledHaber"
+                            [allDisabled]="!sender().destinoBool ? true : manageDisabled()"
+                            [isRequired]="inputs.HABER_DESTINO.required" [maxLength]="inputs.HABER_DESTINO.len" />
+                    </div>
+                </fieldset>
+
+                <div class="col-lg-6 col-xl-4 pt-2">
+                    <div>
+                        <app-check-box [label]="inputs.CHECK_IMPUTABLE.title" [(binding)]="sender().imputaBool"
+                            [id]="'check_mantenimiento_plan_cuentas_' + inputs.CHECK_IMPUTABLE.key" />
+                    </div>
+                    <div>
+                        <app-check-box [label]="inputs.CHECK_PROYECTO.title" [(binding)]="sender().proyecBool"
+                            [id]="'check_mantenimiento_plan_cuentas_' + inputs.CHECK_PROYECTO.key" />
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6 col-xl-4 pt-2">
+                    <div>
+                        <app-check-box [label]="inputs.CHECK_REFERENCIA.title" [(binding)]="sender().refereBool"
+                            [id]="'check_mantenimiento_plan_cuentas_' + inputs.CHECK_REFERENCIA.key" />
+                    </div>
+
+                    <div>
+                        <app-check-box [label]="inputs.CHECK_BALANCE.title" [(binding)]="sender().balanceBool"
+                            [id]="'check_mantenimiento_plan_cuentas_' + inputs.CHECK_BALANCE.key" />
+                    </div>
+                    <app-check-box [label]="inputs.CHECK_CONCILIACION.title" [(binding)]="sender().conciliaBool"
+                        [id]="'check_mantenimiento_plan_cuentas_' + inputs.CHECK_CONCILIACION.key" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-input [label]="inputs.DOCUMENTO_ORIGEN.title" type="select" [isVertical]="true"
+                        [wlabel]="wLabel1" [(value)]="sender().docori" [lista]="docOrigenList" [withTodos]="false"
+                        keyCodigo="codigo" keyDescri="descri" [joinInfo]="true" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.DOCUMENTO_ORIGEN.required" [maxLength]="inputs.DOCUMENTO_ORIGEN.len" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-doble-input [label]="inputs.TIPO_GASTO.title" [tipoInput2]="2" [isVertical]="true"
+                        [wlabel]="wLabel1" [(value)]="sender().tipgas" [lista]="lstTipoGastos()" [withTodos]="false"
+                        keyCodigo="codigo" keyDescri="descri" [disabled1]="manageDisabled()"
+                        [disabled2]="manageDisabled()" [isRequired]="inputs.TIPO_GASTO.required"
+                        [maxLength]="inputs.TIPO_GASTO.len" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-doble-input [label]="inputs.COLUMNA_REGISTRO_VENTAS.title" [tipoInput2]="2" [isVertical]="true"
+                        [wlabel]="wLabel1" [(value)]="sender().regvencol" [lista]="lstColumnasVentas()"
+                        [withTodos]="false" keyCodigo="codigo" keyDescri="descri" [disabled1]="manageDisabled()"
+                        [disabled2]="manageDisabled()" [isRequired]="inputs.COLUMNA_REGISTRO_VENTAS.required"
+                        [maxLength]="inputs.COLUMNA_REGISTRO_VENTAS.len" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-doble-input [label]="inputs.COLUMNA_REGISTRO_COMPRAS.title" [tipoInput2]="2"
+                        [isVertical]="true" [wlabel]="wLabel1" [(value)]="sender().regcomcol"
+                        [lista]="lstColumnasCompras()" [withTodos]="false" keyCodigo="codigo" keyDescri="descri"
+                        [disabled1]="manageDisabled()" [disabled2]="manageDisabled()"
+                        [isRequired]="inputs.COLUMNA_REGISTRO_COMPRAS.required"
+                        [maxLength]="inputs.COLUMNA_REGISTRO_COMPRAS.len" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-input [label]="inputs.COLUMNA_BALANCCE.title" type="select" [isVertical]="true"
+                        [wlabel]="wLabel1" [(value)]="sender().balancecol" [lista]="balanceList" [withTodos]="false"
+                        keyCodigo="codigo" keyDescri="descri" [allDisabled]="manageDisabled()"
+                        [isRequired]="inputs.COLUMNA_BALANCCE.required" [maxLength]="inputs.COLUMNA_BALANCCE.len" />
+                </div>
+            </div>
+        </ng-template>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,267 @@
+@if (withFiltro()) {
+<div class="col-12 mb-2 mt-2 d-flex justify-content-end align-items-center">
+    <label class="form-label me-2 pt-2">Buscar</label>
+    <input type="text" class="form-control cw-250" (input)="textoDigitado($event)">
+
+    <app-dropdown-cdk>
+        <ng-template #trigger>
+            <button class="btn btn-dark boton-buscar fs-7">
+                <i class="fas fa-cog"></i>
+            </button>
+        </ng-template>
+
+        <ng-template #content>
+            <div class="popover-menu-filter bg-white shadow" @dropdownAnimation>
+                <div class="popover-title fs-7 bg-white">
+                    Filtros
+                </div>
+
+                <div class="form-check form-switch text-start d-flex align-items-center">
+                    <input class="form-check-input py-0 my-0 cw-25 ch-15" type="checkbox" [checked]="true"
+                        (change)="toggleFiltros($event)" />
+                    <label class="form-check-label ps-2 fs-6 mb-0 cursor-pointer">
+                        Todos
+                    </label>
+                </div>
+
+                @for (col of columns(); track col.caption) {
+                <div class="form-check form-switch text-start d-flex align-items-center">
+                    <input type="checkbox" class="form-check-input py-0 my-0 cw-25 ch-15"
+                        id="{{ 'filter_' + col.caption }}" [(ngModel)]="filtrarColumnas()[col.fieldname]" />
+                    <label class="form-check-label ps-2 fs-6 cursor-pointer mb-0" for="{{ 'filter_' + col.caption }}">
+                        {{ col.caption }}
+                    </label>
+                </div>
+                }
+            </div>
+        </ng-template>
+    </app-dropdown-cdk>
+</div>
+}
+
+<!-- VISTA MOBILE -->
+@if (activeMobileMode()) {
+@if (isLoadingResponsive()) {
+<div class="d-flex flex-column justify-content-center align-items-center py-2">
+    <div class="spinner-border text-secondary mb-2" role="status"></div>
+    <span class="ms-2 fs-6">Cargando...</span>
+</div>
+}
+
+@if (!isLoadingResponsive()) {
+@if (isMobile()) {
+<app-card-mobile [data]="rowFilter()" [columns]="columns()" [actions]="customActions()" [identifier]="identifier()"
+    [titleTabla]="titleTabla()" [altoContainer]="altoContainer()" />
+}
+@if (!isMobile()) {
+<ng-container *ngTemplateOutlet="table"></ng-container>
+}
+}
+}
+@else {
+<ng-container *ngTemplateOutlet="table"></ng-container>
+}
+
+<ng-template #table>
+    <div class="table-container table-responsive"
+        [style.height]="withHeight() && altoContenedor() ? 'calc(100vh - ' + altoContenedor() + 'px)' : ''"
+        [style.max-height]="altoContenedor()? 'calc(100vh - ' + altoContenedor() + 'px)' : ''">
+        <div>
+            <table #table class="table table-striped normal-table" [ngClass]="isDarkMode() ? 'table-dark' : ''">
+                <thead>
+                    <tr class="shadow-sm">
+                        @if (withDetails()) {
+                        <th class="cw-20 b-table" [ngClass]="colorHeader()== 'normal' ? 'h-table' : ''"></th>
+                        }
+
+                        @if (withCheckbox()) {
+                        <th class="cw-20 b-table" [ngClass]="colorHeader()== 'normal' ? 'h-table' : ''">
+                            <label>
+                                <input type="checkbox" name="check_box_select_table_main"
+                                    id="check_box_select_table_main" animatedCheckbox [checked]="validaAllCheck()"
+                                    (change)="allCheck($event)">
+                            </label>
+                        </th>
+                        }
+
+                        @if (customActions()) {
+                        <th class="cw-40 b-table" [ngClass]="colorHeader()== 'normal' ? 'h-table' : ''">
+
+                            <app-dropdown-cdk>
+                                <ng-template #trigger>
+                                    <button class="btn p-0 text-dark d-flex mx-auto border-0">
+                                        <i class="fas fa-cog"></i>
+                                    </button>
+                                </ng-template>
+                                <ng-template #content>
+                                    <div class="popover-menu-column bg-white shadow mt-2" @dropdownAnimation>
+                                        <div class="popover-title fs-7 bg-white">Columnas</div>
+                                        @for (col of columns(); track col.caption) {
+                                        @if (col.caption) {
+                                        <div class="form-check form-switch text-start d-flex align-items-center">
+                                            <input type="checkbox" class="form-check-input py-0 my-0 cw-25 ch-15"
+                                                id="{{ 'switch_' + col.caption }}"
+                                                [(ngModel)]="visibilidadColumn()[col.fieldname]" />
+                                            <label class="form-check-label ps-2 fs-6 cursor-pointer font-label mb-0"
+                                                for="{{ 'switch_' + col.caption }}">
+                                                {{ col.caption }}
+                                            </label>
+                                        </div>
+                                        }
+                                        }
+                                    </div>
+                                </ng-template>
+                            </app-dropdown-cdk>
+                        </th>
+                        }
+                        @for (column of columns(); track $index) {
+                        @if (validaVisibilidad(column.visible) && visibilidadColumn()[column.fieldname] !== false) {
+                        <th class="b-table" #thElement [title]="column.caption"
+                            [style.width]="column?.width ? column.width + 'px' : 'auto'"
+                            [style.max-width]="column?.width ? column.width + 'px' : 'auto'"
+                            [ngClass]="colorHeader()== 'normal' ? 'h-table' : ''">
+                            {{ column.caption }}
+                            @if(column.caption){
+                            @if (sortColumn == column.fieldname) {
+                            <span (click)="sortTable(column.fieldname)" class="cursor-pointer">
+                                <i
+                                    [ngClass]="sortDirection == 'asc' ? 'fas fa-angle-up fs-6':'fas fa-angle-down fs-6'"></i>
+                            </span>
+                            }
+                            @if (sortColumn !== column.fieldname) {
+                            <i class="fas fa-sort icon-sort cursor-pointer" (click)="sortTable(column.fieldname)"></i>
+                            }
+                            }
+                        </th>
+                        }
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (row of dataVirtual(); track row.idListTsi) {
+                    @let idList = row.idListTsi;
+                    <tr [ngClass]="{'table-active': (identifier().length < 1 ? selectedRow() == $index : selectedRow() == concatenarValue(row,identifier()))}"
+                        (click)="selectRow(identifier().length < 1 ? $index : row); onClick(row)"
+                        (dblclick)="onDoubleClick(row)" (contextmenu)="onRightClick($event,row)"
+                        [id]="identifier().length < 1 ? ('row_table_' + $index) : ('row_table_'+ concatenarValue(row,identifier()))">
+                        @if (withDetails()) {
+                        <td class="b-table text-center mwp-25">
+                            <a (click)="toggleExpandRow($index)" class="text-dark cursor-pointer fs-6">
+                                <i class="fa-solid" [class.fa-chevron-right]="expandedRows != $index"
+                                    [class.fa-chevron-down]="expandedRows == $index"></i>
+                            </a>
+                        </td>
+                        }
+
+                        @if (withCheckbox()) {
+                        <td scope="col" class="text-center b-table">
+                            <label>
+                                <input type="checkbox" [name]="'check_box_select_table_' + idList"
+                                    [id]="'check_box_select_table_' + idList" animatedCheckbox
+                                    [checked]="isItemSelected(idList)" (click)="$event.stopPropagation()"
+                                    (change)="toogleItem(idList , $event)" [disabled]="isCheckboxDisabled(row)">
+                            </label>
+                        </td>
+                        }
+
+                        @if (customActions()) {
+                        <td class="text-center mwp-90 b-table">
+                            <ng-container
+                                *ngTemplateOutlet="customActions(); context: { $implicit: row }"></ng-container>
+                        </td>
+                        }
+                        @for (column of columns(); track $index) {
+                        @if (validaVisibilidad(column.visible) && visibilidadColumn()[column.fieldname] !== false) {
+
+                        @if (column.template) {
+                        <td class="b-table">
+                            <ng-container
+                                *ngTemplateOutlet="column.template; context: { $implicit: row, column: column }">
+                            </ng-container>
+                        </td>
+                        }@else {
+                        @switch (column.tipo) {
+                        @case ('cell-render') {
+                        @let resolverItem = resolveCell(column.fieldname, row);
+                        @if (resolverItem) {
+                        <td class="b-table" [title]="resolverItem.text" [class.text-center]="resolverItem.icon">
+                            @if (resolverItem.icon) {
+                            <i class="fs-5" [ngClass]="resolverItem.icon"></i>
+                            } @else if (resolverItem.class) {
+                            <span [ngClass]="row.situac == 'J' ? 'text-error' : resolverItem.class">
+                                {{ resolverItem.text }}
+                            </span>
+                            } @else {
+                            {{ resolverItem.text }}
+                            }
+                        </td>
+                        }
+                        }
+
+                        @default {
+                        <td [innerHTML]="getHighlight(row._format?.[column.fieldname] ?? row[column.fieldname], column.fieldname)"
+                            [style.width]="column?.width ? column.width + 'px' : 'auto'"
+                            [style.max-width]="column?.width ? column.width + 'px' : 'auto'"
+                            [title]="row._format?.[column.fieldname] ?? row[column.fieldname]"
+                            [ngClass]="rowClassFn() ? rowClassFn()(row) : getRowClass(row)"
+                            class="b-table {{getPosition(column)}}">
+                        </td>
+                        }
+                        }
+
+                        }
+                        }
+                        }
+                    </tr>
+                    @if ($index == expandedRows) {
+                    <tr @fadeInOut>
+                        <td [attr.colspan]="columns().length + (withDetails()? 1 : 0) + (customActions() ? 1 : 0) + (withCheckbox() ? 1 : 0)"
+                            class="table-blank">
+                            <div class="d-flex flex-column auditoria">
+                                <span class="fw-bold fs-7 text-dark">Datos de auditoría</span>
+                                <span class="fs-6 text-dark fw-bold">
+                                    Creación: {{ row.nomucreac }} el {{ row._format?.fcreac ?? row.fcreac }} a las {{
+                                    row.hcreac }}
+                                </span>
+                                <span class="fs-6 text-dark fw-bold">
+                                    Actualización: {{ row.nomuactua }} el {{ row._format?.factua ?? row.factua }} a las
+                                    {{
+                                    row.hactua }}
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    }
+                    <tr #anchor>
+                        <td [attr.colspan]="columns().length + (withDetails()? 1 : 0) + (customActions() ? 1 : 0) + (withCheckbox() ? 1 : 0)"
+                            class="text-center text-muted py-3">
+                            @if (isLoading()) {
+                            <span>Cargando más registros...</span>
+                            }
+                            @if (!isLoading() && dataVirtual().length >= 5000) {
+                            <span>No hay más registros</span>
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+
+                @if (withTotal()) {
+                <tfoot>
+                    <tr>
+                        <td class="b-table" [attr.colspan]="getColspanBeforeTotals()">Totales:</td>
+                        @for (col of columns() ; track $index) {
+                        @if (shouldTotalize(col.fieldname)) {
+                        <td class="b-table text-end">
+                            {{ getTotals(col.fieldname)}}
+                        </td>
+                        }
+                        }
+                    </tr>
+                </tfoot>
+                }
+            </table>
+        </div>
+    </div>
+
+</ng-template>

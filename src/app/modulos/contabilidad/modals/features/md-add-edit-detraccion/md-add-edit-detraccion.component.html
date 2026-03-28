@@ -1,0 +1,77 @@
+<app-md-generico [title]="title" (continuar)="save()">
+
+    <ng-template #body>
+
+        <div class="row px-2">
+
+            <div class="col-md-12 {{padding}} ">
+                <app-doble-input label="Tasa de detracción" [wlabel]="wlabel" [(value)]="sender.tdetrac"
+                [tipoInput2]="2" [lista]="lstTasa()" keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false" [joinInfo]="true" 
+                [blur1]="changeDetraccion" (changeInput)="changeDetraccion()"
+                [disabled1]="readonly" [disabled2]="readonly"
+                />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input label="Tipo de operación" [wlabel]="wlabel" [(value)]="sender.clasTOperac" [tipoInput2]="2" [lista]="lstOperacion()" keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false" [joinInfo]="true"
+                [disabled1]="readonly" [disabled2]="readonly" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input label="Tipo de bien o servicio" [wlabel]="wlabel" [(value)]="sender.clasBYS" [tipoInput2]="2" [lista]="lstBys()" keyCodigo="codfac" keyDescri="nomfac" [withTodos]="false" [joinInfo]="true"
+                [disabled1]="readonly" [disabled2]="readonly" />
+            </div>
+
+            <div class="col-md-12 {{padding}} pb-3 pt-2">
+                <app-list-option label="Proveedor o adquiriente" [wlabel]="wlabel" [(value)]="sender.provadq" type="radio" [id]="'radio_input_detraccion'" 
+                [lista]="tipoProveedorList" keyCodigo="codigo" keyDescri="descri" [allDisabled]="true" />
+            </div>
+
+            <div class="col-md-12 {{`${padding} ${width}`}}">
+                <app-input label="RUC del proveedor" [wlabel]="wlabel" [(value)]="sender.codpro" [allDisabled]="true" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input label="Tipo de documento" [wlabel]="wlabel" [(value)]="sender.tident"
+                [tipoInput2]="2" [lista]="lstIdentidades" keyCodigo="tident" keyDescri="descri" [disabled1]="true" [disabled2]="true" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-input label="Nombre/Razón social" [wlabel]="wlabel" [(value)]="sender.razonc" [allDisabled]="true" />
+            </div>
+
+            <div class="col-md-12 {{`${padding} ${width}`}}">
+                <app-input label="Número de documento" [wlabel]="wlabel" [(value)]="sender.dident" [allDisabled]="true" />
+            </div>
+
+            <div class="col-md-12 {{padding}}">
+                <app-doble-input label="Tipo de comprobante" [wlabel]="wlabel" [(value)]="sender.tipcomp" [tipoInput2]="2" [lista]="lstDocumes" keyCodigo="codigo" keyDescri="descri"  [disabled1]="true" [disabled2]="true" />
+            </div>
+
+            <div class="col-md-12 {{`${padding} ${width}`}}">
+                <app-input label="Periodo tributario" [wlabel]="wlabel" [(value)]="sender.periodo" [allDisabled]="true" />
+            </div>
+        </div>
+
+        <fieldset class="my-3" >
+            <legend class="fs-8">Datos de la detracción</legend>
+            <div class="row">
+                <div class="col-md-12 {{`${padding} ${width}`}}">
+                    <app-input label="Monto del deposito (S/)" [wlabel]="wlabel" [(value)]="sender.impdetrac" type="number-format-decimal" position="end"
+                    [allDisabled]="readonly" />
+                </div>
+
+                <div class="col-md-12 {{`${padding} ${width}`}}">
+                    <app-input label="Fecha de documento" [wlabel]="wlabel" [(value)]="sender.fdetrac" type="date" />
+                </div>
+
+                <div class="col-md-12 {{`${padding} ${width}`}}">
+                    <app-input label="Número de comprobante" [wlabel]="wlabel" [(value)]="sender.ddetrac" type="number-integer" />
+                </div>
+            </div>
+
+        </fieldset>
+
+    </ng-template>
+
+</app-md-generico>

@@ -1,0 +1,29 @@
+<div class="row align-items-center {{padding}}">
+    <div class="col-lg-6">
+        <app-input-radio label="Crédito" type="radio" [wlabel]="wlabel" [(value)]="data().codpag" [lista]="creditoList"
+            keyCodigo="codigo" keyDescri="descri" [allDisabled]="isUpdate() ? false : true"
+            (valueChange)="cleanObserv(data().codpag)" />
+    </div>
+    
+    <div class="col-lg-4">
+        <app-input [label]="`Límite de crédito ${monedaFactor}`" type="number-format-decimal" [wlabel]="150"
+            [(value)]="data().limiteCredito" [disabled]="isUpdate() ? false : true" position="end" />
+
+        <div class="{{padding}}">
+            <app-input label="Dias de gracia" [wlabel]="150" [(value)]="data().diasgracia"
+                [disabled]="isUpdate() ? false : true" position="end" />
+        </div>
+    </div>
+
+    @if (isUpdate()) {
+    <div class="col-lg-4">
+        <app-input label="F. límite crédito" type="date" [wlabel]="wlabel" [(value)]="data().flimcre"
+            [disabled]="true" />
+    </div>
+
+    <div class="col-lg-10 {{padding}}">
+        <app-input label="Observación" type="text-area" [wlabel]="wlabel" [(value)]="data().obslimcre"
+            [disabled]="data().codpag == 0" [alto]="6" position_row="start" [maxLength]="1000" [sinAyuda]="true" />
+    </div>
+    }
+</div>

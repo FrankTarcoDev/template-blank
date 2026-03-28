@@ -1,0 +1,59 @@
+<div class="px-2">
+          <div class="row bg-white rounded-2 shadow-sm py-2">
+              <div class="w-100">
+                  <app-header [title]="title()" [withFiltro]="false" [showFiltro]="false" />
+              </div>
+
+              <div class="col-md-12 pb-2">
+                   <app-button #btn="singleClick" color="gris" icon="imprimir" 
+                   [texto]="btn.processing() ? 'Cargando...' : 'Imprimir'"
+                   (accion)="print()" 
+                   [appSingleClick]="print"
+                   [disabled]="btn.processing()"
+                    />
+                    <app-button color="verde" icon="excel" texto="&nbsp;&nbsp;&nbsp;&nbsp;Excel&nbsp;&nbsp;&nbsp;&nbsp;" (accion)="download()" />
+              </div>
+
+              <div class="row ps-lg-4">
+                <div class="col-md-12 col-lg-8">
+
+                    <div class="col-md-12 {{padding}}" >
+                      <app-input label="Tipo de analisis" [wlabel]="wlabel" [(value)]="codtana" type="select" [lista]="lstAnalitica()" keyCodigo="codtana" keyDescri="descri" [withTodos]="false"
+                      [firstItemDefault]="true" (changeInput)="cleanCuenta()" />
+                    </div>
+
+                    <div class="col-md-12 d-flex align-items-center {{padding}}" >
+                      <div class="w-100">
+                        <app-doble-input label="Cuenta" [(value)]="cuenta" [wlabel]="wlabel" [tipoInput2]="2" [lista]="lstCuentas()" keyCodigo="cuenta" keyDescri="nombre" [withTodos]="false" 
+                        [disabled1]="checkCuenta" [disabled2]="checkCuenta" [joinInfo]="true" />
+                      </div>
+                      <div class="flex-1 mt-1 pe-3">
+                        <app-check-box label="Todos" [(binding)]="checkCuenta" (bindingChange)="changeCheck($event)" />
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6 {{padding}}" >
+                      <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" type="number-integer" [maxLength]="4" />
+                    </div>
+
+                    <div class="col-lg-6 {{padding}}" >
+                      <app-input label="Hasta el mes" [wlabel]="wlabel" [(value)]="mes" type="select" [lista]="lstMeses" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"/>
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Interlocutor comercial" [wlabel]="wlabel" 
+                        [(valuecod)]="codcli" [(valuedes)]="razonc" [(disabled)]="disabledCli"
+                        [allDisabled]="checkCliente"
+                        type="interlocutor" [withBuscar2]="true" [withCheckTodos]="true" />
+                    </div>
+
+                    <div class="col-lg-6 {{padding}}" >
+                      <app-input label="Basado en" [wlabel]="wlabel" [(value)]="basado" type="select" [lista]="lstBasado" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"
+                      [firstItemDefault]="true" />
+                    </div>
+                </div>
+              </div>
+
+
+          </div>
+      </div>

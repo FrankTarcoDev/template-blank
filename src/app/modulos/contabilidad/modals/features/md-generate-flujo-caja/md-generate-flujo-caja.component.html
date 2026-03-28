@@ -1,0 +1,101 @@
+<app-md-generico [title]="title" type="7">
+    @let hd = store.header();
+    <ng-template #body>
+        <div class="pb-3">
+            <app-button texto="Regenerar" icon="refresh" color="azul" (accion)="facade.generateDetail(true)" />
+            <app-button texto="Imprimir asiento contabilizado" icon="imprimir" color="gris"
+                (accion)="facade.printAsientoContabilizado()" />
+        </div>
+        <div class="row ps-lg-3">
+            <div class="col-md-6">
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Concepto" [wlabel]="wlabel" [value]="hd.concepto" [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Operaciones" [wlabel]="wlabel" [value]="hd.operacion" position="end"
+                        [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Importe" [wlabel]="wlabel" [value]="hd.importe | number:'1.2-2'" position="end"
+                        [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Moneda" [wlabel]="wlabel" [value]="hd.moneda" [allDisabled]="true" />
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Importe MN" [wlabel]="wlabel" [value]="hd.importeMN | number:'1.2-2'"
+                        position="end" [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-input label="Importe ME" [wlabel]="wlabel" [value]="hd.importeME | number:'1.2-2'"
+                        position="end" [allDisabled]="true" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-doble-input-buscar [wlabel]="wlabel" label="Unidad de negocio" [(valuecod)]="hd.coduni"
+                        [(valuedes)]="hd.desuni" [(disabled)]="hd.disabledUnidad" [withBuscar2]="true"
+                        type="unidad_negocio" [oneinput]="true" viewInput="descri" [lista]="store.lstUnidades()" />
+                </div>
+
+                <div class="col-md-12 col-lg-10 {{padding}}">
+                    <app-doble-input-buscar [wlabel]="wlabel" label="Flujo de caja" [(valuecod)]="hd.codflu"
+                        [(valuedes)]="hd.desflu" [(disabled)]="hd.disabledFlujo" [withBuscar2]="true" type="flujo_caja"
+                        [oneinput]="true" viewInput="descri" [lista]="store.lstFlujos()" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 pt-2">
+            <app-ui-row-registro-compras-sire [rows]="store.dataList()" [columns]="tableHeader()" [altoContainer]="300" [withCheckbox]="false" >
+                <ng-template #options let-row>
+                        <app-dropdown-menu [options]="optionsDropdownDetalle(row)" />
+                    </ng-template>
+            </app-ui-row-registro-compras-sire>
+        </div>
+
+        
+    </ng-template>
+
+    <ng-template #footer>
+
+        <p class="py-0 my-0 fw-bold fs-7">
+            Importe total MN: {{store.importeTotalMN() | number: '1.2-2'}} | Importe total ME: {{store.importeTotalME()
+            | number: '1.2-2'}}
+        </p>
+        @if (store.liquidarMode()) {
+        <app-button texto="Liquidar" icon="liquidar" color="azul" (accion)="liquidar()" />
+        }@else {
+        <app-button texto="Guardar" icon="guardar" color="azul" (accion)="save()" />
+        }
+    </ng-template>
+
+</app-md-generico>
+
+<ng-template #inputTable let-row let-column="column">
+
+    @if (column.fieldname == 'concep') {
+    <input type="text" class="form-control" [(ngModel)]="row.concep" id="concepto_generate_flujo_caja"
+        name="concepto_generate_flujo_caja" />
+    }
+
+    @if (column.fieldname == 'coduni') {
+    <app-doble-input-buscar [(valuecod)]="row.coduni" [(valuedes)]="row.desuni"
+        [(disabled)]="row.disabledUnidad" [withBuscar2]="true" type="unidad_negocio" [oneinput]="true"
+        viewInput="descri" [lista]="store.lstUnidades()" />
+    }
+
+    @if (column.fieldname == 'codflu') {
+    <app-doble-input-buscar [(valuecod)]="row.codflu" [(valuedes)]="row.desflu"
+        [(disabled)]="row.disabledFlujo" [withBuscar2]="true" type="flujo_caja" [oneinput]="true" viewInput="descri"
+        [lista]="store.lstFlujos()" />
+    }
+</ng-template>

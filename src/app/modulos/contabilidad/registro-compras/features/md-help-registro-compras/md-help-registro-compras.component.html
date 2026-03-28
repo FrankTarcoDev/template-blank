@@ -1,0 +1,65 @@
+<app-md-generico [title]="title" type="2" (continuar)="vincular()" [acceptDisabled]="!haveSelected()" >
+
+    <ng-template #body>
+
+        <app-alerta [mensaje]="textAlerta()" />
+
+        @if (trigger()) {
+
+        <div class="row py-2">
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-12 {{padding}}">
+                        <app-input label="Libro" [wlabel]="wlabel" [(value)]="sender.libro" type="select"
+                            [lista]="lstLibros()" keyCodigo="codlib" keyDescri="descri" [joinInfo]="true"
+                            [withTodos]="false" />
+                    </div>
+
+                    <div class="col-md-6 {{padding}}">
+                        <app-input label="Periodo" [wlabel]="wlabel" [(value)]="sender.periodo" type="number-integer"
+                            [maxLength]="4" />
+                    </div>
+
+                    <div class="col-md-6 {{padding}}">
+                        <app-input label="Mes" [wlabel]="wlabel" [(value)]="sender.mes" type="select" [lista]="lstMeses"
+                            keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+                    </div>
+
+                    <div class="col-md-12 {{padding}}">
+                        <app-doble-input-buscar label="Proveedor" [wlabel]="wlabel" [(valuecod)]="sender.codcli"
+                            type="proveedor" [withBuscar2]="true" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <app-button icon="buscar" color="azul" texto="Buscar" (accion)="buscar()" />
+            </div>
+        </div>
+
+        }
+
+
+        @if (haveData()) {
+        <div class="col-md-12">
+            <app-table-ultimate [rows]="data()" [columns]="header()" [activeMobileMode]="false" [withFiltro]="true"
+                [rendered]="condicionesCeldas" [withCheckbox]="true" [(selectItems)]="selected"
+                [rowClassFn]="rowClassFn" >
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                </ng-template>
+            </app-table-ultimate>
+        </div>
+        }@else {
+            <p class="text-center fw-bold fs-7 pt-3">Sin resultados...</p>
+        }
+
+    </ng-template>
+
+</app-md-generico>
+
+<!-- <ng-template #radio let-row let-column="column" >
+    <div class="d-flex justify-content-center align-items-start">
+        <input class="form-check-input" type="radio" name="radio_list_compras" [value]="row" [(ngModel)]="selectedRow" />
+    </div>
+</ng-template> -->

@@ -1,0 +1,127 @@
+<app-md-generico [title]="title()" [type]="isUpdate() ? '6' : '2'" (continuar)="closeWithData()">
+    <ng-template #body>
+        <div>
+            <div class="row">
+                <div class="{{padding}}">
+                    <app-doble-input-buscar label="Artículo" type="articulo" [wlabel]="wlabel"
+                        [(valuecod)]="sender().codart" [(valuedes)]="sender().desart"
+                        [withBuscar2]="isUpdate() ? false : true" [auxiliarData]="sender()"
+                        [(disabled)]="disabledArticulo" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 {{padding}}">
+                    <app-doble-input label="Moneda" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().codmon"
+                        [lista]="monedasList" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon"
+                        [disabled1]="dontHaveCodart()" [disabled2]="dontHaveCodart()" [validaLista]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 {{padding}}">
+                    <app-input label="Precio" type="number-format-decimal" [wlabel]="wlabel" [(value)]="sender().precio"
+                        position="end" [disabled]="dontHaveCodart()" formatNumber="1.4-4"
+                        (valueChange)="updateField('precio', $event)" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Desct. 1" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desc01" position="end" [disabled]="dontHaveCodart()" [maxValue]="100"
+                        (valueChange)="updateField('desc01', $event)" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Desct. 2" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desc02" position="end" [disabled]="dontHaveCodart()" [maxValue]="100"
+                        (valueChange)="updateField('desc02', $event)" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Desct. 3" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desc03" position="end" [disabled]="dontHaveCodart()" [maxValue]="100"
+                        (valueChange)="updateField('desc03', $event)" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Desct. 4" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desc04" position="end" [disabled]="dontHaveCodart()" [maxValue]="100"
+                        (valueChange)="updateField('desc04', $event)" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Desc/Incre" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desinc" position="end" [disabled]="dontHaveCodart()" [maxValue]="100"
+                        (valueChange)="updateField('desinc', $event)" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Total" type="number-format-decimal" [wlabel]="wlabel" [value]="totalNetoSignal()"
+                        position="end" [disabled]="true" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 {{padding}}">
+                    <app-check-box label="Modifica precio" [(binding)]="sender().modpre"
+                        [disabled]="dontHaveCodart()" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-check-box label="I.G.V." [(binding)]="sender().incigv" [disabled]="dontHaveCodart()"
+                        (bindingChange)="onIncIGVChange($event)" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="%I.G.V." type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().porigv" position="end" [disabled]="dontHaveCodart()" [maxValue]="100" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="%Dscto. Max" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desmax" position="end" [disabled]="dontHaveCodart()" [maxValue]="100" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Dscto. Max" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().desmaxmon" position="end" [disabled]="dontHaveCodart()"
+                        formatNumber="1.4-4" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="{{padding}}">
+                    <app-input label="SKU" [wlabel]="wlabel" [(value)]="sender().sku" [disabled]="dontHaveCodart()" />
+                </div>
+
+                <div class="{{padding}}">
+                    <app-input label="Descr. comercial" [wlabel]="wlabel" [(value)]="sender().desartcom"
+                        [disabled]="dontHaveCodart()" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Utilidad(%)" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().margen" position="end" [disabled]="dontHaveCodart()" [maxValue]="100" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Otros(%)" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().otros" position="end" [disabled]="dontHaveCodart()" [maxValue]="100" />
+                </div>
+
+                <div class="col-lg-3 {{padding}}">
+                    <app-input label="Flete(%)" type="number-format-decimal" [wlabel]="wlabel"
+                        [(value)]="sender().flete" position="end" [disabled]="dontHaveCodart()" [maxValue]="100" />
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

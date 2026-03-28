@@ -1,0 +1,48 @@
+ <div class="row">
+    <div class="col-md-12 col-lg-8 col-xxl-6">
+        <p class="fw-bold fs-7 text-center">Flete, Seguro y Aduanas en el total del comprobante</p>
+        <div class="d-flex justify-content-center mb-2">
+            <app-input-radio type="radio" name="swtrans" [lista]="swtransList" keyCodigo="codigo" keyDescri="descri" [(value)]="swtrans" (valueChange)="onChangeSwtrans()" />
+        </div>   
+        <div class="row mb-1 pe-0">
+            <div class="col-md-8 pe-0">
+                 <app-input label="Venta" [wlabel]="wlabel" [value]="'Base Imponible'" [disabled]="true" />
+            </div>
+            <div class="col-md-4 mt-1 mt-md-0 pe-0 px-lg-0">
+                 <app-input [wlabel]="responsiveWlabel()" position="end" type="number-format-decimal" [value]="importeTotalFormat()" [disabled]="true" />
+            </div>
+        </div>
+        <div class="row mb-1">
+          <div class="col-md-8 pe-0">
+                <app-input label="Flete" [wlabel]="wlabel" [value]="'Flete'" [disabled]="true" />
+           </div>
+           <div class="col-md-4 mt-1 mt-md-0 pe-0 px-lg-0">
+                 <app-input [wlabel]="responsiveWlabel()" position="end" type="number-format-decimal"  [(value)]="flete" [blur]="onChangeImporteTotal.bind(this)" />
+            </div>
+        </div>
+        <div class="row mb-1">
+             <div class="col-md-8 pe-0">
+                 <app-input label="Seguro" [wlabel]="wlabel" [value]="'Seguro'" [disabled]="true" />
+            </div>
+            <div class="col-md-4 mt-1 mt-md-0 pe-0 px-lg-0">
+                 <app-input [wlabel]="responsiveWlabel()" position="end" type="number-format-decimal"  [(value)]="seguro" [blur]="onChangeImporteTotal.bind(this)" />
+            </div>
+        </div>
+        <div class="row mb-1">
+             <div class="col-md-8 pe-0">
+                 <app-input label="Aduanas" [wlabel]="wlabel" [value]="'Gastos Aduaneros'" [disabled]="true" />
+            </div>
+            <div class="col-md-4 mt-1 mt-md-0 pe-0 px-lg-0">
+                 <app-input [wlabel]="responsiveWlabel()" position="end" type="number-format-decimal"  [(value)]="gasadu" [blur]="onChangeImporteTotal.bind(this)" />
+            </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-8 pe-0">
+                 <app-input label="Total" [wlabel]="wlabel" [value]="'Total a pagar'" [disabled]="true" />
+            </div>
+            <div class="col-md-4 mt-1 mt-md-0 pe-0 px-lg-0">
+                 <app-input [wlabel]="responsiveWlabel()" position="end" type="number-format-decimal"  [value]="totalCalculado()" [disabled]="true" />
+            </div>
+        </div>
+    </div>
+</div>

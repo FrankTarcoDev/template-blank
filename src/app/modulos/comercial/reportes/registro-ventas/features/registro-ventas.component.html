@@ -1,0 +1,57 @@
+<div class="d-flex flex-column flex-sm-row">
+    <app-dropdown-menu [options]="opcionesDropdownPDF()" [buttonProperties]="buttonPropertiesPDF"
+        class="mb-1 mb-sm-0" />
+    <app-dropdown-menu [options]="opcionesDropdownExcel()" [buttonProperties]="buttonPropertiesExcel" />
+</div>
+<div class="row pt-2 pb-3 ps-lg-1">
+    <div class="col-12">
+        <div class="col-md-12 col-lg-8">
+            <div class="row">
+                <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+                    <app-input label="Desde" type="date" [wlabel]="160" position="center"
+                        [(value)]="dataRequest().fdesde" />
+                </div>
+                <div class="col-7 col-md-5 col-lg-7 col-xl-6 mt-2">
+                    <app-input label="Hasta" type="date" [wlabel]="160" position="center"
+                        [(value)]="dataRequest().fhasta" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Sucursal" listName="sucursal" [wlabel]="160" [tipoInput2]="2" [lista]="sucursales()"
+                [(value)]="dataRequest().codsuc" keyCodigo="codsuc" keyDescri="sucursal" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Vendedor" listName="vendedor" [wlabel]="160" [tipoInput2]="2" [lista]="vendedores()"
+                [(value)]="dataRequest().codven" keyCodigo="codven" keyDescri="descven" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Lugar de emisión" listName="lugar de emisión" [wlabel]="160" [tipoInput2]="2"
+                [lista]="lemisiones()" [(value)]="dataRequest().lugemi" keyCodigo="codemi" keyDescri="descri" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Tipo de documentos" listName="tipo de documento" [wlabel]="160" [tipoInput2]="2"
+                [lista]="tdocumentos()" [(value)]="tipdoc" keyCodigo="tipdoc" keyDescri="descri" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Motivos" listName="motivo" [wlabel]="160" [tipoInput2]="2" [lista]="motivos()"
+                [(value)]="dataRequest().codmot" keyCodigo="codmot" keyDescri="desmot" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input label="Monedas" listName="moneda" [wlabel]="160" [withTodos]="false" [tipoInput2]="2"
+                [lista]="monedas()" [(value)]="dataRequest().moneda" keyCodigo="codmon" keyDescri="desmon" />
+        </div>
+
+        <div class="col-sm-12 col-md-9 col-lg-8 mt-2">
+            <app-doble-input-buscar label="Cliente" [wlabel]="160" [withBuscar2]="true" type="cliente"
+                [(valuecod)]="dataRequest().codcli" [(valuedes)]="dataRequest().descli" />
+        </div>
+    </div>
+</div>
+ 

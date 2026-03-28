@@ -1,0 +1,5 @@
+export const PAGES_BALANCE_COMPROBACION = {
+    'FORMATO_317':1,
+    'FORMATO_ANUAL':2,
+    'FORMATO_MENSUAL':3
+} as const

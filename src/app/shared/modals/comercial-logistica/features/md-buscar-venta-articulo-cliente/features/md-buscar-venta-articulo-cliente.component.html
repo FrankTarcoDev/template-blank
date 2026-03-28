@@ -1,0 +1,45 @@
+<app-md-generico [title]="title" type="5" [showAlerta]="true" >
+
+    <ng-template #body>
+        <div class="row px-3">
+            <div class="col-md-12 col-lg-8 mb-1">
+            <app-doble-input label="Árticulo" [wlabel]="100" [(value)]="sender.codart" [(value2)]="sender.desart" [disabled1]="true" [disabled2]="true" ></app-doble-input>
+            </div>
+
+            <div class="col-md-12 col-lg-8 mb-2">
+                <app-input label="Cliente" [wlabel]="100" [disabled]="true" [(value)]="sender.razonc" ></app-input>
+            </div>
+        </div>
+
+        <fieldset class="border px-3 pb-3 rounded">
+            <legend class="float-none w-auto px-2 fs-6 fw-bold">Filtrar por Fecha</legend>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-1">
+                 <app-input label="Desde" [wlabel]="100" type="date" [(value)]="sender.fdesde" />
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-1">
+                <app-input label="Hasta" [wlabel]="100" type="date" [(value)]="sender.fhasta" />
+                </div>
+
+                <div class="col-lg-4 col-md-12">
+                <app-input label="Sucursal" [wlabel]="100" type="select" [lista]="sucursalList" keyCodigo="codsuc" keyDescri="sucursal" [(value)]="sender.codsuc" />
+                </div>
+            </div>
+
+            <div class="mt-2">
+                 <app-button texto="Buscar" color="azul" icon="buscar" (accion)="getData()" />
+            </div>
+        </fieldset>
+        
+        <div class="row py-2">
+            <app-table-advance [columns]="tableHeader" [rows]="lista()" [altoContainer]="430" colorHeader="light" >
+                <ng-template #customActions let-row>
+                    <app-dropdown-menu [options]="opcionesDropdown(row)" />
+                </ng-template>
+            </app-table-advance>
+        </div>
+
+    </ng-template>
+
+</app-md-generico>

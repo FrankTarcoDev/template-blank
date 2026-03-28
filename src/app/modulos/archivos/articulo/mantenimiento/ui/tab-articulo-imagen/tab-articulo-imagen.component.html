@@ -1,0 +1,35 @@
+@if(!isConsult()){
+<div class="pt-2 pb-3">
+    <app-button color="azul" texto="Importar archivo" icon="subir" (fileSelected)="processImagen($event)"
+        [uploadButton]="true" accept=".jpg" />
+</div>
+
+<div class="row">
+    <div class="col-8 col-sm-3 col-md-2">
+        <div class="card">
+            <img class="card-img-top img-fluid border" [src]="noImage" (error)="imageError()">
+        </div>
+    </div>
+
+    <div class="col-9 d-flex align-items-center mt-3 mt-sm-0">
+        <ul class="fs-7 mb-0">
+            @for (req of requeriments; track req) {
+            <li>{{ req }}</li>
+            }
+        </ul>
+    </div>
+</div>
+}
+
+@if (lstImagenes() && lstImagenes().length > 0) {
+<div class="img-array-container" [ngClass]="{ 'mt-4': !isConsult(), 'mt-3': isConsult() }">
+    @for (imagen of lstImagenes(); track imagen; let i = $index) {
+    <div class="img-container" (click)="!isConsult() ? delete(i) : null">
+        <img [src]="imagen">
+        @if (!isConsult()) {
+        <i class="fas fa-trash-alt"></i>
+        }
+    </div>
+    }
+</div>
+}

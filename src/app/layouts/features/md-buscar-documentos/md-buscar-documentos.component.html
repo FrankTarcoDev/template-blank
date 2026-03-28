@@ -1,0 +1,17 @@
+<app-md-generico [title]="title()" type="1" (continuar)="onContinuar()">
+    <ng-template #body>
+        <div class="pt-3">
+            <app-table-ultimate [rows]="list()" [columns]="dataTableBusquedaDocumentos()" [withCheckbox]="false"
+                [identifier]="['numint']" [activeMobileMode]="false" />
+        </div>
+    </ng-template>
+</app-md-generico>
+
+<ng-template #accionTemplate let-row let-column="column">
+    @if (column.fieldname == 'selected') {
+    <div class="text-center">
+        <input type="radio" name="radioDocumento" (change)="numintSelected.set(row.numint)"
+            class="form-check-input fs-8 border border-secondary mt-1">
+    </div>
+    }
+</ng-template>

@@ -1,0 +1,36 @@
+<div class="container pt-2">
+    <div class="table-responsive-custom">
+        <table class="table total-table">
+            <tbody>
+                @for (item of data(); track $index) {
+                <tr [style.font-size.px]="sizeFont() ?? null">
+                    <td>
+                        @if (item.tooltip) {
+                        <span class="importe-total-wrapper">
+                            {{ item.title }}
+                            <span class="badge bg-dark pointer" ngbTooltip="{{item.tooltip}}">
+                                S/
+                            </span>
+                        </span>
+                        } @else {
+                        {{item.title}}
+                        }
+                    </td>
+                    <td>
+                        @if (item.showSimbolo != false) {
+                        {{ item.simbolo ?? simbolo() }}
+                        }
+                    </td>
+                    <td>{{cleanNumber(item.value) | number:'1.2-2'}}</td>
+                    @if (item.hasRedondeo) {
+                    <td>
+                        <button class="btn btn-link px-0 py-0" [disabled]="!item.value"
+                            (click)="onClickRedondeo(item)"><i class="fas fa-coins"></i></button>
+                    </td>
+                    }
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

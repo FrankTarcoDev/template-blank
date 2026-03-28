@@ -1,0 +1,62 @@
+<app-md-generico title="Generar código de artículo según patrón" type="2" (continuar)="save()"
+    [acceptDisabled]="acceptDisabled()">
+    <ng-template #body>
+        <div class="w-auto d-flex justify-content-end {{padding}}">
+            <app-alerta mensaje="El patrón para la configuración del código del artículo se define
+                en la sección de configuración del inventario." />
+        </div>
+
+        <div class="row pt-2">
+            <div class="col-md-10">
+                <app-doble-input label="Tipo de inventario" [tipoInput2]="2" [wlabel]="wlabel" [value]="tipinv()"
+                    [lista]="inventariosList()" [withTodos]="false" [joinInfo]="true" keyCodigo="tipinv"
+                    keyDescri="dtipinv" [disabled1]="true" [disabled2]="true" />
+            </div>
+        </div>
+
+        @if(!acceptDisabled()) {
+        <hr>
+        }
+
+        @for (pt of patronList(); track $index; let i = $index) {
+        <div class="row {{padding}}">
+            <div class="col-md-10">
+                @switch (pt._kind) {
+                @case ('Clase') {
+                @if (pt._hasCodeClassParent) {
+                <app-doble-input-buscar [label]="pt._nomClaseParent" type="codigos_clases" [wlabel]="wlabel"
+                    [valuecod]="pt._codeClassCodigoParent" (valuecodChange)="pt._codeClassCodigoParent = $event"
+                    [(valuedes)]="pt._desCodeClassCodigoParent" [withBuscar2]="true"
+                    [auxiliarData]="auxDataClasePadre(pt)" />
+                }
+                <app-doble-input-buscar [label]="pt._nomClase" type="codigos_clases" [wlabel]="wlabel"
+                    [valuecod]="pt._codeClassCodigo" (valuecodChange)="onClaseCodigoChange(i, $event)"
+                    [(valuedes)]="pt._desCodeClassCodigo" [withBuscar2]="true" [auxiliarData]="auxDataClase(pt)" />
+                }
+
+                @case ('Autogenerado') {
+                <app-input label="Autogenerado" [wlabel]="wlabel" [value]="'0'.repeat(pt._width)" [disabled]="true" />
+                }
+
+                @case ('Texto') {
+                <app-input label="Texto" [wlabel]="wlabel" [(value)]="pt._codeClassCodigo"
+                    (valueChange)="onTextoChange(i, $event)" [maxLength]="pt._width" />
+                }
+
+                @case ('Separador') {
+                <app-input label="Separador" [wlabel]="wlabel" [value]="pt._separador" [disabled]="true" />
+                }
+                }
+            </div>
+        </div>
+        }
+
+        @if(!acceptDisabled()) {
+        <hr>
+        }
+        
+        <div class="text-center fs-4">
+            <strong>{{ generateCode() }}</strong>
+        </div>
+    </ng-template>
+</app-md-generico>

@@ -1,0 +1,101 @@
+<app-md-generico [title]="title()" [showAlerta]="true" [scrollable]="false" type="5">
+    <ng-template #body>
+        <div class="d-flex flex-column align-items-sm-center flex-sm-row flex-wrap pt-1 pb-3">
+            <app-button color="azul" texto="Buscar" icon="buscar" (accion)="findAll()" />
+            <app-button icon="excel" texto="Exportar Excel" atajo="e" color="verde"
+                (accion)="descargarStockPorAlmacen()" class="pt-1 pt-sm-0" />
+        </div>
+
+        <div>
+            <div class="col-lg-6 pb-2">
+                <app-doble-input label="Tipo de lista" listName="tipo de lista" [wlabel]="wlabel" [tipoInput2]="2"
+                    [(value)]="sender.tiplis" [lista]="tituloListaLst" [disabled1]="!sender.valida || addItem()"
+                    [disabled2]="!sender.valida || addItem()" [withTodos]="false" keyCodigo="codtit" keyDescri="titulo"
+                    [joinInfo]="true" [validaLista]="true" />
+            </div>
+            <div class="col-lg-6 pb-2">
+                <app-doble-input label="Tipo de inventario" listName="tipo de inventario" [wlabel]="wlabel"
+                    [tipoInput2]="2" [(value)]="tipinv" [lista]="inventarioList" [disabled1]="addItem()"
+                    [disabled2]="addItem()" [withTodos]="false" keyCodigo="tipinv" keyDescri="dtipinv" [joinInfo]="true"
+                    [validaLista]="true" />
+            </div>
+
+            @if(forAlmacen()){
+            <div class="col-lg-6 pb-2">
+                <app-doble-input label="Almacén" listName="almacén" [wlabel]="wlabel" [tipoInput2]="2"
+                    [(value)]="almacenSeleccionado" [lista]="almacenesNoFilterList()" [withTodos]="false"
+                    keyCodigo="codalm" keyDescri="descri" [joinInfo]="true" [validaLista]="true" />
+            </div>
+            }
+
+            <div class="col-lg-5 pb-2">
+                <app-input label="Código" [wlabel]="wlabel" [(value)]="sender.codigo" (accion)="findAll()" />
+            </div>
+            <div class="col-lg-6">
+                <app-input label="Descripción" [wlabel]="wlabel" [(value)]="sender.descri" (accion)="findAll()" />
+            </div>
+
+            @if(!addItem()){
+            <div class="d-flex pt-2">
+                <div class="wlabel-div-v2"></div>
+                <app-check-box label="Filtrar artículos con stock mayor a cero" [(binding)]="sender.anyStock" />
+            </div>
+            }
+
+            <div class="d-flex" [ngClass]="{ 'pt-2': addItem() }">
+                <div class="wlabel-div-v2"></div>
+                <app-check-box label="Valida existencia de articulos en la lista" [(binding)]="sender.valida" />
+            </div>
+
+            @if(addItem() || showTodosAlmacenes()){
+            <div class="d-flex">
+                <div class="wlabel-div-v2"></div>
+                <app-check-box label="Todos los almacenes" [(binding)]="allAlmacenes" />
+            </div>
+            }
+
+            @if(haveData()){
+            <div class="pt-3">
+                <app-table-ultimate [columns]="tableHeader" [rows]="dataList()" [altoContainer]="450"
+                    [activeMobileMode]="false" />
+            </div>
+            }
+
+            <ng-template #accionTemplate let-row let-column="column">
+                @if (column.fieldname == 'id_cia') {
+                <div class="text-center">
+                    <i class="fas fa-file-archive fs-9 px-1 py-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                        title="Ver detalle" (click)="openConsultaArticulo(row)"></i>
+                </div>
+                }
+                @if (column.fieldname.startsWith('almacen_')) {
+                @if (addItem()) {
+                @if (row[column.fieldname] > 0) {
+                <div class="text-end">
+                    <button class="btn-sm bg-none fw-bold border-0"
+                        [ngClass]="{'btn-link text-primary cursor-pointer': canClick(column),'text-dark cursor-default': !canClick(column)}"
+                        [disabled]="!canClick(column)" (click)="canClick(column) && enviarData(row, column)">
+                        {{ row[column.fieldname] | number:'1.2-2' }}
+                    </button>
+                </div>
+                }
+                @else {
+                <div class="text-end">
+                    <span class="text-danger fw-bold">
+                        {{ row[column.fieldname] | number:'1.2-2' }}
+                    </span>
+                </div>
+                }
+                }
+                @else {
+                <div class="text-end">
+                    <span [ngClass]="row[column.fieldname] > 0 ? 'text-primary fw-bold' : 'text-danger fw-bold'">
+                        {{ row[column.fieldname] | number:'1.2-2' }}
+                    </span>
+                </div>
+                }
+                }
+            </ng-template>
+        </div>
+    </ng-template>
+</app-md-generico>

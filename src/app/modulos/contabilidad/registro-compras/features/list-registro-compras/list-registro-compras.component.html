@@ -1,0 +1,61 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="buscar(true)" />
+    @if (showNuevoDoc()) {
+    <app-button @fadeInOut icon="marcar" texto="Nuevo Doc." atajo="n" outline="azul" class="mt-1 mt-sm-0"
+        (accion)="goToNuevo()" [autoFocus]="true" />
+    }
+    <!-- <app-button icon="subir" texto="Importar archivo XML" color="azul" [uploadButton]="true" accept=".xml"  /> -->
+    <app-dropdown-menu [options]="opcionesDropdownImportacion()"
+        [buttonProperties]="{color:'verde', icon:'sunat', texto:'Documentos pendientes'}" />
+
+    @if (isCompras()) {
+        <app-dropdown-menu @fadeInOut [options]="opcionesDropdownImportacionValida()"
+        [buttonProperties]="{color:'azul', icon:'sunat', texto:'Validar SIRE'}" />    
+    }
+    
+</div>
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [showAlerta]="true" [(withFiltro)]="withFiltro" [hasData]="haveData()" />
+        </div>
+        <div class="w-100">
+            <app-header-consulta-contabilidad [(sender)]="sender" [(libro)]="store_permiss.libro"
+                [(periodo)]="store_permiss.periodo" [(mes)]="store_permiss.mes" [lstLibros]="lstLibros()"
+                [withFiltro]="withFiltro()" [blurPeriodo]="facade_permiss.reload" [config]="config"
+                [(disabledMes)]="disabledMes" />
+        </div>
+
+        @if (haveData()) {
+        <app-table-ultimate [rows]="dataList()" [columns]="tableHeader" [withFiltro]="true"
+            [altoContainer]="altoContainer()" titleTabla="Registro de compras" [withDetails]="true"
+            [rendered]="condicionesCeldas" [identifier]="['numint']" (rowEvent)="rowEvent($event)"
+            [rowClassFn]="rowClass" >
+            <ng-template #customActions let-row>
+                <app-dropdown-menu [options]="opcionesDropdown(row)" />
+            </ng-template>
+        </app-table-ultimate>
+        <div class="d-flex justify-content-center mt-3">
+            <app-paginador [total]="dataLen()" [limit]="100" [(page)]="page" [loaddata]="loadData" />
+        </div>
+
+        @if (haveSelected()) {
+        <div @fadeInOut class="row">
+            <div class="col-md-12 col-md-6 col-lg-4 col-xl-3 pe-0">
+                <app-input label="Régimen" [wlabel]="70" [value]="selectedRow()?.swafeccion" type="select" [lista]="lstRegimen" keyCodigo="codigo"
+                    keyDescri="descri" [joinInfo]="true" [withTodos]="false" [allDisabled]="true" />
+            </div>
+            <div class="col-md-12 col-lg-6 pe-0">
+                @if (needDetraccion()) {
+                    <app-button @fadeInOut color="azul" texto="Detracción" [inputButton]="true" (accion)="openDetraccion()" />
+                }
+                <app-button color="azul" texto="Asignar DUA" [inputButton]="true" (accion)="openDUA()" />
+            </div>
+        </div>
+        }
+
+        }
+
+
+    </div>
+</div>

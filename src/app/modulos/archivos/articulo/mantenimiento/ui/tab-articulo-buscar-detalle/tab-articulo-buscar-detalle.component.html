@@ -1,0 +1,68 @@
+<div class="row pt-2" [class.pb-2]="visiblesFilters()">
+    <div class="col-lg-8">
+        @if (showFields.fecha(tipdoc())) {
+        <div class="row align-items-center" [class.pb-2]="visiblesFilters()">
+            <div class="col-9 col-md-6 col-lg-4 pb-1 pb-sm-2 pb-lg-0">
+                <app-input label="Fecha desde" type="date" [wlabel]="wlabel" [(value)]="dataRequest().fdesde"
+                    position="center" />
+            </div>
+            <div class="col-9 col-md-6 col-lg-4">
+                <app-input label="Fecha hasta" type="date" [wlabel]="wlabel" [(value)]="dataRequest().fhasta"
+                    position="center" />
+            </div>
+        </div>
+        }
+
+        @if (showFields.sucursal(tipdoc())) {
+        <div class="col-lg-8" [class.pb-2]="visiblesFilters()">
+            <app-doble-input label="Sucursal" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataRequest().codsuc"
+                [lista]="sucursalesList" keyCodigo="codsuc" keyDescri="sucursal" [validaLista]="true" />
+        </div>
+        }
+
+        @if (showFields.almacen(tipdoc())) {
+        <div class="col-lg-8" [class.pb-2]="visiblesFilters()">
+            <app-doble-input label="Almacén" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="dataRequest().codalm"
+                [lista]="almacenesList" [withTodos]="false" keyCodigo="codalm" keyDescri="descri"
+                [validaLista]="true" />
+        </div>
+        }
+
+        @if (showFields.interlocutor(tipdoc())) {
+        <div [class.pb-2]="visiblesFilters()">
+            <app-doble-input-buscar label="Interlocutor comercial" [wlabel]="wlabel" [withBuscar2]="true" type="cliente"
+                [(valuecod)]="dataRequest().codcli" [(valuedes)]="dataRequest().descli" />
+        </div>
+        }
+
+        @if (showFields.situacion(tipdoc())) {
+        <div>
+            <app-list-situaciones label="Situación" [data]="rxTipDoc.value()" [wlabel]="wlabel"
+                [(dataselected)]="dataRequest().situac" [isVertical]="false" positionRow="row"
+                classRow="col-md-6 col-lg-3" />
+        </div>
+        }
+    </div>
+    <div class="col-lg-4 d-flex justify-content-end align-items-start">
+        <app-button texto="Buscar" icon="buscar" color="azul" (accion)="findAll()" />
+    </div>
+</div>
+
+<div class="py-2 d-md-flex justify-content-end">
+    @if (haveData() && showAlerta(tipdoc())) {
+    <div class="pb-2">
+        <app-alerta />
+    </div>
+    }
+</div>
+
+@if(haveData()){
+<app-table-advance [columns]="tableHeader[tipdoc()]" [rows]="dataList()" [altoContainer]="alturaTabla()"
+    [withTotal]="![3, 4, 5].includes(tipdoc())">
+    @if (!showDropdown(tipdoc())) {
+    <ng-template #customActions let-row>
+        <app-dropdown-menu [options]="opcionesDropdown(row)" />
+    </ng-template>
+    }
+</app-table-advance>
+}

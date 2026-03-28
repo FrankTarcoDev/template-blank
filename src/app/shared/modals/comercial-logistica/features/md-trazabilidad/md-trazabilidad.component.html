@@ -1,0 +1,36 @@
+<app-md-generico title="Trazabilidad" type="5">
+    <ng-template #body>
+        @if (infoDocumento()) {
+        <div class="py-2 px-3 mb-3 fs-7 fw-6 shadow-sm d-inline-block">
+            {{infoDocumento()}}
+        </div>
+        }
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['traza'].active" [title]="dataTab['traza'].title">
+                <ng-template>
+                    <div class="mt-3">
+                        <app-table-advance [columns]="tableHeader" [rows]="dataDocumento()"
+                            (emitirRadio)="showTransaction($event)">
+                            <ng-template let-row #customActions>
+                                <app-dropdown-menu [options]="optionsDropdown(row)" />
+                            </ng-template>
+                        </app-table-advance>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+
+            @let transaccionesList = (rxTransacciones.value() ?? []);
+            @if (numintLog() && transaccionesList.length > 0) {
+            <app-tab-item [id]="dataTab['trans'].active" [title]="dataTab['trans'].title">
+                <ng-template>
+                    <div class="mt-3">
+                        <app-table-advance [columns]="tableHeaderLogComputed()" [rows]="transaccionesList"
+                            [rendered]="condicionesCeldas" />
+                    </div>
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+    </ng-template>
+</app-md-generico>

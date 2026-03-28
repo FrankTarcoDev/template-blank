@@ -1,0 +1,33 @@
+<app-md-generico [title]="title()" [type]="type()" (continuar)="save()">
+    <ng-template #body>
+        <div class="row px-2">
+            @for (input of inputs; track $index) {
+            <div class="{{input.class}}">
+                @switch (input.modelo) {
+                @case ('doble') {
+                <app-doble-input label="{{input.label}}" [isRequired]="input.required" [wlabel]="input.wlabel"
+                    [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]" [tipoInput2]="2"
+                    [lista]="input.lista" [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri"
+                    [withTodos]="input.withTodos" [joinInfo]="input.joinInfo" [disabled1]="input.disabled"
+                    [disabled2]="input.disabled" />
+                }
+                @case ('check') {
+                <app-check-box label="{{input.label}}" [(binding)]="sender[input.fieldname]"
+                    name="check_{{input.label}}" [id]="`check_${input.label}`" />
+                }
+                @default {
+                <app-input label="{{input.label}}" [(disabled)]="input.disabled" [isRequired]="input.required"
+                    [wlabel]="input.wlabel" [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]"
+                    [(value2)]="sender[input.fieldname2]" [position]="input.position" [type]="input.type"
+                    [lista]="input.lista" [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri"
+                    [withTodos]="input.withTodos" [joinInfo]="input.joinInfo" [alto]="input.alto" />
+                }
+                }
+            </div>
+            @if(input.row){
+            <div class="w-100"></div>
+            }
+            }
+        </div>
+    </ng-template>
+</app-md-generico>

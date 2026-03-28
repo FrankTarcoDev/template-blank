@@ -1,0 +1,83 @@
+<div class="d-flex flex-column flex-sm-row py-2">
+    <app-button icon="buscar" texto="Buscar" atajo="b" color="azul" (accion)="search()" />
+</div>
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+        <div class="w-100">
+            <app-header [title]="title" [showFiltro]="false" />
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 {{padding}} ">
+                <app-input label="Periodo" [wlabel]="wlabel" [(value)]="periodo" type="number-integer"
+                    [maxLength]="4" />
+            </div>
+        </div>
+
+        @if (haveSelected()) {
+        <div @fadeInOut>
+            <div class="border-bottom pt-2 mb-3"></div>
+            <div class="alert alert-secondary" role="alert">
+                <span class="fw-bold fs-7">{{selected().libro}} - {{selected().descri}} / {{selected2()?.desmes}} / {{selected3()?.asiento}} </span>
+            </div>
+        </div>
+        }
+
+        @if (haveData()) {
+
+        <div class="border-bottom pt-2 mb-3"></div>
+
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab.general.active" [title]="dataTab.general.title">
+                <ng-template>
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="dataList()" [columns]="header" [activeMobileMode]="false"
+                            (rowEvent)="rowEvent($event)" [altoContainer]="350">
+                        </app-table-ultimate>
+                    </div>
+                </ng-template>
+            </app-tab-item>
+
+            @if (haveSelected()) {
+            <app-tab-item @fadeInOut [id]="dataTab.resumen.active" [title]="dataTab.resumen.title">
+                <ng-template>
+                    @if (haveDetalle()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstDetalle()" [columns]="headerDet" [activeMobileMode]="false"
+                            (rowEvent)="rowEvent2($event)" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (haveSelected2()) {
+            <app-tab-item @fadeInOut [id]="dataTab.libro.active" [title]="dataTab.libro.title">
+                <ng-template>
+                    @if (haveDetalle2()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstDetalle2()" [columns]="headerDetalle2" [activeMobileMode]="false"
+                            (rowEvent)="rowEvent3($event)" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+
+            @if (haveSelected3()) {
+            <app-tab-item @fadeInOut [id]="dataTab.asiento.active" [title]="dataTab.asiento.title">
+                <ng-template>
+                    @if (haveDetalle3()) {
+                    <div class="col-md-12 py-3">
+                        <app-table-ultimate [rows]="lstDetalle3()" [columns]="headerDetalle3" [activeMobileMode]="false"
+                            [withTotal]="true" [withTotal]="true" [altoContainer]="350" />
+                    </div>
+                    }
+                </ng-template>
+            </app-tab-item>
+            }
+        </app-nav-tabs>
+
+        }
+    </div>
+</div>

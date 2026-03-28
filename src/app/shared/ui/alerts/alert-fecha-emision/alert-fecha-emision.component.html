@@ -1,0 +1,17 @@
+<app-md-generico title="Importante" sizeTitle="9" (continuar)="onContinuar()" type="1">
+    <ng-template #body>
+        <p>
+            El tipo de cambio es un dato <b>NO MODIFICABLE</b>, asegúrese de seleccionarlo correctamente.
+        </p>
+
+        <div class="col-12 row mt-3">
+            <div class="col-8">
+                <app-input label="Seleccione una fecha" [wlabel]="150" type="date" position="center" [(value)]="fecha"
+                    [blur]="getTipoCambio.bind(this)" />
+            </div>
+            <div class="col-4">
+                <app-input label="T.C." [wlabel]="30" [disabled]="true" [(value)]="dataSender().tipcam" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

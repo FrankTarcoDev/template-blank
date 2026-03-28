@@ -1,0 +1,22 @@
+<div class="d-flex flex-column flex-sm-row flex-wrap gap-sm-1 py-2">
+    <app-button icon="atras" color="negro" texto="Atras" (accion)="onBack()" atajo="b" />
+    <app-button icon="guardar" color="azul" texto="Guardar" (accion)="save()" atajo="s" />
+</div>
+
+<div class="px-2">
+    <div class="row bg-white rounded-2 shadow-sm py-2">
+
+        <div class="w-100 pb-2">
+            <app-header [title]="title()" [showFiltro]="false" />
+        </div>
+
+        
+        @let rs = resources;
+        @let sender = store.data();
+
+        <app-header-retencion 
+        [lstCuentas]="rs.lstCuentas()" [lstMonedas]="rs.lstMonedas" [lstSeries]="lstSeries()" 
+        [sender]="sender" [blurFemisi]="blurFemisi" [showNumero]="extemporaneaMode()" />
+
+    </div>
+</div>

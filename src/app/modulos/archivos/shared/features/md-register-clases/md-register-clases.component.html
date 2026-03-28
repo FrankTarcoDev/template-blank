@@ -1,0 +1,21 @@
+<app-md-generico [title]="title()" (continuar)="save()">
+    <ng-template #body>
+        @if(showAlerta()){
+        <div class="pb-3">
+            <app-alerta [mensaje]="textAlerta()" />
+        </div>
+        }
+        <div class="my-1">
+            <app-doble-input label="Clase" [tipoInput2]="2" [wlabel]="100" [lista]="dataClases()" [withTodos]="false"
+                [(value)]="sender.clase" [(value2)]="sender.desclase" [disabled1]="isUpdate" [disabled2]="isUpdate"
+                [keyCodigo]="map().clase" [keyDescri]="map().descri" [isRequired]=" true" [joinInfo]="true"
+                [withAdicionalInfo]="true" (changeInput)="changeClase()" [validaLista]="true" />
+        </div>
+
+        <div class="my-1">
+            <app-doble-input label="Código" [tipoInput2]="2" [wlabel]="100" [lista]="dataCodigos()" [withTodos]="false"
+                [(value)]="sender.codigo" [(value2)]="sender.descodigo" keyCodigo="codigo" keyDescri="descri"
+                [isRequired]="true" [joinInfo]="true" [withAdicionalInfo]="true" [validaLista]="true" />
+        </div>
+    </ng-template>
+</app-md-generico>

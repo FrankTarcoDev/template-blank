@@ -1,0 +1,17 @@
+<app-md-generico [title]="title()" (continuar)="save()" [type]="isDetalle() ? '5' : '1'">
+    <ng-template #body>
+        <div class="px-3">
+            <div class="pb-1">
+                <app-input label="Fecha" type="date" [wlabel]="wlabel" [(value)]="sender.fecha"
+                    [(invalidInput)]="invalidInput.fecha" [disabled]="isDetalle()" [isRequired]="true" />
+            </div>
+            <div class="pb-1">
+                <app-input label="Número" type="number-integer" [wlabel]="wlabel" [(value)]="sender.numero"
+                    [(invalidInput)]="invalidInput.numero" [disabled]="isDetalle()" [isRequired]="true" />
+            </div>
+            <div class="pb-1">
+                <app-input label="Contacto" [wlabel]="wlabel" [(value)]="sender.contacto" />
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

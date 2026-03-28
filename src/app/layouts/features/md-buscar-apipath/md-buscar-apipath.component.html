@@ -1,0 +1,317 @@
+<app-md-generico title="Buscar API Paths" [showAlerta]="true"
+    textAlerta="Solo se muestran las ultimas 20 llamadas a API del sistema" type="5">
+    <ng-template #body>
+
+        <div class="api-wrapper">
+
+            <!-- ── Stats Bar ──────────────────────────────────────────── -->
+            <!-- <div class="stats-bar">
+
+                <div class="stat-item">
+                    <span class="stat-num">{{ stats().total }}</span>
+                    <div class="stat-foot">
+                        <i class="fa-solid fa-database"></i>
+                        Requests
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-num"
+                        [class.clr-success]="stats().successRate === 100"
+                        [class.clr-warning]="stats().successRate < 100 && stats().successRate >= 80"
+                        [class.clr-danger]="stats().successRate < 80 && stats().total > 0">
+                        {{ stats().successRate }}%
+                    </span>
+                    <div class="stat-foot">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Tasa de éxito
+                    </div>
+                    <div class="stat-bar-track">
+                        <div class="stat-bar-fill"
+                            [class.fill-success]="stats().successRate === 100"
+                            [class.fill-warning]="stats().successRate < 100 && stats().successRate >= 80"
+                            [class.fill-danger]="stats().successRate < 80 && stats().total > 0"
+                            [style.width.%]="stats().successRate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-num"
+                        [class.clr-success]="stats().avgDuration < 300"
+                        [class.clr-warning]="stats().avgDuration >= 300 && stats().avgDuration < 800"
+                        [class.clr-danger]="stats().avgDuration >= 800">
+                        {{ stats().avgDuration }}<span class="stat-unit">ms</span>
+                    </span>
+                    <div class="stat-foot">
+                        <i class="fa-regular fa-clock"></i>
+                        Tiempo promedio
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-num" [class.clr-danger]="stats().errors > 0">
+                        {{ stats().errors }}
+                    </span>
+                    <div class="stat-foot">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Errores
+                    </div>
+                </div>
+
+                <div class="stat-item stat-clear">
+                    <button class="btn-clear" (click)="clearHistory()" [disabled]="stats().total === 0"
+                        title="Limpiar historial">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+
+            </div> -->
+
+            <!-- ── Explorer ───────────────────────────────────────────── -->
+            <div class="api-explorer">
+
+                <!-- Left: Requests panel -->
+                <aside class="requests-panel">
+
+                    <div class="panel-header">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <p class="panel-title mb-0">Recent Requests</p>
+                            <span class="badge rounded-pill bg-secondary-subtle text-secondary"
+                                style="font-size:10px; font-weight:700;">
+                                {{ filteredList().length }}
+                            </span>
+                        </div>
+
+                        <div class="search-box mb-2">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" placeholder="Filtrar por URL, método, status..."
+                                [ngModel]="filterText()"
+                                (ngModelChange)="filterText.set($event)" />
+                        </div>
+
+                        <!-- Method chips -->
+                        <div class="method-chips">
+                            <button class="method-chip"
+                                [class.active]="methodFilter() === 'ALL'"
+                                (click)="methodFilter.set('ALL')">
+                                All
+                            </button>
+                            @for (m of availableMethods(); track m) {
+                            <button class="method-chip"
+                                [class]="'method-chip ' + getMethodChipClass(m)"
+                                [class.active]="methodFilter() === m"
+                                (click)="methodFilter.set(m)">
+                                {{ m }}
+                            </button>
+                            }
+                            <button class="method-chip errors ms-auto"
+                                [class.active]="showOnlyErrors()"
+                                (click)="showOnlyErrors.set(!showOnlyErrors())"
+                                title="Mostrar solo errores">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                Errores
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="requests-list">
+
+                        @if (filteredList().length === 0) {
+                        <div class="empty-list">
+                            <i class="fa-solid fa-inbox"></i>
+                            <p>Sin resultados</p>
+                        </div>
+                        }
+
+                        @for (req of filteredList(); track req.id) {
+                        <div class="req-item"
+                            [class.active]="selected()?.id === req.id"
+                            [class.error]="!req.ok"
+                            (click)="selectRequest(req)">
+
+                            <div class="req-item-main">
+                                <div class="req-item-left">
+                                    <app-badge [label]="req.method" [color]="getMethodClass(req.method)" />
+                                    <span class="status-dot"
+                                        [class.success]="req.ok"
+                                        [class.danger]="!req.ok">
+                                    </span>
+                                </div>
+
+                                <div class="req-item-body">
+                                    <div class="req-url" [title]="req.url">{{ req.url }}</div>
+                                    <div class="req-meta">
+                                        <span>{{ req.status }}</span>
+                                        <span>•</span>
+                                        <span class="duration-badge"
+                                            [class.dur-fast]="getDurationColor(req.duration) === 'fast'"
+                                            [class.dur-medium]="getDurationColor(req.duration) === 'medium'"
+                                            [class.dur-slow]="getDurationColor(req.duration) === 'slow'">
+                                            {{ req.duration }}ms
+                                        </span>
+                                        @if (req.duration > 1000) {
+                                        <span class="slow-badge">SLOW</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        }
+
+                    </div>
+                </aside>
+
+                <!-- Right: Detail panel -->
+                @if (selected()) {
+                @let req = selected();
+                <section class="detail-panel">
+
+                    <div class="detail-header">
+                        <div class="detail-title-row">
+
+                            <div class="detail-title-left">
+                                <h5 class="detail-descri">
+                                    <app-badge [label]="req.method" [color]="getMethodClass(req.method)" />
+                                    {{ req.descri }}
+                                </h5>
+
+                                <div class="url-copy-row" [class.copied]="isCopied()"
+                                    (click)="copy(req.url)" title="Clic para copiar URL">
+                                    <i class="fa-solid fa-link"
+                                        style="font-size:11px; color:var(--bs-secondary-color); flex-shrink:0;"></i>
+                                    <span class="url-text">{{ req.url }}</span>
+                                    <i class="copy-icon fa-solid"
+                                        [class.fa-check]="isCopied()"
+                                        [class.fa-copy]="!isCopied()">
+                                    </i>
+                                </div>
+
+                                <div class="detail-stats">
+                                    <span class="stat-chip"
+                                        [class.success]="req.ok"
+                                        [class.danger]="!req.ok">
+                                        <i class="fa-solid"
+                                            [class.fa-circle-check]="req.ok"
+                                            [class.fa-circle-xmark]="!req.ok">
+                                        </i>
+                                        {{ req.status }} — {{ req.ok ? 'Success' : 'Failed' }}
+                                    </span>
+                                    <span class="duration-chip">
+                                        <i class="fa-regular fa-clock"></i>
+                                        {{ req.duration }}ms
+                                    </span>
+                                    <span class="id-chip">ID: {{ req.id }}</span>
+                                </div>
+                            </div>
+
+                            <div class="detail-actions">
+                                <button class="btn-telegram" title="Compartir API a Telegram"
+                                    (click)="shareTelegram(req)">
+                                    <i class="fa-brands fa-telegram"></i>
+                                    Share
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="detail-body">
+                        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+
+                            <!-- Tab: Request -->
+                            <app-tab-item [id]="dataTab.request.active" [title]="dataTab.request.title">
+                                <ng-template>
+                                    <div class="params-section">
+                                        <div class="section-label">
+                                            <i class="fa-solid fa-table-list"></i>
+                                            Query Parameters
+                                        </div>
+                                        @if (req.queryParams) {
+                                        <div class="params-table">
+                                            @for (param of req.queryParams | keyvalue; track param.key) {
+                                            <div class="param-row">
+                                                <span class="param-key">{{ param.key }}</span>
+                                                <span class="param-value">{{ param.value }}</span>
+                                            </div>
+                                            }
+                                        </div>
+                                        } @else {
+                                        <div class="empty-state">
+                                            <i class="fa-regular fa-circle-xmark"></i>
+                                            No query parameters
+                                        </div>
+                                        }
+                                    </div>
+
+                                    <div>
+                                        <div class="section-label">
+                                            <i class="fa-solid fa-code"></i>
+                                            Body (JSON)
+                                        </div>
+                                        @if (req.body) {
+                                        <app-console-container [body]="req.body" />
+                                        } @else {
+                                        <div class="empty-state">
+                                            <i class="fa-regular fa-circle-xmark"></i>
+                                            No body content
+                                        </div>
+                                        }
+                                    </div>
+                                </ng-template>
+                            </app-tab-item>
+
+                            <!-- Tab: Response -->
+                            <app-tab-item [id]="dataTab.response.active" [title]="dataTab.response.title">
+                                <ng-template>
+                                    @let response = req.ok ? req.responseBody : req.error;
+                                    <app-console-container [body]="response" />
+                                </ng-template>
+                            </app-tab-item>
+
+                            <!-- Tab: cURL -->
+                            <app-tab-item [id]="dataTab.curl.active" [title]="dataTab.curl.title">
+                                <ng-template>
+                                    <div class="curl-block">
+                                        <div class="curl-block-header">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="curl-dot bg-danger"></span>
+                                                <span class="curl-dot bg-warning"></span>
+                                                <span class="curl-dot bg-success"></span>
+                                                <span class="curl-shell-label">bash · shell</span>
+                                            </div>
+                                            <button class="btn-curl-copy"
+                                                [class.copied]="isCurlCopied()"
+                                                (click)="copyCurl(req)">
+                                                <i class="fa-solid"
+                                                    [class.fa-check]="isCurlCopied()"
+                                                    [class.fa-copy]="!isCurlCopied()">
+                                                </i>
+                                                {{ isCurlCopied() ? 'Copiado!' : 'Copiar' }}
+                                            </button>
+                                        </div>
+                                        <div class="curl-block-body">
+                                            <pre>{{ generateCurl(req) }}</pre>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </app-tab-item>
+
+                        </app-nav-tabs>
+                    </div>
+
+                </section>
+                } @else {
+                <div class="detail-placeholder">
+                    <i class="fa-solid fa-arrow-pointer"></i>
+                    <p>Selecciona una request<br>para ver sus detalles</p>
+                </div>
+                }
+
+            </div>
+
+        </div>
+
+    </ng-template>
+</app-md-generico>

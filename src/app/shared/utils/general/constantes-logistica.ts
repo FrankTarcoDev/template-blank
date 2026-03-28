@@ -1,0 +1,9 @@
+export const MOTIVOS_GUIA = {
+
+    "COMPRA": 1,
+    "IMPORTACION": 28,
+    "DEVOLUCION": 2,
+    "SERVICIOS_PRODUCCION": 206,
+    "SERVICIOS": 1
+
+}

@@ -1,0 +1,51 @@
+<app-md-generico [title]="title" (continuar)="save()">
+    <ng-template #body>
+        <app-alerta [mensaje]="textAlerta" />
+
+        <div class="pt-3 {{padding}}">
+            <app-doble-input [label]="inputs.CLASE.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender.clase"
+                [(value2)]="sender.desclase" [lista]="lstClases()" [withTodos]="false" [joinInfo]="true"
+                keyCodigo="clase" keyDescri="descri" (changeInput)="changeClase()" [disabled1]="isUpdate"
+                [disabled2]="isUpdate" [isRequired]="inputs.CLASE.required" [maxLength]="inputs.CLASE.len"
+                [validaLista]="true" />
+        </div>
+
+        <div class="{{padding}}">
+            <app-doble-input [label]="inputs.CODIGO.title" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender.codigo"
+                [(value2)]="sender.descodigo" [lista]="unidadesList" [withTodos]="false" [joinInfo]="true"
+                keyCodigo="coduni" keyDescri="desuni" (changeInput)="changeCodigo()"
+                [isRequired]="inputs.CODIGO.required" [maxLength]="inputs.CODIGO.len" [validaLista]="true" />
+        </div>
+
+        @if(showDecimal) {
+        <div class="col-6 {{padding}}">
+            <app-input [label]="inputs.DECIMAL.title" [wlabel]="wlabel" [(value)]="sender.vreal"
+                [isRequired]="[1, 2].includes(sender.clase)" [maxLength]="inputs.DECIMAL.len" />
+        </div>
+        }
+
+        @if(showCadena) {
+        <div class="col-8 {{padding}}">
+            <app-input [label]="inputs.CADENA.title" [wlabel]="wlabel" [(value)]="sender.vstrg"
+                [maxLength]="inputs.CADENA.len" />
+        </div>
+        }
+
+        @if(showCaracter) {
+        <div class="col-4 {{padding}}">
+            <app-input [label]="inputs.CARACTER.title" [wlabel]="wlabel" [(value)]="sender.vchar"
+                [maxLength]="inputs.CARACTER.len" />
+        </div>
+        }
+
+        <div class="col-12 d-flex align-items-center {{padding}}">
+            <label class="radio-width">Incluye</label>
+            <div class="d-flex align-items-center">
+                @for (item of incluyeOptions; track $index) {
+                <app-radio [label]="item.label" [id]="item.id" name="groupIncluye" [(binding)]="incluyeSelected"
+                    [value]="item.value" (changed)="handleIncluyeChange($event)" />
+                }
+            </div>
+        </div>
+    </ng-template>
+</app-md-generico>

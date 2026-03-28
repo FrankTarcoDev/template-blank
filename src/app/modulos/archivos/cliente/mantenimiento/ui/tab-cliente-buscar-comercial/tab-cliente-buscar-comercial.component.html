@@ -1,0 +1,40 @@
+<div>
+    <fieldset>
+        <legend>Filtrar por fecha</legend>
+        <div class="row">
+            <div class="col-md-6 col-lg-4">
+                <app-input label="Desde" [wlabel]="80" type="date" [(value)]="dataRequest().fdesde" />
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <app-input label="Desde" [wlabel]="80" type="date" [(value)]="dataRequest().fhasta" />
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="row ps-3 pt-3 pb-2">
+        <div class="col-lg-8">
+            <app-input label="Sucursal" [(value)]="dataRequest().codsuc" [wlabel]="80" keyCodigo="codsuc"
+                keyDescri="sucursal" [lista]="sucursales()" [withTodos]="false" type="select" [joinInfo]="true" />
+        </div>
+
+        <div class="col-md-12">
+            <app-list-situaciones label="Situación" [data]="rxTipDoc.value()" [wlabel]="80"
+                [(dataselected)]="dataRequest().situac" [isVertical]="false" positionRow="row"
+                classRow="col-md-6 col-lg-3" />
+        </div>
+
+        <div class="mt-4 d-md-flex justify-content-between">
+            <app-button texto="Buscar" icon="buscar" color="azul" (accion)="findAll()" />
+            <app-alerta />
+        </div>
+    </div>
+
+    @if (haveData()) {
+    <app-table-advance [columns]="tableHeader[tipdoc()]" [rows]="data()" [withDetails]="true" [altoContainer]="590">
+        <ng-template #customActions let-row>
+        </ng-template>
+    </app-table-advance>
+    }
+
+</div>

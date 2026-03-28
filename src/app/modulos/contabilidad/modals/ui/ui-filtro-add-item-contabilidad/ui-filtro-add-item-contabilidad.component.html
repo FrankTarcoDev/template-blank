@@ -1,0 +1,31 @@
+<div class="row">
+    <div class="col-md-12 {{padding}}">
+        @let tipoSearch = type() == 'cxc' ? 'interlocutor' : 'proveedor';
+        <app-doble-input-buscar label="Interlocutor comercial" [wlabel]="wlabel" 
+        [(valuecod)]="sender().codigo" [(valuedes)]="sender().razon" [(disabled)]="sender().disabledCodcli"
+        [(allDisabled)]="sender().allDisabledCliente"
+        [type]="tipoSearch"
+        [withBuscar2]="true" />
+    </div>
+
+    <div class="col-md-12 {{padding}}">
+        <app-autocomplete-v2 label="T. Documento" [wlabel]="wlabel" [(value)]="sender().tdocum"
+        type="doble" [withCheckTodos]="config().showTodos" [(allDisabled)]="sender().disabledTdocum"
+        [lista]="lstDocumentos()" keyCodigo="codigo" keyDescri="descri" [joinInfo]="true" />
+    </div>
+
+    <div class="col-md-12 {{padding}} {{config().serieClass}} pe-lg-0">
+        <app-input label="Serie" [wlabel]="wlabel" [(value)]="sender().serie" [(allDisabled)]="sender().disabledSerie" />
+    </div>
+
+    <div class="col-md-12 {{padding}} {{config().numeroClass}} ps-lg-0">
+        <app-input label="Numero" [wlabel]="70" [(value)]="sender().numero" [(allDisabled)]="sender().disabledNumero" />
+    </div>
+
+    @if (config().showFecha) {
+    <div class="col-md-6 col-lg-3 {{padding}} ps-lg-0">
+        <app-input label="Fecha" [wlabel]="55" [(value)]="sender().fdocum" type="date" [(allDisabled)]="sender().disabledFecha" />
+    </div>
+    }
+
+</div>

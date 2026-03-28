@@ -1,0 +1,15 @@
+<div class="pt-2 pb-3">
+    <app-button color="verde" texto="Nuevo" icon="agregar" (accion)="openRegister('clases')" />
+    <app-button color="verde" texto="Ubigeo" icon="agregar" (accion)="openRegister('ubigeo')"
+        [disabled]="ubigeoCompleto()" />
+</div>
+<div>
+    <app-table-advance [rows]="data()" [columns]="tableHeader" [altoContainer]="420" (rowEvent)="rowEvent($event)">
+        <ng-template #customActions let-row>
+            <i class="fa fa-pen fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="openUpdate(row)" [title]="`Modificar clase`"></i>
+            <i class="fa fa-trash fs-6 px-2 py-2 my-1 rounded-2 text-secondary shadow-sm cursor-pointer"
+                (click)="delete(row.clase)" [title]="`Eliminar clase`"></i>
+        </ng-template>
+    </app-table-advance>
+</div>

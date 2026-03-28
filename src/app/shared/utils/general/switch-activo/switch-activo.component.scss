@@ -1,0 +1,65 @@
+.form-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    padding-left: 0;
+}
+
+.form-check-input {
+    width: 50px !important;
+    height: 25px !important;
+    border-radius: 1.5rem;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    background-color: #e9ecef;
+    border: 1px solid #ffffff;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    position: relative;
+    margin: 0;
+}
+
+.switch-circle {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    transform: translateY(-50%);
+    width: 19px;
+    height: 19px;
+    background-color: #ffffff;
+    border-color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #ffffff;
+    transition: left 0.2s ease-in-out, background-color 0.2s ease-in-out, color 0.2s, border-color 0.2s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.form-check-input:checked~.switch-circle {
+    left: 28px;
+    background-color: #ffffff;
+    border-color: #000;
+    color: #ffffff;
+}
+
+.label-toggle{
+    min-width: 50px;
+    text-align: center;
+}
+
+.form-check-input:focus{
+    box-shadow: none !important;
+}
+
+.bg-error {
+    background: rgb(231, 0, 69);
+}
+
+.bg-exito {
+    background: rgb(0, 230, 142);
+}

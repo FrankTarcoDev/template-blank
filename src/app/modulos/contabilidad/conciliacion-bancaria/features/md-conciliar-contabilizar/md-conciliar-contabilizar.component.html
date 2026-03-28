@@ -1,0 +1,45 @@
+<div class="py-3">
+    <div class="d-flex justify-content-center mb-3">
+        <i class="fas fa-exclamation-circle color-icon"></i>
+    </div>
+
+    <div class="text-center px-3">
+        <h5 class="fs-9"><b>¿Seguro que desea contabilizar y conciliar estas operaciones bancarias?</b></h5>
+        Dichas operaciones se registrarán como ITF o Comisiones Bancarias en el libro 82 -<br>
+        <b>CONCILIACIONES AUTOMATICAS</b>
+
+        <div class="mt-3">
+            <div class="col-md-12 {{padding}} ">
+                <app-input type="select" [(value)]="cuenta" [lista]="lstCuentas" keyCodigo="cuenta" keyDescri="nombre"
+                    [withTodos]="false" position="center" [joinInfo]="true" />
+            </div>
+
+            @if (haveFlujoCaja) {
+            <div class="col-md-12 {{padding}} ">
+                <app-doble-input-buscar [(valuecod)]="sender.codflu" [(disabled)]="disabledFlujo"
+                    [placeHolder]="'-= Buscar flujo de caja =-'" [withBuscar2]="true" [oneinput]="true"
+                    type="flujo_caja" viewInput="descri" position="center" />
+            </div>
+
+            <div class="col-md-12 {{padding}} ">
+                <app-doble-input-buscar [(valuecod)]="sender.coduni" [(disabled)]="disabledUnidad"
+                    [placeHolder]="'-= Unidad de negocio =-'" [withBuscar2]="true" [oneinput]="true"
+                    type="unidad_negocio" viewInput="descri" position="center" />
+            </div>
+
+            <div class="col-md-12 {{padding}} ">
+                <app-doble-input-buscar [(valuecod)]="sender.proyec" [(disabled)]="disabledProyecto"
+                    [placeHolder]="'-= Proyecto =-'" [withBuscar2]="true" [oneinput]="true" type="proyecto"
+                    viewInput="descri" position="center" />
+            </div>
+            }
+
+        </div>
+
+        <div class="pt-3">
+            <app-button color="azul" texto="Si, Aceptar" (accion)="save()" [disabled]="disabledOK()" />
+            <app-button color="rojo" texto="Cancelar" (accion)="close()" />
+        </div>
+
+    </div>
+</div>

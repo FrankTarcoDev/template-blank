@@ -1,0 +1,59 @@
+<app-md-generico [title]="title()" type="2" (continuar)="save()">
+
+    <ng-template #body>
+        @if (!isUpdate()) {
+        <ng-container *ngTemplateOutlet="formGeneral"></ng-container>
+        }
+        @else {
+        <app-nav-tabs [(active)]="activeTab" [isDestroy]="false">
+            <app-tab-item [id]="dataTab['general'].active" [title]="dataTab['general'].title">
+                <ng-template>
+                    <ng-container *ngTemplateOutlet="formGeneral"></ng-container>
+                </ng-template>
+            </app-tab-item>
+
+            <app-tab-item [id]="dataTab['clases'].active" [title]="dataTab['clases'].title">
+                <ng-template>
+                </ng-template>
+            </app-tab-item>
+        </app-nav-tabs>
+        }
+    </ng-template>
+
+</app-md-generico>
+
+
+<ng-template #formGeneral>
+
+    <div class="row px-2">
+        @for (input of inputs; track $index) {
+        <div class="{{input.class}}">
+
+            @switch (input.modelo) {
+            @case ('doble') {
+
+            <app-doble-input label="{{input.label}}" [isRequired]="input.required" [wlabel]="input.wlabel"
+                [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]" [tipoInput2]="2" [lista]="input.lista"
+                [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri" [withTodos]="input.withTodos"
+                [joinInfo]="input.joinInfo" />
+
+            }
+
+            @case ('check') {
+            <app-check-box label="{{input.label}}" [(binding)]="sender[input.fieldname]" name="check_{{input.label}}"
+                [id]="`check_${input.label}`" />
+            }
+
+            @default {
+            <app-input label="{{input.label}}" [(disabled)]="input.disabled" [isRequired]="input.required"
+                [wlabel]="input.wlabel" [maxLength]="input.maxlen" [(value)]="sender[input.fieldname]"
+                [(value2)]="sender[input.fieldname2]" [position]="input.position" [type]="input.type"
+                [lista]="input.lista" [keyCodigo]="input.keyCodigo" [keyDescri]="input.keyDescri"
+                [withTodos]="input.withTodos" [joinInfo]="input.joinInfo" />
+            }
+            }
+        </div>
+        }
+    </div>
+
+</ng-template>

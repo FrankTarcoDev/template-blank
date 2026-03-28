@@ -1,0 +1,94 @@
+<app-md-generico [title]="title" type="7">
+    <ng-template #body>
+        <div class="d-flex flex-wrap px-1 gap-2 align-items-end {{padding}}">
+            <app-input label="Fecha emisión" type="date" [wlabel]="wlabel" [(value)]="sender().femisi"
+                [disabled]="true" />
+
+            <div class="d-flex align-items-end">
+                <app-input label="T.C." type="number-format-decimal" [wlabel]="30" [maxWidth]="80"
+                    [(value)]="sender().tipcam" [disabled]="disabledTc()" />
+                @if(disabledTc()){
+                <div class="d-flex mln-8">
+                    <app-button [inputButton]="true" color="plomo" icon="cerrar" (accion)="disabledTc.set(false)" />
+                </div>
+                }
+            </div>
+
+            <div class="d-flex gap-2 align-items-center igv-box mbn-2" [class.igv-disabled]="disabledIgv()">
+                <app-input-radio label="Incluye IGV" type="radio" name="incigv" [wlabel]="wlabel"
+                    [(value)]="sender().incigv" [lista]="igvList" keyCodigo="codigo" keyDescri="descri" [onlyRow]="true"
+                    [allDisabled]="disabledIgv()" />
+                @if(disabledIgv()){
+                <div class="igv-close">
+                    <app-button [inputButton]="true" color="plomo" icon="cerrar" (accion)="disabledIgv.set(false)" />
+                </div>
+                }
+            </div>
+        </div>
+
+        <div class="row px-1 {{padding}}">
+            <div class="col-md-6 d-flex flex-column gap-2 {{padding}}">
+                <div class="col-lg-6">
+                    <app-input label="N° de guía" [wlabel]="wlabel" [value]="sender().numint" [disabled]="true" />
+                </div>
+
+                <app-doble-input label="Proveedor" [wlabel]="wlabel" [value]="sender().codcli"
+                    [value2]="sender().razonsocial" [disabled1]="true" [disabled2]="true" />
+
+                <div class="col-lg-6">
+                    <app-input label="Serie" [wlabel]="wlabel" [value]="sender().serie" [disabled]="true" />
+                </div>
+
+                <app-doble-input label="Motivo" [tipoInput2]="2" [wlabel]="wlabel" [value]="sender().codmot"
+                    [lista]="recursos().motivos" [withTodos]="false" keyCodigo="codmot" keyDescri="desmot"
+                    [disabled1]="true" [disabled2]="true" />
+
+                <app-doble-input label="Moneda" [tipoInput2]="2" [wlabel]="wlabel" [(value)]="sender().moneda"
+                    [lista]="monedasList" [withTodos]="false" keyCodigo="codmon" keyDescri="desmon" [disabled1]="true"
+                    [disabled2]="true" />
+            </div>
+
+            <div class="col-md-6 d-flex flex-column gap-2 {{padding}}">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <app-input label="Guía de remision" [wlabel]="wlabel" [(value)]="sender().gremision"
+                            [maxLength]="10" />
+                    </div>
+
+                    <div class="col-lg-6">
+                        <app-input label="F. Guía" type="date" [wlabel]="wlabel" [(value)]="sender().fecGremision" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <app-input label="Factura" [wlabel]="wlabel" [(value)]="sender().factura" [maxLength]="10" />
+                    </div>
+
+                    <div class="col-lg-6">
+                        <app-input label="F. Factura" type="date" [wlabel]="wlabel" [(value)]="sender().fecFactura" />
+                    </div>
+                </div>
+
+                <app-input label="Observación" type="text-area" position_row="start" [alto]="4" [wlabel]="wlabel"
+                    [(value)]="sender().comentario" [maxLength]="500" />
+
+                <app-input label="Aplicación de nota de crédito ó Debito N°" position_row="start" [alto]="4"
+                    [wlabel]="260" [(value)]="sender().observacion" [maxLength]="500" />
+            </div>
+        </div>
+
+        @if (haveDetalle()) {
+        <div class="row card px-0 mx-2">
+            <div class="pt-3">
+                <app-table-detalle [columns]="tableHeader" [rows]="detalle()" [altoContainer]="425"
+                    [withCheckbox]="false" />
+            </div>
+        </div>
+        }
+    </ng-template>
+    <ng-template #footer>
+        <app-button icon="calcular" texto="Calcular" color="gris" (accion)="updateDetalle()" />
+        <app-button icon="guardar" texto="Guardar" color="azul" (accion)="updateCabecera()" />
+    </ng-template>
+</app-md-generico>

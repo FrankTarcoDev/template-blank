@@ -1,0 +1,39 @@
+<app-md-generico [title]="title" (continuar)="save()" >
+
+    <ng-template #body >
+
+        <fieldset class="mb-3">
+            <legend class="fs-7">Comprobante de pago</legend>
+
+            <div class="row">
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Comprobante" [wlabel]="wlabel" [tipoInput2]="2" [disabled1]="true" [disabled2]="true"
+                    [(value)]="sender.tdocum" [lista]="lstDocumes" keyCodigo="codigo" keyDescri="descri" [withTodos]="false"  />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Numero" [wlabel]="wlabel" 
+                    [value]="sender.nserie" [value2]="sender.numero"
+                    [disabled1]="true" [disabled2]="true" />
+                </div>
+            </div>
+
+        </fieldset>
+
+        <fieldset>
+            <legend class="fs-7">Documento único de aduanas (DUA)</legend>
+            <div class="row">
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Comprobante" [wlabel]="wlabel" [tipoInput2]="2"
+                    [(value)]="sender.tdocumori" [lista]="lstDocumes" keyCodigo="codigo" keyDescri="descri" [withTodos]="false" />
+                </div>
+
+                <div class="col-md-12 {{padding}}">
+                    <app-doble-input label="Numero" [wlabel]="wlabel" 
+                    [(value)]="sender.nserieori" [(value2)]="sender.numeroori" />
+                </div>
+            </div>
+        </fieldset>
+    </ng-template>
+
+</app-md-generico>
